@@ -7,7 +7,7 @@ export const siteConfig = {
   url: "https://www.vysonai.com",
   tagline: "Your Business Growth Partner",
   founder: "Viijeta R",
-  email: "vysonai24@gmail.com",
+  email: "viijetar@vysonai.com",
   location: "Gujarat, India",
   region: "Gujarat",
   countryCode: "IN",
