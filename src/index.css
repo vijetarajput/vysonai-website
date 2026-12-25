@@ -192,12 +192,6 @@ html {
   animation: enquiry-pulse 2.8s linear infinite;
 }
 
-/* Chat button icon: white on the blue button. The widget draws it in its accent
-   colour, which has to stay blue for the buttons inside the open chat. */
-#vapi-widget-floating-button svg path {
-  fill: #fff;
-}
-
 /* Image zoom container */
 .img-zoom {
   overflow: hidden;
