@@ -25,7 +25,7 @@ export default function AboutPage() {
             <br className="hidden md:block" /> off your plate.
           </>
         }
-        intro="VYSON AI (vysonai.com) is based in Ahmedabad, Gujarat, and builds AI agents, WhatsApp customer support, websites and CRM for small businesses in India. We keep the scope clear, deliver working software, and build for long-term value."
+        intro="VYSON AI (vysonai.com) builds AI agents, WhatsApp customer support, websites and CRM for small businesses in India. We keep the scope clear, deliver working software, and build for long-term value."
         image={founderImage}
         imageAlt="Viijeta R, founder of VYSON AI and University of East London alumna"
         imageFit="contain"

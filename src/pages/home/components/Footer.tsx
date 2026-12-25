@@ -103,7 +103,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <i className="ri-map-pin-line w-4 h-4 flex items-center justify-center text-blue-400"></i>
-                Ahmedabad, Gujarat, India
+                Gujarat, India
               </li>
               <li className="flex items-center gap-2">
                 <i className="ri-time-line w-4 h-4 flex items-center justify-center text-blue-400"></i>

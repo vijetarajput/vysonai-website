@@ -21,7 +21,7 @@ export default function SolutionsPage() {
             <br className="hidden md:block" /> systems that work together.
           </>
         }
-        intro="VYSON AI works with businesses in Ahmedabad and across India on three layers: your digital presence, the systems that run the business, and the repetitive work that can be automated. Start with one layer — or connect all three."
+        intro="VYSON AI works across three layers: your digital presence, the systems that run the business, and the repetitive work that can be automated. Start with one layer — or connect all three."
         image="/images/hero-solutions.webp"
         imageAlt="Three connected layers of AI, CRM and website solutions for small businesses"
         badgeIcon="ri-stack-line"

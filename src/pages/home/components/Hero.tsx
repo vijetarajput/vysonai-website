@@ -200,7 +200,7 @@ export default function Hero() {
             Websites · CRM &amp; ERP · Automation &amp; AI agents — built around how your business actually runs.
           </p>
           <p className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono whitespace-nowrap">
-            VYSON AI · Ahmedabad, Gujarat, India
+            VYSON AI · Gujarat, India
           </p>
         </div>
       </div>

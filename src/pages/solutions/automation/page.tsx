@@ -22,7 +22,7 @@ export default function AutomationPage() {
             <br className="hidden md:block" /> handled quietly.
           </>
         }
-        intro="Automate repetitive tasks, improve customer communication and streamline business workflows with practical AI-powered solutions — calls, WhatsApp, lead forms and outreach. Built in Ahmedabad for businesses across India."
+        intro="Automate repetitive tasks, improve customer communication and streamline business workflows with practical AI-powered solutions — calls, WhatsApp, lead forms and outreach."
         image="/images/hero-automation.webp"
         imageAlt="AI automation workflow with connected nodes, chat messages and AI agents managing customer leads"
         badgeIcon="ri-robot-2-line"

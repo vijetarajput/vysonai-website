@@ -23,7 +23,7 @@ export default function WebsitesPage() {
             <br className="hidden md:block" /> does some of the work.
           </>
         }
-        intro="Modern, responsive websites and web applications for businesses in Ahmedabad and across India, designed to strengthen your digital presence and support your business goals — structured around what your customers need to know."
+        intro="Modern, responsive websites and web applications designed to strengthen your digital presence and support your business goals — structured around what your customers need to know."
         image="/images/hero-websites.webp"
         imageAlt="Website layout being reviewed on a large screen"
         badgeIcon="ri-global-line"
