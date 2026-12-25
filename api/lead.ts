@@ -6,7 +6,7 @@
 const TIMEOUT_MS = 10_000;
 const MAX_BODY_CHARS = 10 * 1024;
 // vysonai.com must stay verified in Resend, or every email is refused.
-const FROM = 'VYSON-AI Website <website@vysonai.com>';
+const FROM = '🔔 New Website Lead <website@vysonai.com>';
 const FAILURE = 'Something went wrong. Please email us at contact@vysonai.com.';
 
 const LIMITS = {
