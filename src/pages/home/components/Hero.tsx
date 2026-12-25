@@ -14,20 +14,20 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full bg-white overflow-hidden pt-[72px] md:pt-[86px] lg:pt-[100px] pb-8 md:pb-11"
+      className="relative w-full bg-night-950 overflow-hidden pt-[72px] md:pt-[86px] lg:pt-[100px] pb-8 md:pb-11"
     >
       <div className="px-4 md:px-16 lg:px-28">
         {/* TOP ROW: Scroll Down */}
         <div className="flex items-center mb-5 md:mb-6 lg:mb-7">
           <div className="hidden md:flex items-center gap-3">
-            <span className="text-[11px] tracking-[0.3em] text-slate-600 font-mono uppercase">Scroll Down</span>
-            <span className="block h-px w-12 lg:w-16 bg-slate-500/60"></span>
-            <i className="ri-arrow-down-line w-4 h-4 flex items-center justify-center text-slate-600 animate-bounce"></i>
+            <span className="text-[11px] tracking-[0.3em] text-slate-400 font-mono uppercase">Scroll Down</span>
+            <span className="block h-px w-12 lg:w-16 bg-slate-500"></span>
+            <i className="ri-arrow-down-line w-4 h-4 flex items-center justify-center text-slate-400 animate-bounce"></i>
           </div>
         </div>
 
         {/* MAIN CARD */}
-        <div className="relative w-full rounded-[28px] md:rounded-[36px] overflow-hidden bg-blue-100/40 min-h-[600px] md:min-h-[680px] lg:min-h-[700px] flex flex-col justify-center xl:flex-row xl:items-center xl:justify-start">
+        <div className="relative w-full rounded-tr-[28px] rounded-bl-[28px] md:rounded-tr-[36px] md:rounded-bl-[36px] overflow-hidden bg-[#f1f7ff] min-h-[600px] md:min-h-[680px] lg:min-h-[700px] flex flex-col justify-center xl:flex-row xl:items-center xl:justify-start">
           <div className="absolute inset-0 z-0">
             {isMobile ? (
               // Phones get a static, painted version of the same waves: no WebGL,
@@ -42,7 +42,7 @@ export default function Hero() {
                 }}
               ></div>
             ) : (
-              <Suspense fallback={<div className="absolute inset-0 bg-blue-100/40" aria-hidden="true"></div>}>
+              <Suspense fallback={<div className="absolute inset-0 bg-[#f1f7ff]" aria-hidden="true"></div>}>
                 <Dither
                   waveColor={[0.35, 0.55, 1.0]}
                   disableAnimation={false}
@@ -61,36 +61,36 @@ export default function Hero() {
           <div className="absolute inset-0 z-[1] bg-gradient-to-r from-white/95 via-white/85 to-white/45 md:via-white/60 md:to-white/5 pointer-events-none"></div>
 
           {/* Notch cutouts */}
-          <span className="absolute top-0 left-0 w-32 md:w-48 lg:w-56 h-14 md:h-20 lg:h-24 bg-white z-[2] rounded-br-[32px] md:rounded-br-[40px]"></span>
-          <span className="absolute bottom-0 right-0 w-32 md:w-48 lg:w-56 h-14 md:h-20 lg:h-24 bg-white z-[2] rounded-tl-[32px] md:rounded-tl-[40px]"></span>
+          <span className="absolute top-0 left-0 w-32 md:w-48 lg:w-56 h-14 md:h-20 lg:h-24 bg-night-950 z-[2] rounded-br-[32px] md:rounded-br-[40px]"></span>
+          <span className="absolute bottom-0 right-0 w-32 md:w-48 lg:w-56 h-14 md:h-20 lg:h-24 bg-night-950 z-[2] rounded-tl-[32px] md:rounded-tl-[40px]"></span>
 
           {/* TOP-LEFT notch decoration */}
           <div className="absolute top-0 left-0 w-32 md:w-48 lg:w-56 h-14 md:h-20 lg:h-24 z-[3] pointer-events-none">
             <div className="absolute top-3 md:top-5 lg:top-6 left-5 md:left-8 flex items-center gap-2.5">
-              <span className="w-7 h-7 md:w-8 md:h-8 rounded-md bg-slate-900 flex items-center justify-center">
-                <span className="w-2 h-2 rounded-sm bg-white"></span>
+              <span className="w-7 h-7 md:w-8 md:h-8 rounded-md bg-slate-100 flex items-center justify-center">
+                <span className="w-2 h-2 rounded-sm bg-night-950"></span>
               </span>
               <span className="flex items-end gap-[3px] h-7 md:h-8">
-                <span className="w-[3px] h-3 bg-slate-900 rounded-sm"></span>
-                <span className="w-[3px] h-5 bg-slate-900 rounded-sm"></span>
-                <span className="w-[3px] h-2 bg-slate-900 rounded-sm"></span>
-                <span className="w-[3px] h-6 md:h-7 bg-blue-600 rounded-sm"></span>
-                <span className="w-[3px] h-4 bg-slate-900 rounded-sm"></span>
+                <span className="w-[3px] h-3 bg-slate-100 rounded-sm"></span>
+                <span className="w-[3px] h-5 bg-slate-100 rounded-sm"></span>
+                <span className="w-[3px] h-2 bg-slate-100 rounded-sm"></span>
+                <span className="w-[3px] h-6 md:h-7 bg-blue-500 rounded-sm"></span>
+                <span className="w-[3px] h-4 bg-slate-100 rounded-sm"></span>
               </span>
               <span className="hidden sm:flex items-center gap-1 ml-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-slate-100"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
               </span>
             </div>
-            <span className="hidden md:block absolute bottom-2.5 md:bottom-3 left-6 md:left-8 text-[9px] tracking-[0.35em] text-slate-500 font-mono uppercase">
+            <span className="hidden md:block absolute bottom-2.5 md:bottom-3 left-6 md:left-8 text-[9px] tracking-[0.35em] text-slate-400 font-mono uppercase">
               VY · 001
             </span>
           </div>
 
           {/* BOTTOM-RIGHT notch decoration */}
           <div className="absolute bottom-0 right-0 w-32 md:w-48 lg:w-56 h-14 md:h-20 lg:h-24 z-[3] pointer-events-none">
-            <span className="hidden md:block absolute top-2.5 md:top-3 right-6 md:right-8 text-[9px] tracking-[0.35em] text-slate-500 font-mono uppercase">
+            <span className="hidden md:block absolute top-2.5 md:top-3 right-6 md:right-8 whitespace-nowrap text-[9px] tracking-[0.08em] text-slate-400 font-mono uppercase">
               WEBSITES → CRM → AUTOMATION
             </span>
             <div className="absolute bottom-4 md:bottom-5 lg:bottom-6 right-5 md:right-8 flex items-center gap-2.5">
@@ -99,16 +99,16 @@ export default function Hero() {
                   <span
                     key={i}
                     className={`w-1.5 h-1.5 rounded-full ${
-                      i === 4 ? 'bg-blue-600' : i % 2 === 0 ? 'bg-slate-900' : 'bg-slate-300'
+                      i === 4 ? 'bg-blue-500' : i % 2 === 0 ? 'bg-slate-100' : 'bg-slate-600'
                     }`}
                   ></span>
                 ))}
               </span>
               <span className="flex flex-col gap-[3px]">
-                <span className="block h-[3px] w-10 bg-slate-900 rounded-sm"></span>
-                <span className="block h-[3px] w-6 bg-slate-400 rounded-sm"></span>
-                <span className="block h-[3px] w-8 bg-slate-900 rounded-sm"></span>
-                <span className="block h-[3px] w-4 bg-blue-600 rounded-sm"></span>
+                <span className="block h-[3px] w-10 bg-slate-100 rounded-sm"></span>
+                <span className="block h-[3px] w-6 bg-slate-500 rounded-sm"></span>
+                <span className="block h-[3px] w-8 bg-slate-100 rounded-sm"></span>
+                <span className="block h-[3px] w-4 bg-blue-500 rounded-sm"></span>
               </span>
             </div>
           </div>
@@ -176,26 +176,26 @@ export default function Hero() {
               key={s.word}
               data-reveal
               style={{ ['--reveal-delay' as never]: `${i * 80}ms` }}
-              className="group relative overflow-hidden rounded-[18px] border border-slate-200 bg-white px-4 pt-4 pb-5 transition-colors hover:border-blue-300"
+              className="group relative overflow-hidden rounded-[18px] border border-white/10 bg-night-900 px-4 pt-4 pb-5 transition-colors hover:border-blue-400/60"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono">{s.no}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600/40 group-hover:bg-blue-600 transition-colors"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-400/50 group-hover:bg-blue-400 transition-colors"></span>
               </div>
               <p
-                className="mt-2 text-[20px] leading-tight font-semibold text-slate-950"
+                className="mt-2 text-[20px] leading-tight font-semibold text-white"
                 style={{ fontFamily: '"Cormorant Garamond", serif' }}
               >
                 {s.word}.
               </p>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-500">{s.text}</p>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-400">{s.text}</p>
             </div>
           ))}
         </div>
 
         {/* Trust line */}
-        <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-t border-slate-200 pt-5">
-          <p className="text-[12.5px] leading-relaxed text-slate-500">
+        <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-t border-white/10 pt-5">
+          <p className="text-[12.5px] leading-relaxed text-slate-400">
             Websites · CRM &amp; ERP · Automation &amp; AI agents — built around how your business actually runs.
           </p>
           <p className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono whitespace-nowrap">

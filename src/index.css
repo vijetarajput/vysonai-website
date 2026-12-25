@@ -9,6 +9,20 @@ html, body {
   text-rendering: optimizeLegibility;
 }
 
+/* Keeps the area behind the page dark too, e.g. when overscrolling */
+html:has(main.dark) {
+  background-color: #060d1b;
+}
+
+/* Still version of the sky blue hero waves, for panels that echo the hero */
+.bg-sky-waves {
+  background-color: #dbe8ff;
+  background-image:
+    radial-gradient(ellipse 60% 70% at 88% 8%, #a9c6fb 0%, rgba(169, 198, 251, 0) 65%),
+    radial-gradient(ellipse 55% 60% at 70% 95%, #bcd4fd 0%, rgba(188, 212, 253, 0) 62%),
+    radial-gradient(ellipse 60% 80% at 8% 30%, #f3f7ff 0%, rgba(243, 247, 255, 0) 70%);
+}
+
 /* ============================
    Decorative background patterns
    ============================ */
@@ -166,6 +180,17 @@ html, body {
   animation: hero-screen-progress linear both;
 }
 
+/* Enquiry flow: a short light travels along each connector */
+@keyframes enquiry-pulse {
+  0%        { stroke-dashoffset: 22; }
+  60%, 100% { stroke-dashoffset: -600; }
+}
+.enquiry-pulse {
+  stroke-dasharray: 22 1200;
+  stroke-dashoffset: 22;
+  animation: enquiry-pulse 2.8s linear infinite;
+}
+
 /* Image zoom container */
 .img-zoom {
   overflow: hidden;
@@ -208,6 +233,9 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .enquiry-pulse {
+    animation: none;
+  }
   .hero-screen-in {
     animation: none;
   }
