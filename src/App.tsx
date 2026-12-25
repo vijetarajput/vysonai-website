@@ -7,9 +7,10 @@ import ScrollToTop from "./components/feature/ScrollToTop";
 import AgentWidget from "./components/feature/AgentWidget";
 import Analytics from "./components/feature/Analytics";
 
-function App() {
+/** Everything inside the router. The build renders it too, see src/entry-server.tsx. */
+export function AppShell() {
   return (
-    <BrowserRouter basename={__BASE_PATH__}>
+    <>
       <Analytics />
       <ScrollToTop />
       <ScrollProgress />
@@ -18,6 +19,14 @@ function App() {
       <Suspense fallback={<div className="min-h-screen bg-night-950" aria-hidden="true" />}>
         <AppRoutes />
       </Suspense>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter basename={__BASE_PATH__}>
+      <AppShell />
     </BrowserRouter>
   );
 }

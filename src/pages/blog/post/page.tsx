@@ -4,7 +4,6 @@ import Footer from '@/pages/home/components/Footer';
 import PostBody from '@/pages/blog/components/PostBody';
 import usePageSeo from '@/hooks/usePageSeo';
 import { blogPostSeo, pageSeo } from '@/lib/pageSeo';
-import useJsonLd from '@/hooks/useJsonLd';
 import { blogPostBySlug } from '@/pages/blog/posts';
 
 export default function BlogPostPage() {
@@ -12,23 +11,6 @@ export default function BlogPostPage() {
   const post = slug ? blogPostBySlug(slug) : undefined;
 
   usePageSeo(post ? blogPostSeo(post) : pageSeo.blog);
-
-  const faqJsonLd = post
-    ? JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: post.faq.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      })
-    : '';
-
-  useJsonLd('blog-post-faq-jsonld', faqJsonLd);
 
   if (!post) {
     return <Navigate to="/blog" replace />;

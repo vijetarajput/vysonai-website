@@ -1,10 +1,7 @@
 import { useEffect } from 'react';
-
-type SeoInput = {
-  title: string;
-  description: string;
-  canonical: string;
-};
+import useJsonLd from './useJsonLd';
+import type { PageSeo } from '@/lib/pageSeo';
+import { toJsonLd } from '@/lib/structuredData';
 
 const setMeta = (selector: string, attr: 'content' | 'href', value: string): (() => void) => {
   const el = document.querySelector(selector);
@@ -15,7 +12,9 @@ const setMeta = (selector: string, attr: 'content' | 'href', value: string): (()
   };
 };
 
-export default function usePageSeo({ title, description, canonical }: SeoInput) {
+export default function usePageSeo({ title, description, canonical, schema }: PageSeo) {
+  useJsonLd('page-jsonld', toJsonLd(schema));
+
   useEffect(() => {
     const previousTitle = document.title;
 

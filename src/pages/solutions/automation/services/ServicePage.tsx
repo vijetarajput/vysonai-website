@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Navbar from '@/pages/home/components/Navbar';
 import Footer from '@/pages/home/components/Footer';
 import usePageSeo from '@/hooks/usePageSeo';
-import useJsonLd from '@/hooks/useJsonLd';
+import { withFaq } from '@/lib/pageSeo';
 import type { ServiceContent } from './content';
 import ServiceDemo from './ServiceDemo';
 
@@ -11,19 +11,7 @@ const serif = { fontFamily: '"Cormorant Garamond", "Times New Roman", serif' };
 export default function ServicePage({ content }: { content: ServiceContent }) {
   const { seo, channel, eyebrow, title, intro, scenarios, stages, faq, related } = content;
 
-  usePageSeo(seo);
-  useJsonLd(
-    'service-faq-jsonld',
-    JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faq.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
-      })),
-    }),
-  );
+  usePageSeo(withFaq(seo, faq));
 
   return (
     <main className="min-h-screen bg-night-950">

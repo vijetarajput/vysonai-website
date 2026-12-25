@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, PointerEvent, TouchEvent } from 'react';
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
 import AiReceptionistCard from './AiReceptionistCard';
 import AutomationScreen from './AutomationScreen';
 import CrmScreen from './CrmScreen';
@@ -16,12 +17,11 @@ const screens = [
   { id: 'website', label: 'Website', Screen: WebsiteScreen },
 ];
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 export default function HeroScreens() {
   const [{ active, previous, direction }, setSlide] = useState({ active: 0, previous: -1, direction: 1 });
-  const [stopped, setStopped] = useState(prefersReducedMotion);
+  const reducedMotion = usePrefersReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const stopped = choice ?? reducedMotion;
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -132,7 +132,7 @@ export default function HeroScreens() {
           <button
             type="button"
             aria-label={stopped ? 'Play slides' : 'Pause slides'}
-            onClick={() => setStopped((s) => !s)}
+            onClick={() => setChoice(!stopped)}
             className="w-8 h-8 shrink-0 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-900 hover:border-blue-300 transition-colors cursor-pointer"
           >
             <i

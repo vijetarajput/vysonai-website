@@ -40,7 +40,7 @@
   "name": "vysonai-website",
   "private": true,
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.prerender && node scripts/prerender.mjs",
     "dev": "vite",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
