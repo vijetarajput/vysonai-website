@@ -93,7 +93,8 @@ export default function Hero() {
             <span className="hidden md:block absolute top-2.5 md:top-3 right-6 md:right-8 whitespace-nowrap text-[9px] tracking-[0.08em] text-slate-400 font-mono uppercase">
               WEBSITES → CRM → AUTOMATION
             </span>
-            <div className="absolute bottom-4 md:bottom-5 lg:bottom-6 right-5 md:right-8 flex items-center gap-2.5">
+            {/* As wide as the label above, so it lines up with the label's start and clears the floating chat button */}
+            <div className="absolute bottom-4 md:bottom-5 lg:bottom-6 right-5 md:right-8 md:w-[165px] flex items-center gap-2.5">
               <span className="grid grid-cols-3 gap-[3px]">
                 {Array.from({ length: 9 }).map((_, i) => (
                   <span
