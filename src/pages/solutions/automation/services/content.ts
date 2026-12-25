@@ -1,220 +1,204 @@
 import { pageSeo, type PageSeo } from '@/lib/pageSeo';
 
-type Item = { icon: string; title: string; text: string };
+export type DemoMessage = {
+  from: 'ai' | 'customer';
+  text: string;
+  /** A detail the assistant notes down as soon as this message is sent. */
+  fact?: { label: string; value: string };
+};
+
+export type DemoScenario = {
+  id: string;
+  label: string;
+  icon: string;
+  business: string;
+  messages: DemoMessage[];
+  outcome: { icon: string; title: string; detail: string };
+};
 
 export type ServiceContent = {
   seo: PageSeo;
+  channel: 'call' | 'whatsapp';
   eyebrow: string;
   title: [string, string];
   intro: string;
-  imageAlt: string;
-  badge: { icon: string; label: string; meta: string };
-  chips: { value: string; label: string }[];
-  watermark: string;
-  work: { heading: string; text: string; bullets: string[]; flow: string[]; flowNote: string };
-  uses: { heading: string; text: string; items: Item[] };
-  setup: { heading: string; text: string; steps: { title: string; text: string }[] };
+  scenarios: DemoScenario[];
+  /** The four stages lit up under the demo: start, reply, details noted, outcome. */
+  stages: { icon: string; label: string }[];
   faq: { question: string; answer: string }[];
   related: { label: string; to: string }[];
-  cta: { title: string; text: string; secondaryLabel: string; secondaryTo: string };
 };
 
 export const aiReceptionist: ServiceContent = {
   seo: pageSeo.aiReceptionist,
+  channel: 'call',
   eyebrow: 'AI Receptionist',
-  title: ['AI receptionist', 'in Ahmedabad.'],
+  title: ['AI receptionist', 'for your business.'],
   intro:
-    'Based in Ahmedabad, VYSON AI sets up AI receptionists for businesses across Gujarat and India. Calls are answered when your team is busy or closed, the caller’s details are written down, and appointments are requested without anyone waiting on hold.',
-  imageAlt: 'AI receptionist workflow connecting calls, messages and customer leads',
-  badge: { icon: 'ri-phone-line', label: 'Calls answered', meta: 'day · night · holidays' },
-  chips: [
-    { value: '2 to 4', label: 'weeks typical' },
-    { value: 'Demo', label: 'before you pay' },
-    { value: 'Human', label: 'handover kept' },
+    'It answers your calls when you are busy or closed, notes who called and why, and books the next step.',
+  scenarios: [
+    {
+      id: 'clinic',
+      label: 'Clinic',
+      icon: 'ri-stethoscope-line',
+      business: 'City Clinic',
+      messages: [
+        { from: 'ai', text: 'Good evening, City Clinic. How can I help?' },
+        { from: 'customer', text: 'I need an appointment for tomorrow.', fact: { label: 'Reason', value: 'Appointment' } },
+        { from: 'ai', text: 'Sure. Morning or evening?' },
+        { from: 'customer', text: 'Evening, around 6. I am Riya.', fact: { label: 'Name', value: 'Riya' } },
+        { from: 'ai', text: 'Thank you, Riya. You are booked for 6 PM tomorrow.', fact: { label: 'Time', value: '6:00 PM' } },
+      ],
+      outcome: { icon: 'ri-calendar-check-line', title: 'Appointment booked', detail: 'Tomorrow, 6:00 PM' },
+    },
+    {
+      id: 'showroom',
+      label: 'Showroom',
+      icon: 'ri-store-2-line',
+      business: 'Home Furniture',
+      messages: [
+        { from: 'ai', text: 'Hello, Home Furniture. How can I help?' },
+        { from: 'customer', text: 'Are you open on Sunday?' },
+        { from: 'ai', text: 'Yes, 11 AM to 7 PM. What are you looking for?' },
+        { from: 'customer', text: 'A sofa for my living room.', fact: { label: 'Reason', value: 'Sofa' } },
+        { from: 'ai', text: 'Shall our sales person call you? Your name, please?' },
+        { from: 'customer', text: 'Yes, call me at 5. Amit.', fact: { label: 'Name', value: 'Amit' } },
+      ],
+      outcome: { icon: 'ri-phone-line', title: 'Call back set', detail: 'Today, 5:00 PM' },
+    },
+    {
+      id: 'property',
+      label: 'Property',
+      icon: 'ri-building-line',
+      business: 'Skyline Homes',
+      messages: [
+        { from: 'ai', text: 'Hello, Skyline Homes. How can I help?' },
+        { from: 'customer', text: 'Is the 2 BHK still available?', fact: { label: 'Reason', value: '2 BHK' } },
+        { from: 'ai', text: 'Yes, it is. Would you like to visit the site?' },
+        { from: 'customer', text: 'Saturday morning works. This is Neha.', fact: { label: 'Name', value: 'Neha' } },
+        { from: 'ai', text: 'Done, Neha. See you on Saturday at 11 AM.', fact: { label: 'Time', value: '11:00 AM' } },
+      ],
+      outcome: { icon: 'ri-map-pin-line', title: 'Site visit booked', detail: 'Saturday, 11:00 AM' },
+    },
   ],
-  watermark: 'R',
-  work: {
-    heading: 'What the AI receptionist does on a call',
-    text: 'It is a voice assistant on your business phone line. The caller simply talks, the way they would to a person at your front desk.',
-    bullets: [
-      'Answers incoming calls during and outside working hours',
-      'Replies to the questions you have approved, such as timings, location and services',
-      'Notes the caller’s name, number and reason for calling',
-      'Helps schedule appointments and sends your team a written summary',
-    ],
-    flow: ['Call comes in', 'Greets and answers', 'Captures details', 'Books or hands over'],
-    flowNote: 'If it is unsure, it does not guess. The call goes to your team.',
-  },
-  uses: {
-    heading: 'Where it helps a local business',
-    text: 'It is most useful where the same few people serve customers and pick up the phone.',
-    items: [
-      {
-        icon: 'ri-stethoscope-line',
-        title: 'Clinics',
-        text: 'Appointment requests and timing questions are handled while the front desk looks after patients.',
-      },
-      {
-        icon: 'ri-store-2-line',
-        title: 'Showrooms and shops',
-        text: 'Callers get opening hours and location, and product enquiries are noted for a call back.',
-      },
-      {
-        icon: 'ri-building-line',
-        title: 'Property and interiors',
-        text: 'Enquiries that arrive during a site visit are saved with the caller’s need and number.',
-      },
-      {
-        icon: 'ri-graduation-cap-line',
-        title: 'Classes and institutes',
-        text: 'Batch, timing and admission questions are answered the same way every time.',
-      },
-    ],
-  },
-  setup: {
-    heading: 'How we set it up',
-    text: 'You hear it working with your own questions before it answers a real customer.',
-    steps: [
-      { title: 'Free 30-minute call', text: 'We look at which calls you miss, when you miss them and what callers usually ask.' },
-      { title: 'A demo for your business', text: 'You call the assistant yourself and tell us what to change in its answers.' },
-      { title: 'Launch and tune', text: 'It goes live with a fallback to your team. We review what it missed and improve it.' },
-    ],
-  },
+  stages: [
+    { icon: 'ri-phone-line', label: 'Call comes in' },
+    { icon: 'ri-robot-2-line', label: 'AI answers' },
+    { icon: 'ri-file-list-3-line', label: 'Details noted' },
+    { icon: 'ri-calendar-check-line', label: 'Next step booked' },
+  ],
   faq: [
     {
-      question: 'Can the AI receptionist speak Hindi or Gujarati?',
+      question: 'How much does an AI receptionist cost?',
+      answer: 'It depends on your calls. After a free call you get a written estimate before you commit.',
+    },
+    {
+      question: 'Can it speak Hindi or Gujarati?',
       answer:
-        'It depends on the voice system chosen for your setup. We check which languages your callers use and test them with real examples before launch, so you can hear the quality and decide.',
+        'It depends on the voice system chosen for you. We test your callers’ languages with real examples before launch, so you hear it first.',
     },
     {
       question: 'Do I need a new phone number?',
-      answer:
-        'Usually not. In most setups the assistant works with your existing number, or takes calls only after working hours. We agree this with you before anything is switched on.',
+      answer: 'Usually not. It can work with your existing number, or only after working hours.',
     },
     {
-      question: 'How much does an AI receptionist cost?',
-      answer:
-        'It depends on how many calls you get and what the assistant has to do. After the free call you get a written scope and estimate, so you know the cost before you commit.',
+      question: 'What if a caller wants a person?',
+      answer: 'The call goes to your team, or the caller’s details are saved for a call back.',
     },
     {
-      question: 'Do you work with businesses outside Ahmedabad?',
-      answer:
-        'Yes. We are based in Ahmedabad and set up AI receptionists for small businesses across Gujarat and the rest of India. It starts with the same free 30-minute call, wherever you are.',
-    },
-    {
-      question: 'What happens when a caller wants to talk to a person?',
-      answer: 'The call is passed to your team, or the caller’s details are saved for a call back. It never refuses to hand over.',
+      question: 'Do you work outside Ahmedabad?',
+      answer: 'Yes. We are based in Ahmedabad and set up AI receptionists for small businesses in Gujarat and every other part of India.',
     },
   ],
   related: [
-    { label: 'WhatsApp automation in Ahmedabad', to: '/solutions/automation/whatsapp-automation' },
-    { label: 'Guide: AI receptionist for small business in India', to: '/blog/ai-receptionist-for-small-business-india' },
-    { label: 'Guide: how an AI receptionist handles a call', to: '/blog/how-an-ai-receptionist-helps-small-businesses-never-miss-a-call' },
+    { label: 'WhatsApp automation', to: '/solutions/automation/whatsapp-automation' },
+    { label: 'AI receptionist guide', to: '/blog/ai-receptionist-for-small-business-india' },
   ],
-  cta: {
-    title: 'Tell us which calls you are missing.',
-    text: 'We will look at when your phone goes unanswered and tell you honestly whether an AI receptionist is worth it for your business.',
-    secondaryLabel: 'See all automation',
-    secondaryTo: '/solutions/automation',
-  },
 };
 
 export const whatsappAutomation: ServiceContent = {
   seo: pageSeo.whatsappAutomation,
+  channel: 'whatsapp',
   eyebrow: 'WhatsApp Automation',
-  title: ['WhatsApp automation', 'company in Ahmedabad.'],
+  title: ['WhatsApp automation', 'for your business.'],
   intro:
-    'Based in Ahmedabad, VYSON AI builds WhatsApp automation for businesses across Gujarat and India. Common questions get an instant reply, every enquiry is saved, and follow-ups go out on time, while your team steps in whenever a person is needed.',
-  imageAlt: 'WhatsApp automation workflow connecting chat messages, customer leads and follow-ups',
-  badge: { icon: 'ri-whatsapp-line', label: 'Instant replies', meta: 'enquiry · follow-up · crm' },
-  chips: [
-    { value: '2 to 4', label: 'weeks typical' },
-    { value: 'Demo', label: 'before you pay' },
-    { value: 'Human', label: 'handover kept' },
+    'Customers get an instant reply, every enquiry is saved, and follow-ups go out on time.',
+  scenarios: [
+    {
+      id: 'jewellery',
+      label: 'Jewellery',
+      icon: 'ri-vip-diamond-line',
+      business: 'Your Jewellery Store',
+      messages: [
+        { from: 'customer', text: 'Hi, gold ring dekhni hai', fact: { label: 'Wants', value: 'Gold ring' } },
+        { from: 'ai', text: 'Namaste! Daily wear ke liye ya function ke liye?' },
+        { from: 'customer', text: 'Function. Budget 50 hazaar', fact: { label: 'Budget', value: '₹50,000' } },
+        { from: 'ai', text: 'Badhiya. Store par designs dekhne kab aayenge?' },
+        { from: 'customer', text: 'Saturday 4 baje', fact: { label: 'Visit', value: 'Sat, 4 PM' } },
+        { from: 'ai', text: 'Done! Saturday 4 baje milte hain.' },
+      ],
+      outcome: { icon: 'ri-calendar-check-line', title: 'Store visit booked', detail: 'Saturday, 4:00 PM' },
+    },
+    {
+      id: 'trader',
+      label: 'Trader',
+      icon: 'ri-truck-line',
+      business: 'Your Trading Company',
+      messages: [
+        { from: 'customer', text: 'Need 200 steel bottles', fact: { label: 'Item', value: '200 bottles' } },
+        { from: 'ai', text: 'Sure. Which city should we deliver to?' },
+        { from: 'customer', text: 'Surat', fact: { label: 'City', value: 'Surat' } },
+        { from: 'ai', text: 'And when do you need them?' },
+        { from: 'customer', text: 'Within 10 days', fact: { label: 'Needed', value: '10 days' } },
+        { from: 'ai', text: 'Thank you. Our sales team will send your quote.' },
+      ],
+      outcome: { icon: 'ri-notification-3-line', title: 'Sales team alerted', detail: 'Quote request, Surat' },
+    },
+    {
+      id: 'salon',
+      label: 'Salon',
+      icon: 'ri-scissors-line',
+      business: 'Your Salon',
+      messages: [
+        { from: 'customer', text: 'Can I get a haircut today?', fact: { label: 'Wants', value: 'Haircut' } },
+        { from: 'ai', text: 'Yes! 4 PM or 6 PM?' },
+        { from: 'customer', text: '6 PM. Karan here', fact: { label: 'Name', value: 'Karan' } },
+        { from: 'ai', text: 'Booked for 6 PM, Karan. I will remind you at 5.', fact: { label: 'Time', value: '6:00 PM' } },
+      ],
+      outcome: { icon: 'ri-alarm-line', title: 'Reminder scheduled', detail: 'Today, 5:00 PM' },
+    },
   ],
-  watermark: 'W',
-  work: {
-    heading: 'What WhatsApp automation takes off your plate',
-    text: 'Your customers keep using WhatsApp as they do today. The repeated typing, saving and reminding happens on its own.',
-    bullets: [
-      'Instant replies to common questions, day or night',
-      'Enquiries collected and passed into your CRM',
-      'Order, payment and appointment notifications sent automatically',
-      'Follow-up messages, so interested customers are not forgotten',
-    ],
-    flow: ['Message received', 'Answered instantly', 'Lead recorded', 'Follow-up scheduled'],
-    flowNote: 'Anything unusual is handed to your team, with the conversation attached.',
-  },
-  uses: {
-    heading: 'Where it helps a local business',
-    text: 'It fits best where customers already message you and the same questions come up every day.',
-    items: [
-      {
-        icon: 'ri-shopping-bag-3-line',
-        title: 'Retail and jewellery',
-        text: 'Product questions get a first reply at once, and serious buyers are passed to your sales person.',
-      },
-      {
-        icon: 'ri-truck-line',
-        title: 'Traders and manufacturers',
-        text: 'Quote requests are collected with item, quantity and city, instead of getting lost in chats.',
-      },
-      {
-        icon: 'ri-calendar-check-line',
-        title: 'Clinics and salons',
-        text: 'Appointment requests, confirmations and reminders are sent without someone typing each one.',
-      },
-      {
-        icon: 'ri-megaphone-line',
-        title: 'Businesses running ads',
-        text: 'People who message from a Facebook or Instagram ad get a reply while they are still interested.',
-      },
-    ],
-  },
-  setup: {
-    heading: 'How we set it up',
-    text: 'We start with one job, usually the first reply to an enquiry, and add the next once it works well.',
-    steps: [
-      { title: 'Free 30-minute call', text: 'We go through the messages you get most and where replies are slow today.' },
-      { title: 'A demo for your business', text: 'You chat with it using your own questions and correct any answer you do not like.' },
-      { title: 'Launch and tune', text: 'It goes live with your team able to take over. We review the chats and improve the replies.' },
-    ],
-  },
+  stages: [
+    { icon: 'ri-whatsapp-line', label: 'Message arrives' },
+    { icon: 'ri-robot-2-line', label: 'AI replies' },
+    { icon: 'ri-user-add-line', label: 'Lead saved' },
+    { icon: 'ri-calendar-check-line', label: 'Follow-up set' },
+  ],
   faq: [
-    {
-      question: 'What is the difference between an AI chatbot and a WhatsApp bot?',
-      answer:
-        'An AI chatbot understands a question written in the customer’s own words. A basic WhatsApp bot follows fixed menus and buttons. We can combine both on WhatsApp: AI for questions, and simple buttons for steps such as booking.',
-    },
-    {
-      question: 'Can I keep my current WhatsApp number?',
-      answer:
-        'Often yes, but it depends on how the number is used today. We check this with you first, because moving a number can change how you use it on your phone.',
-    },
     {
       question: 'How much does WhatsApp automation cost?',
       answer:
-        'It depends on the number of messages and what has to be connected. WhatsApp also charges for some business messages. After the free call you get a written scope and estimate before you commit.',
+        'It depends on your messages and what we connect. WhatsApp also charges for some business messages. You get a written estimate before you commit.',
     },
     {
-      question: 'Do you work with businesses outside Ahmedabad?',
-      answer:
-        'Yes. We are based in Ahmedabad and set up WhatsApp automation for small businesses across Gujarat and the rest of India. It starts with the same free 30-minute call, wherever you are.',
+      question: 'Can I keep my current WhatsApp number?',
+      answer: 'Often yes. We check first, because moving a number can change how you use it on your phone.',
     },
     {
-      question: 'Can my team still reply themselves?',
-      answer: 'Yes. Your team can take over a conversation at any time, and sensitive or unusual messages are always passed to a person.',
+      question: 'Can my team still reply?',
+      answer: 'Yes. Your team can take over any chat, and unusual messages are passed to a person.',
+    },
+    {
+      question: 'AI chatbot or WhatsApp bot: what is the difference?',
+      answer: 'A basic bot follows fixed menus. An AI chatbot understands what the customer types. We can combine both on WhatsApp.',
+    },
+    {
+      question: 'Do you work outside Ahmedabad?',
+      answer: 'Yes. We are based in Ahmedabad and set up WhatsApp automation for small businesses in Gujarat and every other part of India.',
     },
   ],
   related: [
-    { label: 'AI receptionist in Ahmedabad', to: '/solutions/automation/ai-receptionist' },
+    { label: 'AI receptionist', to: '/solutions/automation/ai-receptionist' },
     { label: 'CRM & ERP solutions', to: '/solutions/crm-erp' },
-    { label: 'Guide: AI-enabled CRM for small business', to: '/blog/ai-enabled-crm-for-small-business-india' },
   ],
-  cta: {
-    title: 'Show us the messages you answer every day.',
-    text: 'We will look at which replies can run on their own, which need a person, and what is worth automating first.',
-    secondaryLabel: 'See all automation',
-    secondaryTo: '/solutions/automation',
-  },
 };

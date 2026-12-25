@@ -1,26 +1,15 @@
 import { Link } from 'react-router-dom';
 import Navbar from '@/pages/home/components/Navbar';
 import Footer from '@/pages/home/components/Footer';
-import PageHero from '@/components/feature/PageHero';
-import CtaBand from '@/components/feature/CtaBand';
 import usePageSeo from '@/hooks/usePageSeo';
 import useJsonLd from '@/hooks/useJsonLd';
 import type { ServiceContent } from './content';
+import ServiceDemo from './ServiceDemo';
 
-const serif = { fontFamily: '"Cormorant Garamond", serif' };
-const headingClass = 'text-[1.8rem] md:text-[2.1rem] lg:text-[2.4rem] leading-[1.14] font-bold text-white tracking-tight';
-
-function Eyebrow({ children }: { children: string }) {
-  return (
-    <p className="text-[11px] tracking-[0.3em] uppercase text-blue-300 font-mono mb-5">
-      <span className="inline-block w-6 h-px bg-blue-300/70 align-middle mr-3"></span>
-      {children}
-    </p>
-  );
-}
+const serif = { fontFamily: '"Cormorant Garamond", "Times New Roman", serif' };
 
 export default function ServicePage({ content }: { content: ServiceContent }) {
-  const { seo, work, uses, setup, faq, related, cta } = content;
+  const { seo, channel, eyebrow, title, intro, scenarios, stages, faq, related } = content;
 
   usePageSeo(seo);
   useJsonLd(
@@ -39,157 +28,71 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />
-      <PageHero
-        eyebrow={content.eyebrow}
-        crumb="Automation"
-        title={
-          <>
-            {content.title[0]}
-            <br className="hidden md:block" /> {content.title[1]}
-          </>
-        }
-        intro={content.intro}
-        image="/images/hero-automation.webp"
-        imageAlt={content.imageAlt}
-        badgeIcon={content.badge.icon}
-        badgeLabel={content.badge.label}
-        badgeMeta={content.badge.meta}
-        chips={content.chips}
-        watermark={content.watermark}
-      />
 
-      <section className="relative w-full bg-night-950 py-16 md:py-20 lg:py-24 border-t border-white/10">
-        <div className="relative px-4 md:px-16 lg:px-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-          <div data-reveal className="lg:col-span-7">
-            <Eyebrow>What it does</Eyebrow>
-            <h2 className={headingClass} style={serif}>
-              {work.heading}
-            </h2>
-            <p className="mt-4 text-[14.5px] leading-[1.85] text-slate-300 max-w-[520px]">{work.text}</p>
-            <ul className="mt-6 space-y-3">
-              {work.bullets.map((bullet) => (
-                <li key={bullet} className="flex items-start gap-3 text-[13px] leading-[1.7] text-slate-300">
-                  <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full border border-blue-400/25 flex items-center justify-center">
-                    <i className="ri-check-line w-3 h-3 flex items-center justify-center text-[11px] text-blue-300"></i>
-                  </span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="relative w-full overflow-hidden bg-night-950 pt-28 pb-16 md:pt-32 md:pb-20 lg:pt-28">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-[620px] w-[620px] rounded-full bg-blue-600/20 blur-3xl"></div>
+        <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-60 mask-radial-fade"></div>
 
-          <div data-reveal className="lg:col-span-5 w-full rounded-[22px] border border-white/10 bg-night-800/60 p-5 md:p-6">
-            <p className="mb-5 text-[9px] tracking-[0.28em] uppercase text-slate-400 font-mono">How it runs</p>
-            <ol>
-              {work.flow.map((step, index) => {
-                const last = index === work.flow.length - 1;
-                return (
-                  <li key={step} className="relative flex items-center gap-3 pb-5 last:pb-0">
-                    {!last && (
-                      <span aria-hidden="true" className="absolute left-[15px] top-8 bottom-0 w-px bg-blue-400/30"></span>
-                    )}
-                    <span
-                      className={`relative w-8 h-8 shrink-0 rounded-full border flex items-center justify-center text-[10px] font-mono ${
-                        last ? 'bg-blue-700 border-blue-500 text-white' : 'bg-night-900 border-blue-400/25 text-blue-300'
-                      }`}
-                    >
-                      {index + 1}
-                    </span>
-                    <span className="text-[13px] leading-tight text-white">{step}</span>
-                  </li>
-                );
-              })}
-            </ol>
-            <p className="mt-5 flex items-center gap-2 rounded-lg border border-blue-400/25 bg-night-900 px-3 py-2.5 text-[11.5px] leading-snug text-slate-300">
-              <i className="ri-user-shared-line w-3.5 h-3.5 shrink-0 flex items-center justify-center text-[14px] text-blue-300"></i>
-              {work.flowNote}
+        <div className="relative grid grid-cols-1 items-center gap-12 px-6 md:px-16 lg:grid-cols-12 lg:gap-10 lg:px-28">
+          <div data-reveal className="lg:col-span-5">
+            <p className="mb-6 text-[11px] tracking-[0.3em] uppercase text-blue-300 font-mono">
+              <span className="mr-3 inline-block h-px w-6 bg-blue-400/70 align-middle"></span>
+              {eyebrow}
+            </p>
+            <h1 className="text-4xl md:text-5xl xl:text-[3.5rem] leading-[1.05] font-bold text-white tracking-tight" style={serif}>
+              {title[0]}
+              <br className="hidden md:block" /> {title[1]}
+            </h1>
+            <p className="mt-6 max-w-[440px] text-[15px] leading-[1.8] text-slate-300">{intro}</p>
+            <Link
+              to="/contact"
+              className="mt-8 flex w-full items-center justify-center gap-2 rounded-md bg-blue-700 px-6 py-3.5 text-[13.5px] font-medium text-white transition hover:bg-blue-500 cursor-pointer whitespace-nowrap sm:inline-flex sm:w-auto"
+            >
+              Get a demo for my business
+              <i className="ri-arrow-right-line flex h-4 w-4 items-center justify-center"></i>
+            </Link>
+            <p className="mt-5 flex items-start gap-2 text-[12.5px] leading-[1.6] text-slate-400">
+              <i className="ri-map-pin-line mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center text-blue-400"></i>
+              Based in Ahmedabad, working across India
             </p>
           </div>
-        </div>
-      </section>
 
-      <section className="relative w-full bg-night-950 py-16 md:py-20 lg:py-24 border-t border-white/10">
-        <div className="relative px-4 md:px-16 lg:px-28">
-          <div data-reveal>
-            <Eyebrow>Who it is for</Eyebrow>
-            <h2 className={headingClass} style={serif}>
-              {uses.heading}
-            </h2>
-            <p className="mt-4 text-[14px] leading-[1.85] text-slate-300 max-w-[520px]">{uses.text}</p>
-          </div>
-          <div data-reveal-stagger className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {uses.items.map((item) => (
-              <div key={item.title} className="stagger-child rounded-[18px] border border-white/10 bg-white/[0.03] p-5 md:p-6">
-                <span className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center">
-                  <i className={`${item.icon} w-4 h-4 flex items-center justify-center text-[16px] text-blue-300`}></i>
-                </span>
-                <h3 className="mt-4 text-[18px] leading-tight font-semibold text-white tracking-tight" style={serif}>
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[12.5px] leading-[1.75] text-slate-300">{item.text}</p>
-              </div>
-            ))}
+          <div className="lg:col-span-7">
+            <ServiceDemo channel={channel} scenarios={scenarios} stages={stages} />
           </div>
         </div>
       </section>
 
-      <section className="relative w-full bg-night-950 py-16 md:py-20 lg:py-24 border-t border-white/10">
-        <div className="relative px-4 md:px-16 lg:px-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-          <div data-reveal className="lg:col-span-4">
-            <Eyebrow>Getting started</Eyebrow>
-            <h2 className={headingClass} style={serif}>
-              {setup.heading}
-            </h2>
-            <p className="mt-4 text-[14px] leading-[1.8] text-slate-300 max-w-[360px]">{setup.text}</p>
-          </div>
-          <div data-reveal-stagger className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {setup.steps.map((step, index) => (
-              <div key={step.title} className="stagger-child rounded-[18px] border border-white/10 bg-night-900 p-5">
-                <span className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono">{`0${index + 1}`}</span>
-                <h3 className="mt-3 text-[18px] leading-tight font-semibold text-white tracking-tight" style={serif}>
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-[12.5px] leading-[1.7] text-slate-300">{step.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative w-full bg-night-950 py-16 md:py-20 lg:py-24 border-t border-white/10">
-        <div className="relative px-4 md:px-16 lg:px-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-          <div data-reveal className="lg:col-span-4">
-            <Eyebrow>Questions</Eyebrow>
-            <h2 className={headingClass} style={serif}>
-              What owners ask us first
-            </h2>
-            <ul className="mt-6 space-y-3 text-[13px] leading-[1.7]">
-              {related.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="text-blue-300 underline decoration-blue-300/40 underline-offset-2 hover:decoration-blue-300 transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <dl className="lg:col-span-8">
+      <section className="relative w-full border-t border-white/10 bg-night-950 py-14 md:py-16">
+        <div className="mx-auto max-w-[820px] px-6 md:px-16 lg:px-0">
+          <h2 className="text-[1.8rem] md:text-[2.1rem] leading-[1.14] font-bold text-white tracking-tight" style={serif}>
+            Quick answers
+          </h2>
+          <div className="mt-6 border-b border-white/10">
             {faq.map((item) => (
-              <div key={item.question} data-reveal className="border-t border-white/10 py-6 first:border-t-0 first:pt-0">
-                <dt className="text-[19px] leading-snug font-semibold text-white" style={serif}>
+              <details key={item.question} className="group border-t border-white/10">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[14.5px] text-white [&::-webkit-details-marker]:hidden">
                   {item.question}
-                </dt>
-                <dd className="mt-2 text-[14px] leading-[1.85] text-slate-300">{item.answer}</dd>
-              </div>
+                  <i className="ri-add-line flex h-5 w-5 shrink-0 items-center justify-center text-[18px] text-blue-300 transition-transform group-open:rotate-45"></i>
+                </summary>
+                <p className="max-w-[640px] pb-5 text-[14px] leading-[1.8] text-slate-300">{item.answer}</p>
+              </details>
             ))}
-          </dl>
+          </div>
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
+            {related.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="text-blue-300 underline decoration-blue-300/40 underline-offset-2 transition-colors hover:decoration-blue-300"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </p>
         </div>
       </section>
 
-      <CtaBand title={cta.title} text={cta.text} secondaryLabel={cta.secondaryLabel} secondaryTo={cta.secondaryTo} />
       <Footer />
     </main>
   );

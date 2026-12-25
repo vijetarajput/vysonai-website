@@ -49,13 +49,13 @@ export const pageSeo = {
   ),
   aiReceptionist: page(
     '/solutions/automation/ai-receptionist',
-    'AI Receptionist in Ahmedabad for Businesses | VYSON AI',
-    'AI receptionist for businesses in Ahmedabad, Gujarat and across India. Answers calls when you are busy or closed, notes details and helps book appointments.',
+    'AI Receptionist for Businesses in India | VYSON AI, Ahmedabad',
+    'AI receptionist for businesses across India. Answers calls when you are busy or closed, notes details and books appointments. Based in Ahmedabad, Gujarat.',
   ),
   whatsappAutomation: page(
     '/solutions/automation/whatsapp-automation',
-    'WhatsApp Automation Company in Ahmedabad | VYSON AI',
-    'WhatsApp automation for businesses in Ahmedabad, Gujarat and across India: instant replies, enquiries saved to your CRM, reminders and follow-ups.',
+    'WhatsApp Automation for Business in India | VYSON AI, Ahmedabad',
+    'WhatsApp automation for businesses across India: instant replies, enquiries saved to your CRM, reminders and follow-ups. Based in Ahmedabad, Gujarat.',
   ),
   about: page(
     '/about',
