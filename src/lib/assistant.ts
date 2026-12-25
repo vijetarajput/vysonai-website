@@ -15,6 +15,8 @@ export async function askAssistant(
   conversation: ChatMessage[],
   onReply: (reply: string) => void,
   signal: AbortSignal,
+  /** The visitor is in the middle of giving their details for a call. */
+  booking = false,
 ): Promise<'answered' | 'call'> {
   const recent = conversation
     .slice(-MAX_HISTORY)
@@ -22,7 +24,10 @@ export async function askAssistant(
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages: recent.slice(recent.findIndex((m) => m.role === 'user')) }),
+    body: JSON.stringify({
+      messages: recent.slice(recent.findIndex((m) => m.role === 'user')),
+      booking,
+    }),
     signal,
   });
   if (!response.ok || !response.body) throw new Error(`Chat failed with ${response.status}`);

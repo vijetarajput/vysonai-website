@@ -13,6 +13,8 @@ type Step = {
   field: BookingField;
   /** What the assistant says, given the answers so far. */
   question: (answers: BookingAnswers) => string;
+  /** Asks again after the visitor's own question was answered. */
+  again: string;
   inputType: 'text' | 'tel' | 'email';
   autoComplete: string;
   placeholder: string;
@@ -32,6 +34,7 @@ export const BOOKING_STEPS: Step[] = [
     field: 'name',
     question: () =>
       "Sure, I'd be happy to arrange a call! First, please tell me your full name by typing it here, so I get the spelling right.",
+    again: 'Now, to arrange your call, please type your full name.',
     inputType: 'text',
     autoComplete: 'name',
     placeholder: 'Type your full name',
@@ -41,6 +44,7 @@ export const BOOKING_STEPS: Step[] = [
     field: 'company',
     question: (answers) =>
       `Nice to meet you, ${firstName(answers)}! And what is your company name? Please type it here. If you do not have one, type 'None'.`,
+    again: "Now, back to your call. What is your company name? If you do not have one, type 'None'.",
     inputType: 'text',
     autoComplete: 'organization',
     placeholder: "Company name, or 'None'",
@@ -50,6 +54,7 @@ export const BOOKING_STEPS: Step[] = [
     field: 'mobile',
     question: (answers) =>
       `${answers.company === 'None' ? 'No problem at all.' : 'Great, thank you.'} Which mobile number can we reach you on? Please type it here, so I do not note down a wrong number.`,
+    again: 'Now, back to your call. Which mobile number can we reach you on?',
     inputType: 'tel',
     autoComplete: 'tel',
     placeholder: '98765 43210',
@@ -59,6 +64,7 @@ export const BOOKING_STEPS: Step[] = [
     field: 'email',
     question: () =>
       'Got it. And your email address? Please type this one too, so I do not miss a letter.',
+    again: 'Now, back to your call. What is your email address?',
     inputType: 'email',
     autoComplete: 'email',
     placeholder: 'you@company.com',
@@ -68,6 +74,7 @@ export const BOOKING_STEPS: Step[] = [
     field: 'solution',
     question: (answers) =>
       `Perfect, thank you ${firstName(answers)}. Now tell me, what kind of solution are you looking for?`,
+    again: 'Now, back to your call. What kind of solution are you looking for?',
     inputType: 'text',
     autoComplete: 'off',
     placeholder: 'Type your answer',
@@ -78,6 +85,7 @@ export const BOOKING_STEPS: Step[] = [
     field: 'extra',
     question: (answers) =>
       `${answers.solution === NOT_SURE ? "That's okay, our team will guide you." : "Alright, I've noted that."} Is there anything extra you want me to know before the call?`,
+    again: 'Is there anything else you want me to know before the call?',
     inputType: 'text',
     autoComplete: 'off',
     placeholder: 'Type your answer',
@@ -90,6 +98,13 @@ const NO_COMPANY = /^['"‘“]?(none|no|nil|na|n\/a|nothing|nahi|nahin|-)[.'"�
 const NO_EXTRA =
   /^(no|none|nope|nothing|nahi|nahin|bas|no,? thanks?|no,? thank you|no,? that'?s (all|it)|nothing (else|extra))[.!]?$/i;
 
+const NAME_INTRO = /^(?:(?:hi|hello|hey)[\s,]+)?(?:my (?:full )?name is|i am|i'm|this is|name\s*[:-]|mera naam|main)\s+/i;
+
+const cleanName = (text: string) => {
+  const name = text.replace(/’/g, "'").replace(NAME_INTRO, '');
+  return name === text ? name : name.replace(/\s+(?:hai|hoon|hu|hun)[.!]?$/i, '');
+};
+
 /** Returns the cleaned answer, or the message to show when it can't be used. */
 export function checkAnswer(
   field: BookingField,
@@ -98,7 +113,7 @@ export function checkAnswer(
   const text = raw.trim();
   switch (field) {
     case 'name':
-      return /\p{L}/u.test(text) ? { value: text } : { error: 'Please type your full name.' };
+      return /\p{L}/u.test(text) ? { value: cleanName(text) } : { error: 'Please type your full name.' };
     case 'company':
       return text
         ? { value: NO_COMPANY.test(text) ? 'None' : text }
@@ -175,7 +190,7 @@ const NOT_ASKING = [
 ];
 
 const OFFERS_CALL = new RegExp(
-  `\\b(?:book|arrange|schedule|set\\s?up)\\b.{0,50}\\b${MEETING}\\b.*\\?`,
+  `(?:\\b(?:book|arrange|schedule|set\\s?up)\\b.{0,50}\\b${MEETING}\\b|\\b${MEETING}\\b.{0,20}\\b(?:book|arrange|schedule)\\b).*\\?`,
   's',
 );
 const YES =
@@ -195,4 +210,50 @@ export function wantsCall(message: string, previousReply = ''): boolean {
   if (YES.test(text) && OFFERS_CALL.test(previousReply.toLowerCase())) return true;
   if (NOT_ASKING.some((pattern) => pattern.test(text))) return false;
   return WANTS_CALL.some((pattern) => pattern.test(text));
+}
+
+/* ------------------------------------------------------------------ */
+/*  Noticing a question in the middle of the booking                   */
+/* ------------------------------------------------------------------ */
+
+// "Will Smith" and "Can Yilmaz" are names, so these words only count before "you", "it" and so on.
+const ASKS =
+  /^(?:(?:and|but|so|ok|okay|first|wait|hi|hello|hey|please|sir|actually)[\s,]+)*(?:what|what'?s|which|why|when|where|who|whose|how (?:much|many|long|soon|fast|do|does|did|can|is|are|will|would|to|about)|(?:can|could|do|does|did|is|are|will|would|should|have|has) (?:you|u|i|we|it|this|that|there|they|the|your|my|vyson|ai)|tell me|explain|i have (?:a |some )?(?:question|doubt|query)|(?:i|we) (?:want|need|would like) to (?:know|ask))\b/;
+
+// Compared with whole words, because "कब" (when) also starts the name "कबीर".
+const QUESTION_WORDS = new Set(
+  (
+    'kya kaise kaisa kaisi kaun kaunsa kaunsi konsa konsi kitna kitne kitni kab kyu kyun kyon kahan batao bataiye bataye batado ' +
+    'shu ketla ketlu ketli kyare kevi kevu kayu ' +
+    'क्या कैसे कैसा कैसी कौन कौनसा कौनसी कितना कितने कितनी कब क्यों क्यूं कहाँ कहां बताओ बताइए बताइये ' +
+    'શું કેમ કેટલા કેટલું કેટલી કેટલો ક્યારે ક્યાં કેવી કેવું કેવા કોણ કઈ કયું કયા'
+  ).split(' '),
+);
+
+/** A sentence such as "I need a website", where a name was asked for. */
+const TALKS_ABOUT_WORK =
+  /^(?:(?:i|we) (?:want|need|have|am looking|are looking|would like)|give me|show me|mujhe|muje|mane|hume|humein|hamein|hame)\b/;
+
+const CANCELS =
+  /^(?:cancel|stop|exit|quit|never ?mind|leave it|not now|rehne do|rahne do|(?:i )?(?:don'?t|do not) want (?:a |the |to )?(?:call|book|continue).*|(?:call )?(?:nahi|nahin) (?:chahiye|karna|karni))[.!]?$/;
+
+const normalize = (raw: string) => raw.toLowerCase().replace(/’/g, "'").trim();
+
+export const cancelsBooking = (raw: string) => CANCELS.test(normalize(raw));
+
+/** True when the visitor asked us something instead of answering the booking question. */
+export function asksSomething(field: BookingField, raw: string): boolean {
+  if ((field === 'mobile' || field === 'email') && 'value' in checkAnswer(field, raw)) return false;
+  const text = normalize(raw);
+  const words = text.split(/[\s,.!?।]+/).filter(Boolean);
+  if (/\?\s*$/.test(text) || ASKS.test(text)) return true;
+  // The last two answers are free text, where "bataiye" or "I need" is a normal part of the answer.
+  if (field === 'solution' || field === 'extra') return false;
+  if (words.some((word) => QUESTION_WORDS.has(word))) return true;
+  if (field !== 'name' && field !== 'company') return false;
+  return (
+    TALKS_ABOUT_WORK.test(text) ||
+    wantsCall(text) ||
+    (field === 'name' && cleanName(raw.trim()).split(/\s+/).length > 6)
+  );
 }
