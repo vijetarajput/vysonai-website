@@ -41,7 +41,7 @@ export const policySections: LegalSection[] = [
           },
           {
             label: 'Chat messages',
-            text: 'anything you type in our chat widget, including a written transcript if you choose to talk to it by voice.',
+            text: 'anything you type in our chat widget. An AI model reads your questions to write the answers.',
           },
           {
             label: 'Project details',
@@ -116,6 +116,7 @@ export const policySections: LegalSection[] = [
         items: [
           { text: 'Website hosting and infrastructure providers.' },
           { text: 'Form handling and email delivery providers.' },
+          { text: 'AI service providers that write the answers in our chat widget.' },
           { text: 'Analytics providers that show us how the website is being used.' },
           { text: 'Our own team members and contractors who work on your enquiry or project.' },
         ],
