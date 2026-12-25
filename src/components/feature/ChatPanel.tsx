@@ -4,6 +4,7 @@ import { HANDOVER, startVoice, streamChat, type VoiceCall } from '@/lib/assistan
 import {
   BOOKING_STEPS,
   checkAnswer,
+  firstName,
   toEnquiry,
   wantsCall,
   type BookingAnswers,
@@ -12,7 +13,7 @@ import { submitEnquiry } from '@/lib/submitEnquiry';
 
 type Props = { visible: boolean; onClose: () => void; onCallChange: (onCall: boolean) => void };
 type Message = { id: number; role: 'user' | 'assistant'; text: string };
-type Booking = { step: number; answers: BookingAnswers; status: 'asking' | 'sending' | 'failed' };
+type Booking = { step: number; answers: BookingAnswers; status: 'typing' | 'asking' | 'sending' | 'failed' };
 
 const CONTACT_EMAIL = 'contact@vysonai.com';
 /** How long a spoken answer has to pause before it counts as finished. */
@@ -20,6 +21,9 @@ const ANSWER_PAUSE_MS = 2500;
 /** A silent call can be ended by the server, so a visitor who is still typing hears a reminder. */
 const REMINDER_MS = 20_000;
 const MAX_REMINDERS = 4;
+/** How long the typing dots show before the assistant's next line, longer for a longer line. */
+const typingTime = (text: string, onCall: boolean) =>
+  onCall ? 600 : Math.min(2200, 900 + text.length * 9);
 
 /** Shows **bold** text and [links](https://…) from the assistant's replies. */
 function formatReply(text: string): ReactNode[] {
@@ -40,6 +44,8 @@ function formatReply(text: string): ReactNode[] {
 export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
+  /** The dots before one of the website's own lines; "replying" covers the live assistant. */
+  const [typing, setTyping] = useState(false);
   const [replying, setReplying] = useState(false);
   const [voice, setVoice] = useState<'off' | 'connecting' | 'on'>('off');
   const [booking, setBookingState] = useState<Booking | null>(null);
@@ -50,6 +56,7 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
   const attemptRef = useRef(0);
   const sessionRef = useRef<string | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
+  const typingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastReplyRef = useRef('');
   const usedVoiceRef = useRef(false);
   const spokenRef = useRef('');
@@ -73,10 +80,16 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
     return id;
   };
 
-  /** Shows a line from the website itself and, on a voice call, speaks it. */
-  const tellVisitor = (text: string) => {
-    add('assistant', text);
-    callRef.current?.say(text);
+  /** After a moment of typing dots, shows a line and, on a voice call, speaks it. */
+  const tellVisitor = (text: string, onSaid?: () => void) => {
+    clearTimeout(typingTimer.current);
+    setTyping(true);
+    typingTimer.current = setTimeout(() => {
+      setTyping(false);
+      add('assistant', text);
+      callRef.current?.say(text);
+      onSaid?.();
+    }, typingTime(text, Boolean(callRef.current)));
   };
 
   const resetSpokenAnswer = () => {
@@ -93,14 +106,21 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
     }, REMINDER_MS);
   };
 
-  const ask = (step: number, answers: BookingAnswers) => {
+  /** Says a line of the current question, then waits for the answer. */
+  const prompt = (text: string, step: number, answers: BookingAnswers) => {
+    const { typedOnly } = BOOKING_STEPS[step];
     resetSpokenAnswer();
-    setBooking({ step, answers, status: 'asking' });
-    callRef.current?.setMuted(BOOKING_STEPS[step].typedOnly);
-    tellVisitor(BOOKING_STEPS[step].question);
-    if (callRef.current && BOOKING_STEPS[step].typedOnly) remindWhileTyping();
-    inputRef.current?.focus();
+    setBooking({ step, answers, status: 'typing' });
+    callRef.current?.setMuted(true);
+    tellVisitor(text, () => {
+      setBooking({ step, answers, status: 'asking' });
+      callRef.current?.setMuted(typedOnly);
+      if (callRef.current && typedOnly) remindWhileTyping();
+    });
   };
+
+  const ask = (step: number, answers: BookingAnswers) =>
+    prompt(BOOKING_STEPS[step].question(answers), step, answers);
 
   const startBooking = () => {
     if (bookingRef.current) return;
@@ -115,8 +135,7 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
     resetSpokenAnswer();
     setBooking(null);
     callRef.current?.bookingEnded(sent);
-    callRef.current?.setMuted(false);
-    tellVisitor(text);
+    tellVisitor(text, () => callRef.current?.setMuted(false));
   };
 
   const send = async (answers: BookingAnswers) => {
@@ -127,7 +146,7 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
     if (result.ok === true) {
       endBooking(
         true,
-        'Thank you! Your details have reached our team. We will contact you shortly to arrange the call.',
+        `Thank you so much, ${firstName(answers)}! Your details have reached our team. We will contact you shortly to arrange the call.`,
       );
       return;
     }
@@ -144,9 +163,7 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
     add('user', raw.trim());
     const checked = checkAnswer(field, raw);
     if ('error' in checked) {
-      resetSpokenAnswer();
-      tellVisitor(checked.error);
-      if (callRef.current && BOOKING_STEPS[current.step].typedOnly) remindWhileTyping();
+      prompt(checked.error, current.step, current.answers);
       return;
     }
     const answers = { ...current.answers, [field]: checked.value };
@@ -190,7 +207,8 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
 
   const submitText = (raw: string) => {
     const text = raw.trim();
-    if (!text) return;
+    // While the next question is on its way, the text stays in the box.
+    if (!text || typing) return;
     setInput('');
     if (bookingRef.current) {
       answer(text);
@@ -287,20 +305,24 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
     abortRef.current?.abort();
     clearTimeout(pauseTimer.current);
     clearInterval(reminderTimer.current);
+    clearTimeout(typingTimer.current);
     callRef.current?.end();
     callRef.current = null;
   }, []);
   useEffect(() => stopEverything, [stopEverything]);
 
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [messages, replying, booking, visible]);
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
+  }, [messages, replying, typing, booking, visible]);
 
   useEffect(() => {
     if (visible) inputRef.current?.focus();
-  }, [visible]);
+  }, [visible, booking?.step, booking?.status]);
 
   const step = booking ? BOOKING_STEPS[booking.step] : null;
+  const sending = booking?.status === 'sending';
+  const showDots =
+    typing || sending || (replying && messages[messages.length - 1]?.role === 'user');
   const asking = booking?.status === 'asking';
   const chipClass =
     'rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-[12.5px] font-medium text-blue-700 transition hover:bg-blue-100 cursor-pointer';
@@ -360,20 +382,23 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
         {messages.map((message) => (
           <div
             key={message.id}
-            className={`w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
+            className={`chat-bubble-in w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
               message.role === 'user' ? 'ml-auto bg-blue-600 text-white' : 'bg-slate-100'
             }`}
           >
             {message.role === 'user' ? message.text : formatReply(message.text)}
           </div>
         ))}
-        {(replying || booking?.status === 'sending') && (
-          <p className="text-[12.5px] text-slate-500">
-            {replying ? 'Typing…' : 'Sending your details…'}
-          </p>
+        {showDots && (
+          <div className="chat-bubble-in flex w-fit items-center gap-1.5 rounded-2xl bg-slate-100 px-4 py-3.5">
+            <span className="sr-only">{sending ? 'Sending your details' : 'Typing'}</span>
+            <span className="chat-dot"></span>
+            <span className="chat-dot"></span>
+            <span className="chat-dot"></span>
+          </div>
         )}
         {asking && step?.choices && (
-          <div className="flex flex-wrap gap-2">
+          <div className="chat-bubble-in flex flex-wrap gap-2">
             {step.choices.map((choice) => (
               <button key={choice} type="button" onClick={() => answer(choice)} className={chipClass}>
                 {choice}
@@ -418,8 +443,6 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
         >
           <input
             ref={inputRef}
-            // A new field per question, so the browser offers the matching autofill.
-            key={step?.field ?? 'chat'}
             name={step?.field ?? 'chat'}
             type={step?.inputType === 'tel' ? 'tel' : 'text'}
             inputMode={step?.inputType ?? 'text'}
@@ -429,13 +452,13 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
             placeholder={step?.placeholder ?? 'Type your message...'}
             maxLength={step?.maxLength ?? 1000}
             value={input}
-            disabled={Boolean(booking) && !asking}
+            disabled={sending || booking?.status === 'failed'}
             onChange={(event) => setInput(event.target.value)}
             className="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-[16px] text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-600 sm:text-[14px]"
           />
           <button
             type="submit"
-            disabled={!input.trim() || (replying && !booking)}
+            disabled={!input.trim() || typing || (replying && !booking)}
             aria-label="Send"
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition hover:bg-blue-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
           >

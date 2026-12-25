@@ -11,7 +11,8 @@ export type BookingAnswers = Partial<Record<BookingField, string>>;
 
 type Step = {
   field: BookingField;
-  question: string;
+  /** What the assistant says, given the answers so far. */
+  question: (answers: BookingAnswers) => string;
   /** Exact spelling matters here, so a voice visitor has to type the answer. */
   typedOnly: boolean;
   inputType: 'text' | 'tel' | 'email';
@@ -21,14 +22,18 @@ type Step = {
   choices?: string[];
 };
 
+const NOT_SURE = 'Not sure yet';
+
+export const firstName = (answers: BookingAnswers) => (answers.name ?? '').split(/\s+/)[0];
+
 export const NOTHING_EXTRA = "No, that's all";
 
 /** The questions of the booking form, in the order the assistant asks them. */
 export const BOOKING_STEPS: Step[] = [
   {
     field: 'name',
-    question:
-      "Sure, let's arrange your call. Please tell me your full name by typing it here, so the spelling is right.",
+    question: () =>
+      "Sure, I'd be happy to arrange a call! First, please tell me your full name by typing it here, so I get the spelling right.",
     typedOnly: true,
     inputType: 'text',
     autoComplete: 'name',
@@ -37,7 +42,8 @@ export const BOOKING_STEPS: Step[] = [
   },
   {
     field: 'company',
-    question: "Please type your company name here. If you do not have one, type 'None'.",
+    question: (answers) =>
+      `Nice to meet you, ${firstName(answers)}! And what is your company name? Please type it here. If you do not have one, type 'None'.`,
     typedOnly: true,
     inputType: 'text',
     autoComplete: 'organization',
@@ -46,7 +52,8 @@ export const BOOKING_STEPS: Step[] = [
   },
   {
     field: 'mobile',
-    question: 'Please type your mobile number here, so I do not note down a wrong number.',
+    question: (answers) =>
+      `${answers.company === 'None' ? 'No problem at all.' : 'Great, thank you.'} Which mobile number can we reach you on? Please type it here, so I do not note down a wrong number.`,
     typedOnly: true,
     inputType: 'tel',
     autoComplete: 'tel',
@@ -55,7 +62,8 @@ export const BOOKING_STEPS: Step[] = [
   },
   {
     field: 'email',
-    question: 'Please type your email address here, so no letter is missed.',
+    question: () =>
+      'Got it. And your email address? Please type this one too, so I do not miss a letter.',
     typedOnly: true,
     inputType: 'email',
     autoComplete: 'email',
@@ -64,17 +72,19 @@ export const BOOKING_STEPS: Step[] = [
   },
   {
     field: 'solution',
-    question: 'What kind of solution are you looking for?',
+    question: (answers) =>
+      `Perfect, thank you ${firstName(answers)}. Now tell me, what kind of solution are you looking for?`,
     typedOnly: false,
     inputType: 'text',
     autoComplete: 'off',
     placeholder: 'Type your answer',
     maxLength: 300,
-    choices: ['Website or web app', 'CRM & ERP system', 'Automation & AI agents', 'Not sure yet'],
+    choices: ['Website or web app', 'CRM & ERP system', 'Automation & AI agents', NOT_SURE],
   },
   {
     field: 'extra',
-    question: 'Is there anything extra you want me to know?',
+    question: (answers) =>
+      `${answers.solution === NOT_SURE ? "That's okay, our team will guide you." : "Alright, I've noted that."} Is there anything extra you want me to know before the call?`,
     typedOnly: false,
     inputType: 'text',
     autoComplete: 'off',
@@ -107,13 +117,13 @@ export function checkAnswer(
         ? { value: phone.formatted }
         : {
             error:
-              'That mobile number does not look right. Please check it and type it again. Outside India, start with + and your country code.',
+              'Hmm, that mobile number does not look right. Could you check it and type it again? Outside India, start with + and your country code.',
           };
     }
     case 'email':
       return isValidEmail(text)
         ? { value: normalizeEmail(text) }
-        : { error: 'That email address does not look right. Please check it and type it again.' };
+        : { error: 'Hmm, that email address does not look right. Could you check it and type it again?' };
     case 'solution':
       return text ? { value: text } : { error: 'Please tell me what kind of solution you need.' };
     case 'extra':
