@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { askAssistant, type ChatMessage } from '@/lib/assistant';
+import { HANDOVER, startVoice, streamChat, type VoiceCall } from '@/lib/assistant';
 import {
   BOOKING_STEPS,
   checkAnswer,
@@ -12,13 +12,19 @@ import {
 } from '@/lib/booking';
 import { submitEnquiry } from '@/lib/submitEnquiry';
 
-type Props = { visible: boolean; onClose: () => void };
+type Props = { visible: boolean; onClose: () => void; onCallChange: (onCall: boolean) => void };
 type Message = { id: number; role: 'user' | 'assistant'; text: string };
 type Booking = { step: number; answers: BookingAnswers; status: 'typing' | 'asking' | 'sending' | 'failed' };
 
 const CONTACT_EMAIL = 'contact@vysonai.com';
+/** How long a spoken answer has to pause before it counts as finished. */
+const ANSWER_PAUSE_MS = 2500;
+/** A silent call can be ended by the server, so a visitor who is still typing hears a reminder. */
+const REMINDER_MS = 20_000;
+const MAX_REMINDERS = 4;
 /** How long the typing dots show before the assistant's next line, longer for a longer line. */
-const typingTime = (text: string) => Math.min(2200, 900 + text.length * 9);
+const typingTime = (text: string, onCall: boolean) =>
+  onCall ? 600 : Math.min(2200, 900 + text.length * 9);
 
 /** Shows **bold** text and [links](https://…) from the assistant's replies. */
 function formatReply(text: string): ReactNode[] {
@@ -36,24 +42,39 @@ function formatReply(text: string): ReactNode[] {
   });
 }
 
-export default function ChatPanel({ visible, onClose }: Props) {
+export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   /** The dots before one of the website's own lines; "replying" covers the live assistant. */
   const [typing, setTyping] = useState(false);
   const [replying, setReplying] = useState(false);
-  const [booking, setBooking] = useState<Booking | null>(null);
+  const [voice, setVoice] = useState<'off' | 'connecting' | 'on'>('off');
+  const [booking, setBookingState] = useState<Booking | null>(null);
 
-  /** What the assistant is told of the conversation. The call details never go in here. */
-  const conversationRef = useRef<ChatMessage[]>([]);
+  // Voice events arrive outside React, so they read the current values from refs.
+  const bookingRef = useRef<Booking | null>(null);
+  const callRef = useRef<VoiceCall | null>(null);
+  const attemptRef = useRef(0);
+  const sessionRef = useRef<string | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
   const typingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastReplyRef = useRef('');
   /** Set once the details are sent, until the visitor says something new. */
   const justBookedRef = useRef(false);
+  const usedVoiceRef = useRef(false);
+  const spokenRef = useRef('');
+  const pauseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const reminderTimer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  /** The booking questions are already on screen, so their transcript is not shown. */
+  const hideSpeechRef = useRef(false);
   const nextId = useRef(1);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const setBooking = (next: Booking | null) => {
+    bookingRef.current = next;
+    setBookingState(next);
+  };
 
   const add = (role: Message['role'], text: string) => {
     const id = nextId.current++;
@@ -62,42 +83,70 @@ export default function ChatPanel({ visible, onClose }: Props) {
     return id;
   };
 
-  /** Shows a line after a moment of typing dots. */
+  /** After a moment of typing dots, shows a line and, on a voice call, speaks it. */
   const tellVisitor = (text: string, onSaid?: () => void) => {
     clearTimeout(typingTimer.current);
     setTyping(true);
     typingTimer.current = setTimeout(() => {
       setTyping(false);
       add('assistant', text);
+      callRef.current?.say(text);
       onSaid?.();
-    }, typingTime(text));
+    }, typingTime(text, Boolean(callRef.current)));
+  };
+
+  const resetSpokenAnswer = () => {
+    clearTimeout(pauseTimer.current);
+    clearInterval(reminderTimer.current);
+    spokenRef.current = '';
+  };
+
+  const remindWhileTyping = () => {
+    let left = MAX_REMINDERS;
+    reminderTimer.current = setInterval(() => {
+      callRef.current?.say('Take your time. I am waiting for you to type your answer.');
+      if (--left === 0) clearInterval(reminderTimer.current);
+    }, REMINDER_MS);
   };
 
   /** Says a line of the current question, then waits for the answer. */
   const prompt = (text: string, step: number, answers: BookingAnswers) => {
+    const { typedOnly } = BOOKING_STEPS[step];
+    resetSpokenAnswer();
     setBooking({ step, answers, status: 'typing' });
-    tellVisitor(text, () => setBooking({ step, answers, status: 'asking' }));
+    callRef.current?.setMuted(true);
+    tellVisitor(text, () => {
+      setBooking({ step, answers, status: 'asking' });
+      callRef.current?.setMuted(typedOnly);
+      if (callRef.current && typedOnly) remindWhileTyping();
+    });
   };
 
   const ask = (step: number, answers: BookingAnswers) =>
     prompt(BOOKING_STEPS[step].question(answers), step, answers);
 
   const startBooking = () => {
-    if (booking) return;
+    if (bookingRef.current) return;
     abortRef.current?.abort();
-    setReplying(false);
+    hideSpeechRef.current = true;
+    usedVoiceRef.current = Boolean(callRef.current);
+    callRef.current?.bookingStarted();
     ask(0, {});
   };
 
   const endBooking = (sent: boolean, text: string) => {
+    resetSpokenAnswer();
     setBooking(null);
     justBookedRef.current = sent;
-    tellVisitor(text);
+    callRef.current?.bookingEnded(sent);
+    tellVisitor(text, () => callRef.current?.setMuted(false));
   };
 
   const send = async (answers: BookingAnswers) => {
+    resetSpokenAnswer();
+    callRef.current?.setMuted(true);
     setBooking({ step: BOOKING_STEPS.length - 1, answers, status: 'sending' });
-    const result = await submitEnquiry(toEnquiry(answers));
+    const result = await submitEnquiry(toEnquiry(answers, usedVoiceRef.current));
     if (result.ok === true) {
       endBooking(
         true,
@@ -112,16 +161,17 @@ export default function ChatPanel({ visible, onClose }: Props) {
   };
 
   const answer = (raw: string) => {
-    if (booking?.status !== 'asking') return;
-    const { field } = BOOKING_STEPS[booking.step];
+    const current = bookingRef.current;
+    if (!current || current.status !== 'asking') return;
+    const { field } = BOOKING_STEPS[current.step];
     add('user', raw.trim());
     const checked = checkAnswer(field, raw);
     if ('error' in checked) {
-      prompt(checked.error, booking.step, booking.answers);
+      prompt(checked.error, current.step, current.answers);
       return;
     }
-    const answers = { ...booking.answers, [field]: checked.value };
-    if (booking.step + 1 < BOOKING_STEPS.length) ask(booking.step + 1, answers);
+    const answers = { ...current.answers, [field]: checked.value };
+    if (current.step + 1 < BOOKING_STEPS.length) ask(current.step + 1, answers);
     else void send(answers);
   };
 
@@ -130,24 +180,24 @@ export default function ChatPanel({ visible, onClose }: Props) {
     abortRef.current?.abort();
     abortRef.current = controller;
     setReplying(true);
-    const asked: ChatMessage[] = [...conversationRef.current, { role: 'user', content: text }];
-    let answered = '';
+    let reply = '';
     let id = 0;
     try {
-      const outcome = await askAssistant(
-        asked,
-        (reply) => {
+      await streamChat(
+        text,
+        sessionRef.current,
+        (event) => {
           if (controller.signal.aborted) return;
-          answered = reply;
+          if (event.sessionId) sessionRef.current = event.sessionId;
+          if (!event.text) return;
+          reply += event.text;
           lastReplyRef.current = reply;
           if (!id) id = add('assistant', reply);
           else setMessages((all) => all.map((m) => (m.id === id ? { ...m, text: reply } : m)));
         },
         controller.signal,
       );
-      if (controller.signal.aborted) return;
-      if (outcome === 'call') startBooking();
-      else conversationRef.current = [...asked, { role: 'assistant', content: answered }];
+      if (!reply && !controller.signal.aborted) throw new Error('Empty reply');
     } catch {
       if (controller.signal.aborted) return;
       add(
@@ -164,7 +214,7 @@ export default function ChatPanel({ visible, onClose }: Props) {
     // While the next question is on its way, the text stays in the box.
     if (!text || typing) return;
     setInput('');
-    if (booking) {
+    if (bookingRef.current) {
       answer(text);
       return;
     }
@@ -172,19 +222,103 @@ export default function ChatPanel({ visible, onClose }: Props) {
     const previousReply = justBookedRef.current ? '' : lastReplyRef.current;
     const closing = justBookedRef.current ? replyAfterBooking(text) : undefined;
     justBookedRef.current = false;
+    hideSpeechRef.current = false;
     add('user', text);
-    if (closing) tellVisitor(closing);
+    if (closing && !callRef.current) tellVisitor(closing);
     else if (wantsCall(text, previousReply)) startBooking();
+    else if (callRef.current) callRef.current.sendText(text);
     else void chat(text);
   };
 
-  useEffect(
-    () => () => {
-      abortRef.current?.abort();
-      clearTimeout(typingTimer.current);
-    },
-    [],
-  );
+  const handleTranscript = (role: 'user' | 'assistant', text: string, isFinal: boolean) => {
+    const current = bookingRef.current;
+    if (role === 'assistant') {
+      if (!isFinal || hideSpeechRef.current) return;
+      add('assistant', text);
+      if (HANDOVER.test(text)) startBooking();
+      return;
+    }
+    if (!current) {
+      if (!isFinal) return;
+      const previousReply = justBookedRef.current ? '' : lastReplyRef.current;
+      justBookedRef.current = false;
+      hideSpeechRef.current = false;
+      add('user', text);
+      if (wantsCall(text, previousReply)) startBooking();
+      return;
+    }
+    if (current.status !== 'asking' || BOOKING_STEPS[current.step].typedOnly) return;
+    if (!spokenRef.current) callRef.current?.holdReplies();
+    clearTimeout(pauseTimer.current);
+    if (isFinal) spokenRef.current = `${spokenRef.current} ${text}`.trim();
+    if (spokenRef.current) {
+      pauseTimer.current = setTimeout(() => answer(spokenRef.current), ANSWER_PAUSE_MS);
+    }
+  };
+
+  // Voice handlers live as long as the call, so they go through the latest render.
+  const latest = useRef(handleTranscript);
+  latest.current = handleTranscript;
+
+  const callEnded = () => {
+    attemptRef.current++;
+    callRef.current = null;
+    resetSpokenAnswer();
+    setVoice('off');
+    onCallChange(false);
+  };
+
+  const startCall = async () => {
+    const attempt = ++attemptRef.current;
+    const isCurrent = () => attemptRef.current === attempt;
+    const failed = () => {
+      if (!isCurrent()) return;
+      callEnded();
+      add(
+        'assistant',
+        'The voice call could not go on. Please allow the microphone and try again, or type to me here.',
+      );
+    };
+    abortRef.current?.abort();
+    setReplying(false);
+    setVoice('connecting');
+    try {
+      const call = await startVoice({
+        onStart: () => isCurrent() && setVoice('on'),
+        onEnd: () => isCurrent() && callEnded(),
+        onError: () => {
+          // Noise filtering can fail without ending the call; "onEnd" reports a lost call.
+          console.warn('The voice call reported a problem');
+        },
+        onTranscript: (...args) => isCurrent() && latest.current(...args),
+      });
+      if (!isCurrent()) {
+        call.end();
+        return;
+      }
+      callRef.current = call;
+      onCallChange(true);
+    } catch {
+      failed();
+    }
+  };
+
+  const endCall = () => {
+    const call = callRef.current;
+    callEnded();
+    call?.end();
+  };
+
+  const stopEverything = useCallback(() => {
+    attemptRef.current++;
+    abortRef.current?.abort();
+    clearTimeout(pauseTimer.current);
+    clearInterval(reminderTimer.current);
+    clearTimeout(typingTimer.current);
+    callRef.current?.end();
+    callRef.current = null;
+  }, []);
+  useEffect(() => stopEverything, [stopEverything]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -216,7 +350,11 @@ export default function ChatPanel({ visible, onClose }: Props) {
           <p className="text-[12px] text-slate-500" aria-live="polite">
             {booking
               ? `Arranging your call, question ${booking.step + 1} of ${BOOKING_STEPS.length}`
-              : 'Ask us anything about our work'}
+              : voice === 'on'
+                ? 'Voice call is on'
+                : voice === 'connecting'
+                  ? 'Connecting the call…'
+                  : 'Type or talk to us'}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -246,7 +384,8 @@ export default function ChatPanel({ visible, onClose }: Props) {
         {messages.length === 0 && (
           <p className="text-[13.5px] leading-relaxed text-slate-600">
             Hi, I'm the VYSON AI assistant. Ask me about websites, CRM & ERP systems or business
-            automation. To arrange a call, just tell me and I will take your details here.
+            automation, or tap the microphone to talk. To arrange a call, just tell me and I will
+            take your details here.
           </p>
         )}
         {messages.map((message) => (
@@ -284,7 +423,14 @@ export default function ChatPanel({ visible, onClose }: Props) {
       </div>
 
       <footer className="border-t border-slate-200 px-3 py-3">
-        {asking && booking.step === 0 && (
+        {asking && voice === 'on' && (
+          <p className="mb-2 px-1 text-[12px] text-slate-600">
+            {step?.typedOnly
+              ? 'Please type this answer. The microphone is off for now.'
+              : 'Say your answer or type it.'}
+          </p>
+        )}
+        {asking && voice !== 'on' && booking.step === 0 && (
           <p className="mb-2 px-1 text-[12px] text-slate-500">
             Used only to arrange your call.{' '}
             <Link to="/privacy-policy" className="underline underline-offset-2">
@@ -326,6 +472,19 @@ export default function ChatPanel({ visible, onClose }: Props) {
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition hover:bg-blue-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
           >
             <i className="ri-send-plane-2-fill text-lg" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            onClick={voice === 'off' ? () => void startCall() : endCall}
+            aria-label={voice === 'off' ? 'Start voice call' : 'End voice call'}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white transition cursor-pointer ${
+              voice === 'off' ? 'bg-blue-600 hover:bg-blue-500' : 'bg-red-600 hover:bg-red-500'
+            }`}
+          >
+            <i
+              className={`${voice === 'off' ? 'ri-mic-line' : 'ri-phone-line'} text-lg`}
+              aria-hidden="true"
+            ></i>
           </button>
         </form>
       </footer>
