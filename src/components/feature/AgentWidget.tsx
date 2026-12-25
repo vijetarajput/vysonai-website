@@ -25,7 +25,7 @@ export default function AgentWidget() {
     script.setAttribute('size', 'compact');
     script.setAttribute('position', 'bottom-right');
     script.setAttribute('accent-color', '#2563EB');
-    script.setAttribute('button-base-color', '#0F172A');
+    script.setAttribute('button-base-color', '#2563EB');
     script.setAttribute('button-accent-color', '#FFFFFF');
     script.setAttribute('main-label', 'Talk with VYSON AI');
     script.setAttribute('start-button-text', 'Start');
