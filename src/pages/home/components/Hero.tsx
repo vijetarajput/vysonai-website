@@ -14,7 +14,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full bg-night-950 overflow-hidden pt-[72px] md:pt-[86px] lg:pt-[100px] pb-8 md:pb-11"
+      className="relative w-full bg-night-950 overflow-hidden pt-[72px] md:pt-[84px] pb-8 md:pb-11"
     >
       <div className="px-4 md:px-16 lg:px-28">
         {/* TOP ROW: Scroll Down */}

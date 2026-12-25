@@ -27,8 +27,8 @@ export default function AboutPage() {
         imageFit="contain"
         badgeAvatar={founderImage}
         badgeIcon="ri-user-line"
-        badgeLabel="Direct line"
-        badgeMeta="Message me directly on WhatsApp"
+        badgeLabel="Talk to me directly"
+        badgeMeta="Your idea, straight to the founder"
         photoBadge="Direct access · talk to the founder"
         badgeTo="/contact"
         imageCaption={{
