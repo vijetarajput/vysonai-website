@@ -247,9 +247,6 @@ export default function ChatPanel({ visible, onClose }: Props) {
           <p className="text-[13.5px] leading-relaxed text-slate-600">
             Hi, I'm the VYSON AI assistant. Ask me about websites, CRM & ERP systems or business
             automation. To arrange a call, just tell me and I will take your details here.
-            <span className="mt-2 block text-[12px] text-slate-500">
-              Google's AI writes the answers, so please do not type private details in a question.
-            </span>
           </p>
         )}
         {messages.map((message) => (
@@ -296,9 +293,17 @@ export default function ChatPanel({ visible, onClose }: Props) {
           </p>
         )}
         {!booking && (
-          <button type="button" onClick={startBooking} className={`${chipClass} mb-2`}>
-            Arrange a call
-          </button>
+          <div className="mb-2 flex items-center justify-between gap-3 pr-1">
+            <button type="button" onClick={startBooking} className={chipClass}>
+              Arrange a call
+            </button>
+            <Link
+              to="/privacy-policy"
+              className="text-[12px] text-slate-500 underline underline-offset-2"
+            >
+              Privacy
+            </Link>
+          </div>
         )}
         <form
           onSubmit={(event: FormEvent) => {
