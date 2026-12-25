@@ -66,6 +66,7 @@ export const heroSteps = [
   },
 ];
 
+// A project with an empty url shows a blank preview and no link.
 export const webProjects = [
   {
     no: '01',
@@ -73,7 +74,6 @@ export const webProjects = [
     type: 'Portfolio-led website',
     blurb:
       'A modern website concept for an interior design studio, showcasing its portfolio, services and creative brand identity.',
-    // Preview stays blank until the demo is published on Vercel; add its link here.
     url: '',
     domain: '',
   },
@@ -83,8 +83,8 @@ export const webProjects = [
     type: 'Fitness & membership website',
     blurb:
       'A professional fitness website concept featuring gym services, fitness programmes and membership information.',
-    url: 'https://fitness-hub.readdy.co/',
-    domain: 'fitness-hub.readdy.co',
+    url: '',
+    domain: '',
   },
   {
     no: '03',
@@ -92,8 +92,8 @@ export const webProjects = [
     type: 'E-commerce catalogue website',
     blurb:
       'An elegant e-commerce website concept for a jewellery brand, showcasing jewellery collections and product presentation.',
-    url: 'https://jewellery-demo.readdy.co',
-    domain: 'jewellery-demo.readdy.co',
+    url: '',
+    domain: '',
   },
   {
     no: '04',
@@ -101,8 +101,8 @@ export const webProjects = [
     type: 'Product-focused website',
     blurb:
       'A modern product-focused website concept for a tableware and kitchenware seller, showcasing tableware, dinnerware and kitchen products.',
-    url: 'https://tablform-demo.readdy.co',
-    domain: 'tablform-demo.readdy.co',
+    url: '',
+    domain: '',
   },
 ];
 
