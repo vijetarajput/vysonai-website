@@ -16,7 +16,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.vysonai.com/solutions/websites-web-apps/3d-ai-websites</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.vysonai.com/solutions/crm-erp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/crm-erp/lead-follow-up-automation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

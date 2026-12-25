@@ -1,6 +1,7 @@
-import ServicePage from '@/pages/solutions/automation/services/ServicePage';
-import { aiReceptionist } from '@/pages/solutions/automation/services/content';
+import ServicePage from '@/pages/solutions/services/ServicePage';
+import ServiceDemo from '@/pages/solutions/services/ServiceDemo';
+import { aiReceptionist } from '@/pages/solutions/services/content';
 
 export default function AiReceptionistPage() {
-  return <ServicePage content={aiReceptionist} />;
+  return <ServicePage content={aiReceptionist} demo={<ServiceDemo {...aiReceptionist} />} />;
 }

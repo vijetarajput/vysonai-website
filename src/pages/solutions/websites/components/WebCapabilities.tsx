@@ -1,25 +1,5 @@
-const capabilities = [
-  {
-    icon: 'ri-building-line',
-    title: 'Business & company websites',
-    text: 'A clear, credible website that explains what you do, who it is for and how to start a conversation.',
-  },
-  {
-    icon: 'ri-gallery-line',
-    title: 'Portfolio & catalogue sites',
-    text: 'Image-first layouts for studios, jewellers and makers, with projects or collections that are easy to browse.',
-  },
-  {
-    icon: 'ri-apps-2-line',
-    title: 'Web apps & client portals',
-    text: 'Logged-in areas, dashboards and internal tools for the work that spreadsheets handle badly.',
-  },
-  {
-    icon: 'ri-rocket-2-line',
-    title: 'Campaign & landing pages',
-    text: 'Focused pages for a launch or an ad campaign, with one clear action and enquiry tracking.',
-  },
-];
+import { Link } from 'react-router-dom';
+import { webCapabilities } from '@/mocks/vyson';
 
 const included = [
   'Responsive layouts for desktop, tablet and mobile',
@@ -59,8 +39,8 @@ export default function WebCapabilities() {
         </div>
 
         <div data-reveal-stagger className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 border border-white/10 rounded-[20px] overflow-hidden">
-          {capabilities.map((c) => (
-            <div key={c.title} className="stagger-child bg-night-900 p-6 md:p-8">
+          {webCapabilities.map((c) => (
+            <div key={c.id} id={c.id} className={`stagger-child scroll-mt-28 bg-night-900 p-6 md:p-8 ${c.page ? 'sm:col-span-2' : ''}`}>
               <span className="w-11 h-11 rounded-full border border-blue-400/25 bg-night-900 flex items-center justify-center">
                 <i className={`${c.icon} w-5 h-5 flex items-center justify-center text-[17px] text-blue-300`}></i>
               </span>
@@ -71,6 +51,15 @@ export default function WebCapabilities() {
                 {c.title}
               </h3>
               <p className="mt-2.5 text-[13.5px] leading-[1.75] text-slate-300 max-w-[380px]">{c.text}</p>
+              {c.page && (
+                <Link
+                  to={c.page.to}
+                  className="mt-4 inline-flex items-center gap-2 text-[13.5px] font-medium text-blue-300 hover:text-white transition-colors"
+                >
+                  See live demo
+                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center"></i>
+                </Link>
+              )}
             </div>
           ))}
         </div>

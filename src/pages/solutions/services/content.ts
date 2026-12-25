@@ -16,17 +16,20 @@ export type DemoScenario = {
   outcome: { icon: string; title: string; detail: string };
 };
 
-export type ServiceContent = {
+export type PageContent = {
   seo: PageSeo;
-  channel: 'call' | 'whatsapp';
   eyebrow: string;
   title: [string, string];
   intro: string;
+  faq: { question: string; answer: string }[];
+  related: { label: string; to: string }[];
+};
+
+export type ServiceContent = PageContent & {
+  channel: 'call' | 'whatsapp';
   scenarios: DemoScenario[];
   /** The four stages lit up under the demo: start, reply, details noted, outcome. */
   stages: { icon: string; label: string }[];
-  faq: { question: string; answer: string }[];
-  related: { label: string; to: string }[];
 };
 
 export const aiReceptionist: ServiceContent = {

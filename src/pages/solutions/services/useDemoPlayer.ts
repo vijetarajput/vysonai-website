@@ -2,15 +2,19 @@ import { useEffect, useState } from 'react';
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
 import type { DemoScenario } from './content';
 
+export type NotedFact = { label: string; value: string; noted: boolean };
+
 const TYPING_MS = 1000;
 const HOLD_MS = 4200;
 const readingTime = (text: string) => 700 + text.length * 22;
+
+export type DemoPlayer = ReturnType<typeof useDemoPlayer>;
 
 /**
  * Plays the scenarios one after another. `shown` counts the messages already sent,
  * and `typing` is true while the next one is being typed or spoken.
  */
-export default function useDemoPlayer(scenarios: DemoScenario[]) {
+export default function useDemoPlayer<Scenario extends DemoScenario>(scenarios: Scenario[]) {
   const reducedMotion = usePrefersReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null);
   const playing = choice ?? !reducedMotion;
@@ -23,6 +27,9 @@ export default function useDemoPlayer(scenarios: DemoScenario[]) {
   });
   const [started, setStarted] = useState(false);
   const scenario = scenarios[active];
+  const facts: NotedFact[] = scenario.messages.flatMap((message, index) =>
+    message.fact ? [{ ...message.fact, noted: index < shown }] : [],
+  );
   const finished = shown === scenario.messages.length;
 
   useEffect(() => {
@@ -50,5 +57,5 @@ export default function useDemoPlayer(scenarios: DemoScenario[]) {
     setFrame({ active: index, shown: 0, typing: true });
   };
 
-  return { active, scenario, shown, typing, finished, playing, select, togglePlaying: () => setChoice(!playing) };
+  return { active, scenario, shown, typing, finished, playing, facts, select, togglePlaying: () => setChoice(!playing) };
 }

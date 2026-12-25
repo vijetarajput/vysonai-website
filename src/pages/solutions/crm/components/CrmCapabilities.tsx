@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { crmCapabilities } from '@/mocks/vyson';
 
 const crmColumn = [
@@ -44,7 +45,7 @@ export default function CrmCapabilities() {
 
         <div data-reveal-stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 border border-white/10 rounded-[20px] overflow-hidden">
           {crmCapabilities.map((c) => (
-            <div key={c.title} className="stagger-child bg-night-900 p-6 md:p-7">
+            <div key={c.id} id={c.id} className="stagger-child scroll-mt-28 bg-night-900 p-6 md:p-7">
               <span className="w-10 h-10 rounded-full border border-blue-400/25 bg-night-900 flex items-center justify-center">
                 <i className={`${c.icon} w-4 h-4 flex items-center justify-center text-[16px] text-blue-300`}></i>
               </span>
@@ -55,6 +56,15 @@ export default function CrmCapabilities() {
                 {c.title}
               </h3>
               <p className="mt-2 text-[13px] leading-[1.7] text-slate-300">{c.text}</p>
+              {c.page && (
+                <Link
+                  to={c.page.to}
+                  className="mt-4 inline-flex items-center gap-2 text-[13.5px] font-medium text-blue-300 hover:text-white transition-colors"
+                >
+                  See live demo
+                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center"></i>
+                </Link>
+              )}
             </div>
           ))}
         </div>
