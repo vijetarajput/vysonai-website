@@ -5,10 +5,14 @@ import CtaBand from '@/components/feature/CtaBand';
 import Story from './components/Story';
 import Principles from './components/Principles';
 import WhatWeDo from './components/WhatWeDo';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 const founderImage =
   '/images/founder.webp';
 
 export default function AboutPage() {
+  usePageSeo(pageSeo.about);
+
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />
@@ -21,7 +25,7 @@ export default function AboutPage() {
             <br className="hidden md:block" /> off your plate.
           </>
         }
-        intro="VYSON AI (vysonai.com) builds AI agents, WhatsApp customer support, websites and CRM for small businesses in India. We keep the scope clear, deliver working software, and build for long-term value."
+        intro="VYSON AI (vysonai.com) is based in Ahmedabad, Gujarat, and builds AI agents, WhatsApp customer support, websites and CRM for small businesses in India. We keep the scope clear, deliver working software, and build for long-term value."
         image={founderImage}
         imageAlt="Viijeta R, founder of VYSON AI and University of East London alumna"
         imageFit="contain"

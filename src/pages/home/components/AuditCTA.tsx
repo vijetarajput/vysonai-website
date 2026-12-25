@@ -44,7 +44,7 @@ export default function AuditCTA() {
               </a>
               <p className="inline-flex items-center gap-2">
                 <i className="ri-map-pin-line w-4 h-4 flex items-center justify-center text-blue-400"></i>
-                Gujarat, India
+                Ahmedabad, Gujarat, India
               </p>
             </div>
           </div>

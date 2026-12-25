@@ -8,8 +8,11 @@ import PipelineView from './components/PipelineView';
 import TasksView from './components/TasksView';
 import ReportsView from './components/ReportsView';
 import type { DemoView } from './types';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 
 export default function CrmDemoPage() {
+  usePageSeo(pageSeo.crmDemo);
   const [view, setView] = useState<DemoView>('overview');
 
   return (

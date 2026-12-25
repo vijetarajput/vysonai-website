@@ -3,8 +3,12 @@ import Footer from '@/pages/home/components/Footer';
 import PageHero from '@/components/feature/PageHero';
 import CrmCapabilities from './components/CrmCapabilities';
 import ComingSoon from '@/pages/solutions/components/ComingSoon';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 
 export default function CrmPage() {
+  usePageSeo(pageSeo.crm);
+
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />
@@ -17,7 +21,7 @@ export default function CrmPage() {
             <br className="hidden md:block" /> job in one clear place.
           </>
         }
-        intro="Smart business management systems to organise enquiries, customers, sales, operations and business information — so decisions are based on what is in the system, not on who you happen to ask."
+        intro="Smart business management systems for businesses in Ahmedabad and across India, to organise enquiries, customers, sales, operations and business information — so decisions are based on what is in the system, not on who you happen to ask."
         image="/images/hero-crm.webp"
         imageAlt="Modern CRM dashboard displayed on a laptop in a professional office environment"
         badgeIcon="ri-dashboard-3-line"

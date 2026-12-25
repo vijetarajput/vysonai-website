@@ -3,8 +3,12 @@ import Footer from '@/pages/home/components/Footer';
 import PageHero from '@/components/feature/PageHero';
 import ContactSplit from './components/ContactSplit';
 import BeforeCall from './components/BeforeCall';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 
 export default function ContactPage() {
+  usePageSeo(pageSeo.contact);
+
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />
@@ -17,7 +21,7 @@ export default function ContactPage() {
             <br className="hidden md:block" /> Solution Discovery Call.
           </>
         }
-        intro="Tell us how your business runs today and what you would like to improve. We will arrange a free call, look at the details and give you a straight answer about what is worth doing."
+        intro="We are based in Ahmedabad, Gujarat. Tell us how your business runs today and what you would like to improve. We will arrange a free call, look at the details and give you a straight answer about what is worth doing."
         image="/images/hero-contact.webp"
         imageAlt="A consultant ready for a 30-minute solution discovery call"
         badgeIcon="ri-mail-send-line"
