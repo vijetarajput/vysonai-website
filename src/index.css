@@ -192,10 +192,31 @@ html {
   animation: enquiry-pulse 2.8s linear infinite;
 }
 
-/* Chat button icon: white on the blue button. The widget draws it in its accent
-   colour, which has to stay blue for the buttons inside the open chat. */
-#vapi-widget-floating-button svg path {
-  fill: #fff;
+/* Chat: bubbles ease in, and dots move while the assistant is typing */
+@keyframes chat-bubble-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.chat-bubble-in {
+  animation: chat-bubble-in 0.3s ease-out;
+}
+@keyframes chat-dot {
+  0%, 60%, 100% { opacity: 0.4; transform: translateY(0); }
+  30%           { opacity: 1; transform: translateY(-4px); }
+}
+.chat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #64748b;
+  animation: chat-dot 1.2s ease-in-out infinite;
+}
+.chat-dot:nth-of-type(3) { animation-delay: 0.15s; }
+.chat-dot:nth-of-type(4) { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .chat-bubble-in,
+  .chat-dot {
+    animation: none;
+  }
 }
 
 /* Image zoom container */

@@ -17,7 +17,7 @@ const LIMITS = {
   mobile_country: 2,
   mobile_display: 40,
   business_type: 80,
-  solution_interest: 80,
+  solution_interest: 300,
   message: 3000,
   source: 60,
 } as const;
@@ -62,7 +62,8 @@ function rows(lead: Lead): [string, string][] {
     ['Mobile', lead.mobile_display || lead.mobile],
     ['WhatsApp', `https://wa.me/${lead.mobile.replace(/\D/g, '')}`],
     ['Email', lead.email],
-    ['Business type', lead.business_type],
+    // The chatbot does not ask for the business type.
+    ...(lead.business_type ? [['Business type', lead.business_type] as [string, string]] : []),
     ['Interested in', lead.solution_interest],
     ['Message', lead.message || 'Not shared'],
     ['Page', lead.source || 'Unknown'],
@@ -84,7 +85,7 @@ async function sendEmail(lead: Lead): Promise<boolean> {
       from: FROM,
       to,
       reply_to: lead.email,
-      subject: `New lead: ${lead.name} (${lead.solution_interest})`.replace(/[\r\n]+/g, ' '),
+      subject: `New lead: ${lead.name} (${lead.solution_interest.slice(0, 80)})`.replace(/[\r\n]+/g, ' '),
       text: rows(lead).map(([label, value]) => `${label}: ${value}`).join('\n'),
       html: rows(lead)
         .map(([label, value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`)
@@ -171,7 +172,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!/^\+[1-9]\d{6,14}$/.test(lead.mobile)) {
     return json({ ok: false, code: 'INVALID_PHONE' }, 400);
   }
-  if (!lead.name || !lead.company || !lead.business_type || !lead.solution_interest) {
+  if (!lead.name || !lead.company || !lead.solution_interest) {
     return json({ ok: false, message: FAILURE }, 400);
   }
 
