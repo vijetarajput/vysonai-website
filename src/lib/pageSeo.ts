@@ -47,6 +47,16 @@ export const pageSeo = {
     'AI Automation Company in Ahmedabad, Gujarat | VYSON AI',
     'AI automation for businesses in Ahmedabad and Gujarat: AI voice receptionist, WhatsApp automation, Meta ads leads and LinkedIn outreach.',
   ),
+  aiReceptionist: page(
+    '/solutions/automation/ai-receptionist',
+    'AI Receptionist in Ahmedabad for Businesses | VYSON AI',
+    'AI receptionist for businesses in Ahmedabad and Gujarat. Answers calls when you are busy or closed, notes caller details and helps book appointments.',
+  ),
+  whatsappAutomation: page(
+    '/solutions/automation/whatsapp-automation',
+    'WhatsApp Automation Company in Ahmedabad | VYSON AI',
+    'WhatsApp automation for businesses in Ahmedabad and Gujarat: instant replies, enquiries saved to your CRM, reminders and follow-ups, with your team in control.',
+  ),
   about: page(
     '/about',
     'About VYSON AI | AI & Automation Company in Ahmedabad',

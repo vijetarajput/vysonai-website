@@ -10,6 +10,8 @@ const WebsitesPage = lazy(() => import("../pages/solutions/websites/page"));
 const CrmPage = lazy(() => import("../pages/solutions/crm/page"));
 const CrmDemoPage = lazy(() => import("../pages/solutions/crm-demo/page"));
 const AutomationPage = lazy(() => import("../pages/solutions/automation/page"));
+const AiReceptionistPage = lazy(() => import("../pages/solutions/automation/ai-receptionist/page"));
+const WhatsappAutomationPage = lazy(() => import("../pages/solutions/automation/whatsapp-automation/page"));
 const AboutPage = lazy(() => import("../pages/about/page"));
 const ContactPage = lazy(() => import("../pages/contact/page"));
 const PrivacyPolicyPage = lazy(() => import("../pages/privacy/page"));
@@ -42,6 +44,14 @@ const routes: RouteObject[] = [
   {
     path: "/solutions/automation",
     element: <AutomationPage />,
+  },
+  {
+    path: "/solutions/automation/ai-receptionist",
+    element: <AiReceptionistPage />,
+  },
+  {
+    path: "/solutions/automation/whatsapp-automation",
+    element: <WhatsappAutomationPage />,
   },
   {
     path: "/services",
