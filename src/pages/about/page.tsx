@@ -15,7 +15,12 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         crumb="VYSON AI"
-        title="Technology should take work off your plate."
+        title={
+          <>
+            Technology should take work
+            <br className="hidden md:block" /> off your plate.
+          </>
+        }
         intro="VYSON AI (vysonai.com) builds AI agents, WhatsApp customer support, websites and CRM for small businesses in India. We keep the scope clear, deliver working software, and build for long-term value."
         image={founderImage}
         imageAlt="Viijeta R, founder of VYSON AI and University of East London alumna"
