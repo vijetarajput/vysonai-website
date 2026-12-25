@@ -9,8 +9,7 @@ type Props = {
   intro: string;
   image?: string;
   imageAlt?: string;
-  /** 'circle' is for a square image with a round portrait in the middle: only the round part shows. */
-  imageFit?: 'cover' | 'circle';
+  imageFit?: 'cover' | 'contain';
   badgeAvatar?: string;
   badgeIcon?: string;
   badgeLabel?: string;
@@ -130,18 +129,14 @@ export default function PageHero({
               style={{ ['--reveal-delay' as never]: '200ms' }}
             >
               <div className="relative">
-                {imageFit === 'cover' && (
-                  <>
-                    <div className="absolute -top-6 -left-6 w-[78%] h-[58%] rounded-[24px] bg-blue-500/10 border border-blue-400/25 hidden md:block"></div>
-                    <div className="absolute -bottom-6 -right-6 w-[42%] h-[28%] rounded-[20px] bg-blue-700 hidden md:block"></div>
-                  </>
-                )}
+                <div className="absolute -top-6 -left-6 w-[78%] h-[58%] rounded-[24px] bg-blue-500/10 border border-blue-400/25 hidden md:block"></div>
+                <div className="absolute -bottom-6 -right-6 w-[42%] h-[28%] rounded-[20px] bg-blue-700 hidden md:block"></div>
 
                 <div
-                  className={`relative w-full overflow-hidden img-zoom ${
-                  imageFit === 'circle'
-                    ? 'aspect-square rounded-full bg-white ring-2 ring-blue-400/50 ring-offset-[10px] ring-offset-night-950'
-                    : 'aspect-[4/5] rounded-[28px] bg-night-800'
+                  className={`relative w-full rounded-[28px] overflow-hidden img-zoom ${
+                  imageFit === 'contain'
+                    ? 'aspect-square bg-night-900 border border-white/10'
+                    : 'aspect-[4/5] bg-night-800'
                 }`}
               >
                 <img
@@ -152,11 +147,9 @@ export default function PageHero({
                   height={1300}
                   fetchPriority="high"
                   decoding="async"
-                  className={
-                    imageFit === 'circle'
-                      ? 'absolute -left-[20%] -top-[20.2%] w-[140%] h-[140%] max-w-none object-cover'
-                      : 'w-full h-full object-cover object-top'
-                  }
+                  className={`w-full h-full ${
+                    imageFit === 'contain' ? 'object-contain p-5 md:p-7' : 'object-cover object-top'
+                  }`}
                 />
                 {imageFit === 'cover' && (
                   <>
@@ -166,24 +159,14 @@ export default function PageHero({
                     <span className="absolute bottom-4 right-4 w-7 h-7 border-b-2 border-r-2 border-white/80 rounded-br-md"></span>
                   </>
                 )}
-                </div>
 
-                <span
-                  className={`absolute left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${
-                    imageFit === 'circle'
-                      ? '-top-4 bg-night-900 border border-blue-400/40'
-                      : 'top-5 bg-black/40 backdrop-blur-sm'
-                  }`}
-                >
+                <span className="absolute top-5 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span
-                    className={`text-[10px] uppercase text-white font-mono whitespace-nowrap ${
-                      imageFit === 'circle' ? 'tracking-[0.12em]' : 'tracking-[0.3em]'
-                    }`}
-                  >
+                  <span className="text-[10px] tracking-[0.3em] uppercase text-white font-mono whitespace-nowrap">
                     {photoBadge ?? badgeMeta}
                   </span>
                 </span>
+                </div>
               </div>
 
               {imageCaption && (
