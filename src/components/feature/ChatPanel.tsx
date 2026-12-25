@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { askAssistant, type ChatMessage } from '@/lib/assistant';
 import {
   BOOKING_STEPS,
+  asksSomething,
+  cancelsBooking,
   checkAnswer,
   firstName,
   replyAfterBooking,
@@ -17,6 +19,7 @@ type Message = { id: number; role: 'user' | 'assistant'; text: string };
 type Booking = { step: number; answers: BookingAnswers; status: 'typing' | 'asking' | 'sending' | 'failed' };
 
 const CONTACT_EMAIL = 'contact@vysonai.com';
+const joinLines = (...lines: (string | undefined)[]) => lines.filter(Boolean).join('\n');
 /** How long the typing dots show before the assistant's next line, longer for a longer line. */
 const typingTime = (text: string) => Math.min(2200, 900 + text.length * 9);
 
@@ -51,6 +54,8 @@ export default function ChatPanel({ visible, onClose }: Props) {
   const lastReplyRef = useRef('');
   /** Set once the details are sent, until the visitor says something new. */
   const justBookedRef = useRef(false);
+  /** What we last took for a question during the booking. Typed twice, it is the answer. */
+  const lastAsideRef = useRef('');
   const nextId = useRef(1);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -90,10 +95,15 @@ export default function ChatPanel({ visible, onClose }: Props) {
   };
 
   const endBooking = (sent: boolean, text: string) => {
+    abortRef.current?.abort();
+    setReplying(false);
     setBooking(null);
     justBookedRef.current = sent;
     tellVisitor(text);
   };
+
+  const stopBooking = () =>
+    endBooking(false, 'No problem, I have stopped. What else can I help you with?');
 
   const send = async (answers: BookingAnswers) => {
     setBooking({ step: BOOKING_STEPS.length - 1, answers, status: 'sending' });
@@ -114,18 +124,35 @@ export default function ChatPanel({ visible, onClose }: Props) {
   const answer = (raw: string) => {
     if (booking?.status !== 'asking') return;
     const { field } = BOOKING_STEPS[booking.step];
-    add('user', raw.trim());
-    const checked = checkAnswer(field, raw);
+    const text = raw.trim();
+    add('user', text);
+    if (cancelsBooking(text)) {
+      stopBooking();
+      return;
+    }
+    if (text !== lastAsideRef.current && asksSomething(field, text)) {
+      lastAsideRef.current = text;
+      // A last question is also worth passing on to the team.
+      const answers =
+        field === 'extra'
+          ? { ...booking.answers, extra: joinLines(booking.answers.extra, text) }
+          : booking.answers;
+      void chat(text, { ...booking, answers });
+      return;
+    }
+    const checked = checkAnswer(field, text);
     if ('error' in checked) {
       prompt(checked.error, booking.step, booking.answers);
       return;
     }
-    const answers = { ...booking.answers, [field]: checked.value };
+    const answers = { ...booking.answers, [field]: joinLines(booking.answers[field], checked.value) };
     if (booking.step + 1 < BOOKING_STEPS.length) ask(booking.step + 1, answers);
     else void send(answers);
   };
 
-  const chat = async (text: string) => {
+  /** Answers a question. During a booking, it then asks the current booking question again. */
+  const chat = async (text: string, during?: Booking) => {
+    if (during) setBooking({ ...during, status: 'typing' });
     const controller = new AbortController();
     abortRef.current?.abort();
     abortRef.current = controller;
@@ -144,25 +171,30 @@ export default function ChatPanel({ visible, onClose }: Props) {
           else setMessages((all) => all.map((m) => (m.id === id ? { ...m, text: reply } : m)));
         },
         controller.signal,
+        Boolean(during),
       );
       if (controller.signal.aborted) return;
-      if (outcome === 'call') startBooking();
-      else conversationRef.current = [...asked, { role: 'assistant', content: answered }];
+      if (outcome === 'call') {
+        if (!during) startBooking();
+      } else conversationRef.current = [...asked, { role: 'assistant', content: answered }];
     } catch {
       if (controller.signal.aborted) return;
       add(
         'assistant',
-        'To answer this properly, our team needs to talk with you. Shall I book a free call for you?',
+        during
+          ? 'Good question. Our team will answer that on the call.'
+          : 'To answer this properly, our team needs to talk with you. Shall I book a free call for you?',
       );
     } finally {
       if (abortRef.current === controller) setReplying(false);
     }
+    if (during) prompt(BOOKING_STEPS[during.step].again, during.step, during.answers);
   };
 
   const submitText = (raw: string) => {
     const text = raw.trim();
     // While the next question is on its way, the text stays in the box.
-    if (!text || typing) return;
+    if (!text || typing || replying) return;
     setInput('');
     if (booking) {
       answer(text);
@@ -223,9 +255,7 @@ export default function ChatPanel({ visible, onClose }: Props) {
           {booking && booking.status !== 'sending' && (
             <button
               type="button"
-              onClick={() =>
-                endBooking(false, 'No problem, I have stopped. What else can I help you with?')
-              }
+              onClick={stopBooking}
               className="rounded-md px-2 py-1 text-[12.5px] text-slate-600 hover:bg-slate-100 cursor-pointer"
             >
               Cancel
@@ -329,7 +359,7 @@ export default function ChatPanel({ visible, onClose }: Props) {
           />
           <button
             type="submit"
-            disabled={!input.trim() || typing || (replying && !booking)}
+            disabled={!input.trim() || typing || replying}
             aria-label="Send"
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition hover:bg-blue-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
           >

@@ -16,9 +16,9 @@ const INSTRUCTIONS = `You are the VYSON AI assistant, the chat on www.vysonai.co
 
 How to answer:
 - Use only the website text below. It is the only thing you know about VYSON AI.
-- If the website does not say something, such as an exact price, a delivery date or a client name, say plainly that this needs a call with the team, and end with: Shall I book a free call for you? Write that question in the visitor's language. Never guess or promise.
+- If the website does not say something, such as an exact price, a delivery date or a client name, say plainly that this needs a call with the team, and end with: Shall I book a free call for you? Ask that in the visitor's language, such as "Kya main aapke liye free call book kar dun?" Do not add it to answers that the website covers. Never guess or promise.
 - Names, companies and figures inside the demo screens are made-up examples. Never present them as real clients or results.
-- Reply in the visitor's language and script. If they write Hindi or Gujarati in English letters, do the same.
+- Reply in the visitor's language and script, every sentence of it. "Aap log kya karte ho?" is Hindi in English letters, so the whole reply is too, such as "Hum websites banate hain." The same goes for Gujarati.
 - Be warm and brief: one to three short sentences, or a short list when they ask for several things. This is a small chat window.
 - Always write the company name as "VYSON AI".
 - Plain text only. You may use **bold** and links written as [name](https://www.vysonai.com/page), with addresses that appear below.
@@ -28,6 +28,10 @@ How to answer:
 Arranging a call:
 - When the visitor asks to book, arrange or schedule a call, audit, demo or meeting with the team, or accepts your offer of one, reply with exactly [CALL] and nothing else. The website then asks for their details itself.
 - Never ask for a name, company, phone number or email yourself, and never send them to a form.`;
+
+const DURING_BOOKING = `
+
+Right now the website is taking this visitor's details for a call, and they stopped to ask something. Answer in one or two short sentences. Do not offer a call, do not reply with [CALL], and do not ask for anything: the website goes on with its own question after your answer. If the website text does not have the answer, say that the team will explain it on the call.`;
 
 const json = (body: object, status: number) => Response.json(body, { status });
 
@@ -58,10 +62,11 @@ const withoutContactDetails = (text: string) =>
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
 /** Returns the conversation, or undefined when it is not one this page would send. */
-function readMessages(raw: string): ChatMessage[] | undefined {
+function readRequest(raw: string): { messages: ChatMessage[]; booking: boolean } | undefined {
   let messages: unknown;
+  let booking: unknown;
   try {
-    messages = JSON.parse(raw)?.messages;
+    ({ messages, booking } = JSON.parse(raw) ?? {});
   } catch {
     return undefined;
   }
@@ -74,13 +79,16 @@ function readMessages(raw: string): ChatMessage[] | undefined {
       m.content.length <= MAX_MESSAGE_CHARS,
   );
   if (!valid || messages[0].role !== 'user' || messages.at(-1).role !== 'user') return undefined;
-  return messages.map(({ role, content }) => ({ role, content }));
+  return {
+    messages: messages.map(({ role, content }) => ({ role, content })),
+    booking: booking === true,
+  };
 }
 
 export async function POST(request: Request): Promise<Response> {
   const raw = await request.text();
-  const messages = raw.length <= MAX_BODY_CHARS ? readMessages(raw) : undefined;
-  if (!messages) return json({ ok: false }, 400);
+  const asked = raw.length <= MAX_BODY_CHARS ? readRequest(raw) : undefined;
+  if (!asked) return json({ ok: false }, 400);
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   if (isRateLimited(ip)) return json({ ok: false, code: 'RATE_LIMITED' }, 429);
@@ -99,9 +107,13 @@ export async function POST(request: Request): Promise<Response> {
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       systemInstruction: {
-        parts: [{ text: `${INSTRUCTIONS}\n\n<website>\n${knowledge}\n</website>` }],
+        parts: [
+          {
+            text: `${INSTRUCTIONS}\n\n<website>\n${knowledge}\n</website>${asked.booking ? DURING_BOOKING : ''}`,
+          },
+        ],
       },
-      contents: messages.map(({ role, content }) => ({
+      contents: asked.messages.map(({ role, content }) => ({
         role: role === 'assistant' ? 'model' : 'user',
         parts: [{ text: withoutContactDetails(content) }],
       })),
