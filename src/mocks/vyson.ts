@@ -222,6 +222,7 @@ export const process = [
 export const automationServices = [
   {
     id: 'voice-receptionist',
+    to: '/solutions/automation/ai-receptionist',
     letter: 'A',
     title: 'AI Voice Receptionist',
     icon: 'ri-phone-line',
@@ -237,6 +238,7 @@ export const automationServices = [
   },
   {
     id: 'whatsapp-automation',
+    to: '/solutions/automation/whatsapp-automation',
     letter: 'B',
     title: 'WhatsApp Automation',
     icon: 'ri-whatsapp-line',
