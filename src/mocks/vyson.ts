@@ -66,6 +66,7 @@ export const heroSteps = [
   },
 ];
 
+// The demos are part of this site: see "Demo websites" in README.md.
 // A project with an empty url shows a blank preview and no link.
 export const webProjects = [
   {
@@ -74,35 +75,17 @@ export const webProjects = [
     type: 'Portfolio-led website',
     blurb:
       'A modern website concept for an interior design studio, showcasing its portfolio, services and creative brand identity.',
-    url: '',
-    domain: '',
+    url: '/demos/interior/',
+    domain: 'vysonai.com/demos/interior',
   },
   {
     no: '02',
-    title: 'Gym & Fitness Studio Website',
-    type: 'Fitness & membership website',
-    blurb:
-      'A professional fitness website concept featuring gym services, fitness programmes and membership information.',
-    url: '',
-    domain: '',
-  },
-  {
-    no: '03',
     title: 'Jewellery Brand Website',
     type: 'E-commerce catalogue website',
     blurb:
       'An elegant e-commerce website concept for a jewellery brand, showcasing jewellery collections and product presentation.',
-    url: '',
-    domain: '',
-  },
-  {
-    no: '04',
-    title: 'Tableware & Kitchenware Brand Website',
-    type: 'Product-focused website',
-    blurb:
-      'A modern product-focused website concept for a tableware and kitchenware seller, showcasing tableware, dinnerware and kitchen products.',
-    url: '',
-    domain: '',
+    url: '/demos/jewellery/',
+    domain: 'vysonai.com/demos/jewellery',
   },
 ];
 

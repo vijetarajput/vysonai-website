@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Syncopate:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Pinyon+Script&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+  --font-label: 'Jost', sans-serif;
+  --font-display: 'Syncopate', 'Jost', sans-serif;
+
+  --background-50: 0.965 0.012 75; --background-100: 0.935 0.019 72; --background-200: 0.89 0.025 70; --background-300: 0.82 0.03 68;
+  --background-400: 0.7 0.035 60; --background-500: 0.58 0.04 40; --background-600: 0.46 0.045 25; --background-700: 0.36 0.05 18;
+  --background-800: 0.27 0.05 14; --background-900: 0.21 0.048 12; --background-950: 0.17 0.045 10;
+
+  --foreground-50: 0.97 0.01 75; --foreground-100: 0.93 0.018 72; --foreground-200: 0.86 0.02 60; --foreground-300: 0.75 0.025 40;
+  --foreground-400: 0.62 0.035 25; --foreground-500: 0.5 0.045 20; --foreground-600: 0.42 0.05 18; --foreground-700: 0.34 0.055 15;
+  --foreground-800: 0.27 0.055 12; --foreground-900: 0.21 0.05 11; --foreground-950: 0.16 0.045 10;
+
+  --primary-50: 0.96 0.02 20; --primary-100: 0.92 0.04 20; --primary-200: 0.85 0.08 20; --primary-300: 0.75 0.12 21;
+  --primary-400: 0.62 0.16 22; --primary-500: 0.5 0.17 22; --primary-600: 0.44 0.155 21; --primary-700: 0.38 0.13 20;
+  --primary-800: 0.31 0.1 18; --primary-900: 0.25 0.08 15; --primary-950: 0.19 0.06 12;
+
+  --accent-50: 0.97 0.015 80; --accent-100: 0.94 0.03 78; --accent-200: 0.89 0.05 76; --accent-300: 0.84 0.065 74;
+  --accent-400: 0.8 0.075 73; --accent-500: 0.77 0.08 72; --accent-600: 0.67 0.085 68; --accent-700: 0.56 0.08 62;
+  --accent-800: 0.45 0.065 58; --accent-900: 0.35 0.05 55; --accent-950: 0.25 0.035 50;
+
+  --secondary-50: 0.95 0.02 12; --secondary-100: 0.9 0.035 12; --secondary-200: 0.8 0.06 12; --secondary-300: 0.66 0.09 12;
+  --secondary-400: 0.5 0.1 12; --secondary-500: 0.38 0.1 12; --secondary-600: 0.3 0.085 12; --secondary-700: 0.26 0.075 12;
+  --secondary-800: 0.23 0.07 12; --secondary-900: 0.2 0.06 11; --secondary-950: 0.15 0.045 10;
+}
+
+html, body {
+  background-color: oklch(var(--foreground-950));
+}
+
+/*
+ * Hero room — AURÉLE palette only (plum #4f174c, berry #b74786, aubergine #261129,
+ * holiday red #c83a58, promo dark red #93243F, ink #161318).
+ * Layers: berry key light from above, soft berry light shaft, red warmth behind the box,
+ * plum shadow walls, wine floor + horizon. Geometry unchanged so the box sits where it did.
+ */
+.hero-room {
+  background:
+    /* key light: berry, high and slightly right of the box */
+    radial-gradient(ellipse 38% 46% at 54% 30%, rgba(183, 71, 134, 0.55), transparent 72%),
+    /* holiday-red warmth sitting just behind the box base */
+    radial-gradient(ellipse 26% 18% at 50% 66%, rgba(200, 58, 88, 0.42), transparent 75%),
+    /* far haze along the corridor horizon */
+    linear-gradient(180deg, transparent 30%, rgba(147, 36, 63, 0.22) 46%, transparent 62%),
+    /* room: aubergine ceiling, plum mid, wine floor */
+    linear-gradient(180deg, #1d0d20 0%, #3a1239 30%, #4f174c 48%, #5c1a3f 64%, #2c0f22 82%, #161318 100%);
+}
+.hero-room::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* shadow side: left wall falls into aubergine, right keeps a little plum */
+    linear-gradient(90deg, rgba(22, 19, 24, 0.7) 0%, rgba(38, 17, 41, 0.25) 26%, transparent 45%, transparent 70%, rgba(38, 17, 41, 0.45) 100%),
+    /* floor contact: a soft ellipse, not a hard line */
+    radial-gradient(ellipse 30% 6% at 50% 76%, rgba(22, 19, 24, 0.55), transparent 80%),
+    /* lower-left reading zone kept quiet for the headline */
+    radial-gradient(ellipse 40% 34% at 12% 86%, rgba(22, 19, 24, 0.5), transparent 75%);
+}
+/* Gallery frames: hairline edge, plum depth shading toward the room */
+.hero-panel {
+  outline: 1px solid rgba(255, 255, 255, 0.18);
+  outline-offset: -1px;
+}
+/* Frosted glass jewelry card with a bevelled, light-catching edge */
+.aur-glass {
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 42%, rgba(255, 255, 255, 0.03) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  /* Bevel: bright top-left inner edge, soft dark bottom-right inner edge */
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.55),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 6px 6px 14px -8px rgba(255, 255, 255, 0.35),
+    inset -8px -10px 18px -10px rgba(40, 4, 14, 0.45);
+}
+/* Gradient hairline border — brightest at the top-left corner, fading around the edge */
+.aur-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 22%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 236, 214, 0.35) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+/* Soft diagonal glare across the glass, drifts slightly on hover */
+.aur-glass-sheen {
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.1) 44%, rgba(255, 255, 255, 0.02) 52%, transparent 60%);
+  transform: translateX(-6%);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aur-glass:hover .aur-glass-sheen { transform: translateX(6%); }
+.hero-panel-shade {
+  background: linear-gradient(180deg, rgba(38, 17, 41, 0) 55%, rgba(38, 17, 41, 0.45) 100%),
+    linear-gradient(90deg, rgba(38, 17, 41, 0.22), transparent 30%, transparent 70%, rgba(38, 17, 41, 0.22));
+}
+/* Split-screen right half: same plum family as Newsletter / Footer */
+.hero-stage-tint {
+  background:
+    radial-gradient(ellipse 30% 42% at 72% 42%, rgba(226, 70, 70, 0.45), transparent 72%),
+    radial-gradient(ellipse 22% 16% at 75% 85%, rgba(255, 170, 120, 0.18), transparent 75%),
+    linear-gradient(180deg, #8e1424 0%, #a5192b 38%, #6e0f1c 78%, #3e0a12 100%);
+}
+/* Hero field: ink top → deep red → vivid red → white glow at the bottom (shared by hero + showcase) */
+.hero-red-field {
+  /* Eased (many-stop) ramp: deep red → red, then a long smooth blend that lands on pure white. */
+  background: linear-gradient(180deg,
+    #36070e 0%, #4c0912 12%, #660c19 26%, #7f1020 40%, #931527 52%,
+    #9b1b2e 64%, #a32235 76%, #a8293c 86%, #ae3243 91%,
+    #b5404f 95%, #bd4e5b 100%);
+}
+.hero-red-field .hero-script {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+  position: absolute;
+}
+.hero-script {
+  font-family: 'Pinyon Script', cursive;
+  color: rgba(255, 255, 255, 0.05);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
+  line-height: 0.9;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+/* Static promo tag (Hero) — same parts as .aur-promo-tag, always visible */
+.aur-tag { display: inline-flex; align-items: stretch; background: #93243F; color: #fff; font-weight: 600; text-transform: uppercase; }
+
+/* ---------- AURÉLE site system (post-Hero sections) ---------- */
+.aur-site, .aur-hero {
+  --aur-white: #ffffff;
+  --aur-ink: #161318;
+  --aur-grey: #c9c6cc;
+  --aur-soft: #f4f4f5;
+  --aur-plum: #4f174c;
+  --aur-berry: #b74786;
+  --aur-aubergine: #261129;
+  --aur-red: #c83a58;
+  --aur-gutter: clamp(16px, 2.2vw, 32px);
+  font-family: 'Inter Tight', var(--font-body);
+}
+.aur-site { background: var(--aur-white); color: var(--aur-ink); }
+/* Editorial grid: 1312 content, 64 margins, 12 cols, 24 gutter. Spacing scale 8–128. */
+.aur-site, .aur-hero {
+  --aur-max: 1312px; --aur-margin: 64px; --aur-gap: 24px;
+  --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px; --s-128: 128px;
+  --aur-mute: #a9a5ad;
+}
+@media (max-width: 1023px) { .aur-site, .aur-hero { --aur-margin: 32px; --s-96: 72px; --s-128: 96px; } }
+@media (max-width: 767px) { .aur-site, .aur-hero { --aur-margin: 16px; --aur-gap: 16px; --s-64: 48px; --s-96: 56px; --s-128: 64px; } }
+.aur-wrap { box-sizing: border-box; width: 100%; max-width: calc(var(--aur-max) + 2 * var(--aur-margin)); margin-inline: auto; padding-inline: var(--aur-margin); }
+.aur-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--aur-gap); }
+.aur-grid > * { grid-column: span 12 / span 12; min-width: 0; }
+.aur-grid3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--aur-gap); row-gap: var(--s-64); }
+@media (min-width: 768px) { .aur-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s-96); } }
+/* Section rhythm: open / dense / light */
+.aur-sec-open { padding-block: var(--s-128) calc(var(--s-128) + var(--s-32)); }
+.aur-sec-focus { padding-block: var(--s-96); }
+.aur-sec-light { padding-block: var(--s-128); }
+.aur-sec-dense { padding-block: var(--s-96) var(--s-128); }
+/* Controlled offsets — only 24 / 48 / 72, desktop only */
+@media (min-width: 768px) {
+  .aur-drop-24 { margin-top: 24px; } .aur-drop-48 { margin-top: 48px; } .aur-drop-72 { margin-top: 72px; }
+  .aur-lift-96 { margin-top: calc(-1 * var(--s-96)); }
+}
+:is(.aur-site, .aur-hero) .t-mute { color: var(--aur-mute); }
+:is(.aur-site, .aur-hero) .t-ink { color: var(--aur-ink); }
+:is(.aur-site, .aur-hero) .t-grey { color: var(--aur-grey); }
+:is(.aur-site, .aur-hero) .t-plum { color: var(--aur-plum); }
+:is(.aur-site, .aur-hero) .t-berry { color: var(--aur-berry); }
+:is(.aur-site, .aur-hero) .t-red { color: var(--aur-red); }
+:is(.aur-site, .aur-hero) .bg-ink { background: var(--aur-ink); }
+:is(.aur-site, .aur-hero) .bg-soft { background: var(--aur-soft); }
+:is(.aur-site, .aur-hero) .b-ink { border-color: var(--aur-ink); }
+.aur-h { font-weight: 600; letter-spacing: -0.035em; line-height: 0.92; text-transform: uppercase; }
+.aur-micro { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.35; }
+.aur-ghost {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(22, 19, 24, 0.06);
+  pointer-events: none;
+  user-select: none;
+  line-height: 0.8;
+}
+.aur-ghost-light { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12); }
+.aur-plum-tile {
+  background:
+    radial-gradient(ellipse 70% 55% at 55% 40%, #b74786 0%, transparent 70%),
+    linear-gradient(180deg, #f3e6ef 0%, #b74786 34%, #4f174c 70%, #261129 100%);
+}
+.aur-plum-field {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, #ffffff 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(ellipse 80% 60% at 30% 55%, #b74786 0%, transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #b74786 22%, #4f174c 55%, #261129 100%);
+}
+.aur-plum-foot {
+  background:
+    radial-gradient(ellipse 50% 40% at 30% 20%, rgba(183, 71, 134, 0.55), transparent 70%),
+    linear-gradient(180deg, #4f174c 0%, #261129 55%, #161318 100%);
+}
+/* One continuous gradient spanning Newsletter + Footer */
+.aur-plum-finale {
+  background:
+    radial-gradient(ellipse 60% 22% at 50% 0%, #ffffff 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(ellipse 85% 48% at 30% 36%, rgba(183, 71, 134, 0.75) 0%, rgba(183, 71, 134, 0.3) 45%, transparent 78%),
+    linear-gradient(180deg, #ffffff 0%, #b74786 12%, #4f174c 34%, #261129 62%, #161318 100%);
+}
+.aur-input::placeholder { color: rgba(255, 255, 255, 0.55); }
+.aur-company-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.aur-blend { mix-blend-mode: multiply; }
+
+/* Gentle drift for background objects beneath the text */
+.aur-float { animation: aur-float 9s ease-in-out infinite; will-change: transform; }
+@keyframes aur-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(6px, -10px, 0) rotate(1.5deg); }
+  50% { transform: translate3d(-4px, -16px, 0) rotate(-1deg); }
+  75% { transform: translate3d(-7px, -6px, 0) rotate(0.8deg); }
+}
+@media (prefers-reduced-motion: reduce) { .aur-float { animation: none; } }
+
+/* ---------- Featured Products: holiday ribbon ---------- */
+.aur-thread { overflow: visible; }
+.aur-ribbon { fill: none; stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1279px) { .aur-ribbon { stroke-width: 26; } }
+@media (max-width: 767px) { .aur-ribbon { stroke-width: 14; } }
+
+.aur-promo-media { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease; }
+.aur-promo-card.is-promo .aur-promo-media { transform: scale(1.01); box-shadow: 0 18px 32px -26px rgba(150, 24, 46, 0.4); }
+
+/* Partial wrapped edge: a fine red hairline along the top edge, drawn from the ribbon side */
+.aur-promo-hair { position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: #C83A58; z-index: 2; pointer-events: none; transform: scaleX(0); transition: transform 0.35s ease-in; }
+.aur-promo-card[data-promo-side='right'] .aur-promo-hair { transform-origin: 100% 50%; }
+.aur-promo-card[data-promo-side='left'] .aur-promo-hair { transform-origin: 0 50%; }
+.aur-promo-card.is-promo .aur-promo-hair { transform: scaleX(1); transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.1s; }
+
+/* Unified campaign tag: top corner opposite the ribbon */
+/* Holiday garland: drops in when the ribbon reaches the card, warm gold bulbs breathe */
+.aur-garland { position: absolute; left: -3%; right: -3%; top: -2px; aspect-ratio: 1568 / 177; z-index: 3; pointer-events: none; opacity: 0; transform: translateY(-18px); clip-path: inset(0 0 100% 0); transition: opacity 0.3s ease, transform 0.3s ease, clip-path 0.3s ease; }
+.aur-garland-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.aur-promo-card.is-promo .aur-garland { opacity: 1; transform: translateY(0); clip-path: inset(0 0 -20% 0); transition: opacity 0.4s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.aur-bulb { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 9999px; background: radial-gradient(circle, #FFF4D6 0%, #F6C85F 45%, rgba(246, 200, 95, 0) 72%); transform: scale(2.2); opacity: 0; }
+.aur-promo-card.is-promo .aur-bulb { animation: aur-twinkle 2.4s ease-in-out infinite; }
+@keyframes aur-twinkle { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@media (max-width: 767px) { .aur-bulb { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; } }
+
+.aur-promo-tag { position: absolute; bottom: 14px; right: 14px; z-index: 4; pointer-events: none; display: flex; align-items: stretch; background: #93243F; color: #fff; font-weight: 600; text-transform: uppercase; opacity: 0; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease; }
+
+.aur-promo-tag-k { padding: 8px 10px; font-size: 9px; letter-spacing: 0.2em; line-height: 1; align-self: center; }
+.aur-promo-tag-v { padding: 6px 10px; font-size: 13px; letter-spacing: 0.02em; line-height: 1; display: flex; align-items: center; background: #C83A58; }
+.aur-promo-card.is-promo .aur-promo-tag { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease 0.3s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; }
+@media (max-width: 767px) {
+  .aur-promo-tag { bottom: 8px; right: 8px; }
+  .aur-promo-tag-k { display: none; } .aur-promo-tag-v { font-size: 11px; padding: 5px 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aur-promo-media, .aur-promo-hair, .aur-promo-tag, .aur-garland { transition: none !important; }
+  .aur-promo-card.is-promo .aur-bulb { animation: none; opacity: 0.9; }
+  .aur-promo-card.is-promo .aur-promo-media { transform: none; }
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Global micro-motion ---------- */
+/* Text: a feathered ink brush sweeps left→right while the glyphs come into focus */
+[data-rv='text'] {
+  -webkit-mask-image: linear-gradient(100deg, #000 40%, rgba(0,0,0,0.15) 50%, transparent 60%);
+  mask-image: linear-gradient(100deg, #000 40%, rgba(0,0,0,0.15) 50%, transparent 60%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+  filter: blur(6px);
+  transition: -webkit-mask-position 1.15s cubic-bezier(0.65, 0, 0.2, 1) var(--rv-delay, 0ms), mask-position 1.15s cubic-bezier(0.65, 0, 0.2, 1) var(--rv-delay, 0ms), filter 0.9s ease var(--rv-delay, 0ms);
+}
+[data-rv='text'].is-in { -webkit-mask-position: 0 0; mask-position: 0 0; filter: blur(0); }
+
+/* Image: opens from a centre seam like gift paper, colour warms in from grayscale */
+[data-rv='img'] {
+  clip-path: inset(0 50% 0 50%);
+  filter: grayscale(1) contrast(1.15) brightness(1.08);
+  transition: clip-path 1.3s cubic-bezier(0.77, 0, 0.18, 1) var(--rv-delay, 0ms), filter 1.6s ease calc(var(--rv-delay, 0ms) + 0.35s), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-rv='img'].is-in { clip-path: inset(0 0 0 0); filter: none; }
+
+/* Loader: wordmark letters surface, red ribbon draws, box lid parts */
+.aur-loader { position: fixed; inset: 0; z-index: 200; pointer-events: auto; }
+.aur-loader.is-open { pointer-events: none; }
+.aur-loader-half { position: absolute; left: 0; right: 0; height: 50.5%; background: #F6F1EC; transition: transform 1s cubic-bezier(0.77, 0, 0.18, 1); }
+.aur-loader-half.is-top { top: 0; border-bottom: 1px solid rgba(147, 36, 63, 0.25); }
+.aur-loader-half.is-bottom { bottom: 0; }
+.aur-loader.is-open .aur-loader-half.is-top { transform: translateY(-101%); }
+.aur-loader.is-open .aur-loader-half.is-bottom { transform: translateY(101%); transition-delay: 0.06s; }
+.aur-loader-core { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #161318; transition: opacity 0.35s ease, transform 0.6s ease; }
+.aur-loader.is-open .aur-loader-core { opacity: 0; transform: scale(0.96); }
+.aur-loader-word { display: flex; font-weight: 600; text-transform: uppercase; letter-spacing: -0.03em; font-size: clamp(32px, 6vw, 72px); line-height: 1; overflow: hidden; padding: 0.08em 0; }
+.aur-loader-word > span { display: inline-block; transform: translateY(105%) rotate(6deg); animation: aur-letter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes aur-letter { to { transform: translateY(0) rotate(0); } }
+.aur-loader-ribbon { width: min(260px, 60vw); height: 2px; background: rgba(147, 36, 63, 0.15); overflow: hidden; }
+.aur-loader-ribbon > span { display: block; height: 100%; background: linear-gradient(90deg, #86203C, #C83A58, #E36A83); transform-origin: 0 50%; }
+.aur-loader-meta { width: min(260px, 60vw); display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(22, 19, 24, 0.55); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rv] { -webkit-mask-image: none; mask-image: none; filter: none; clip-path: none; transition: none; }
+  .aur-loader-word > span { animation: none; transform: none; }
+}
