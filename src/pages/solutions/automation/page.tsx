@@ -7,7 +7,7 @@ import AutomationPrinciples from './components/AutomationPrinciples';
 
 export default function AutomationPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-night-950">
       <Navbar />
       <PageHero
         eyebrow="Automation & AI Agents"

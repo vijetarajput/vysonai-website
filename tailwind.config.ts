@@ -4,8 +4,6 @@ export default {
       "./index.html",
       "./src/**/*.{js,ts,jsx,tsx}",
     ],
-    // Dark styles apply inside any element with the "dark" class (the home page today).
-    darkMode: 'selector',
     theme: {
       extend: {
         colors: {

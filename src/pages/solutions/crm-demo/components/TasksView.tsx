@@ -28,22 +28,22 @@ export default function TasksView() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <h1
-            className="text-[22px] md:text-[26px] leading-tight font-semibold text-slate-950"
+            className="text-[22px] md:text-[26px] leading-tight font-semibold text-white"
             style={{ fontFamily: '"Cormorant Garamond", serif' }}
           >
             Tasks &amp; activities
           </h1>
-          <p className="mt-1 text-[11.5px] text-slate-500">Tick a task to see how progress updates.</p>
+          <p className="mt-1 text-[11.5px] text-slate-400">Tick a task to see how progress updates.</p>
         </div>
 
-        <div className="inline-flex items-center gap-1 px-1 py-1 rounded-full border border-slate-200 bg-white self-start">
+        <div className="inline-flex items-center gap-1 px-1 py-1 rounded-full border border-white/10 bg-night-900 self-start">
           {(['all', 'open', 'done'] as Filter[]).map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => setFilter(f)}
               className={`px-3 py-1.5 rounded-full text-[10px] tracking-[0.14em] uppercase font-mono transition cursor-pointer whitespace-nowrap ${
-                filter === f ? 'bg-slate-900 text-white' : 'text-slate-500 hover:text-slate-900'
+                filter === f ? 'bg-blue-700 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
               {f}
@@ -52,19 +52,19 @@ export default function TasksView() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-5">
+      <div className="rounded-xl border border-white/10 bg-night-900 p-4 md:p-5">
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-[10px] tracking-[0.18em] uppercase text-slate-400 font-mono">Progress today</p>
-          <p className="text-[11px] text-slate-600 font-mono tabular-nums">
+          <p className="text-[11px] text-slate-300 font-mono tabular-nums">
             {done.length} / {demoTasks.length} complete
           </p>
         </div>
-        <div className="mt-3 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+        <div className="mt-3 h-1.5 rounded-full bg-night-800 overflow-hidden">
           <div className="h-full bg-blue-600 transition-all duration-500" style={{ width: `${progress}%` }}></div>
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-xl border border-white/10 bg-night-900 overflow-hidden">
         <ul>
           {rows.map((t) => {
             const isDone = done.includes(t.id);
@@ -72,7 +72,7 @@ export default function TasksView() {
             return (
               <li
                 key={t.id}
-                className="flex items-start gap-3 px-4 md:px-5 py-3.5 border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors"
+                className="flex items-start gap-3 px-4 md:px-5 py-3.5 border-b border-white/10 last:border-0 hover:bg-white/5 transition-colors"
               >
                 <button
                   type="button"
@@ -80,7 +80,7 @@ export default function TasksView() {
                   aria-pressed={isDone}
                   aria-label={`Mark "${t.title}" as ${isDone ? 'open' : 'done'}`}
                   className={`mt-0.5 w-4 h-4 rounded border shrink-0 flex items-center justify-center transition cursor-pointer ${
-                    isDone ? 'bg-blue-700 border-blue-700' : 'bg-white border-slate-300 hover:border-blue-500'
+                    isDone ? 'bg-blue-700 border-blue-500' : 'bg-night-900 border-white/20 hover:border-blue-400'
                   }`}
                 >
                   {isDone && (
@@ -88,7 +88,7 @@ export default function TasksView() {
                   )}
                 </button>
                 <div className="min-w-0 flex-1">
-                  <p className={`text-[12px] leading-snug ${isDone ? 'text-slate-400 line-through' : 'text-slate-900'}`}>
+                  <p className={`text-[12px] leading-snug ${isDone ? 'text-slate-400 line-through' : 'text-white'}`}>
                     {t.title}
                   </p>
                   <p className="mt-1 text-[10px] text-slate-400">
@@ -97,7 +97,7 @@ export default function TasksView() {
                 </div>
                 <span
                   className={`shrink-0 text-[9px] tracking-[0.1em] uppercase font-mono rounded-full px-2 py-0.5 border whitespace-nowrap ${
-                    overdue ? 'border-rose-200 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50 text-slate-500'
+                    overdue ? 'border-rose-400/30 bg-rose-400/10 text-rose-200' : 'border-white/10 bg-night-800 text-slate-400'
                   }`}
                 >
                   {t.due}
@@ -108,7 +108,7 @@ export default function TasksView() {
         </ul>
 
         {rows.length === 0 && (
-          <p className="px-5 py-10 text-center text-[12px] text-slate-500">Nothing in this list right now.</p>
+          <p className="px-5 py-10 text-center text-[12px] text-slate-400">Nothing in this list right now.</p>
         )}
       </div>
     </div>

@@ -6,7 +6,7 @@ import ComingSoon from '@/pages/solutions/components/ComingSoon';
 
 export default function CrmPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-night-950">
       <Navbar />
       <PageHero
         eyebrow="CRM & ERP"

@@ -6,7 +6,7 @@ import SolutionRows from './components/SolutionRows';
 
 export default function SolutionsPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-night-950">
       <Navbar />
       <PageHero
         eyebrow="Solutions"

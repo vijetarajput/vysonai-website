@@ -46,26 +46,26 @@ export default function PageHero({
   crumb = 'VYSON-AI',
 }: Props) {
   return (
-    <section className="relative w-full bg-white pt-32 md:pt-40 lg:pt-44 pb-16 md:pb-20 overflow-hidden">
-      <div className="pointer-events-none absolute -top-24 -right-24 w-[620px] h-[620px] rounded-full bg-blue-100/50 blur-3xl"></div>
-      <div className="pointer-events-none absolute -bottom-32 -left-24 w-[480px] h-[480px] rounded-full bg-blue-50 blur-3xl"></div>
+    <section className="relative w-full bg-night-950 pt-32 md:pt-40 lg:pt-44 pb-16 md:pb-20 overflow-hidden">
+      <div className="pointer-events-none absolute -top-24 -right-24 w-[620px] h-[620px] rounded-full bg-blue-600/20 blur-3xl"></div>
+      <div className="pointer-events-none absolute -bottom-32 -left-24 w-[480px] h-[480px] rounded-full bg-blue-500/10 blur-3xl"></div>
       <div className="absolute inset-0 bg-grid-fine opacity-60 mask-radial-fade pointer-events-none"></div>
 
       <div className="hidden lg:flex absolute top-40 right-6 flex-col gap-3 items-end pointer-events-none">
         {Array.from({ length: 12 }).map((_, i) => (
           <span
             key={i}
-            className={`block h-px ${i % 3 === 0 ? 'w-5 bg-blue-700/40' : 'w-2 bg-slate-300'}`}
+            className={`block h-px ${i % 3 === 0 ? 'w-5 bg-blue-400/40' : 'w-2 bg-slate-600'}`}
           ></span>
         ))}
       </div>
 
-      <span className="hidden md:block absolute top-32 left-[40%] w-1.5 h-1.5 rounded-full bg-blue-600/50 animate-float-soft pointer-events-none"></span>
-      <span className="hidden lg:block absolute bottom-24 left-[46%] w-1 h-1 rounded-full bg-blue-700/60 pointer-events-none"></span>
+      <span className="hidden md:block absolute top-32 left-[40%] w-1.5 h-1.5 rounded-full bg-blue-400/50 animate-float-soft pointer-events-none"></span>
+      <span className="hidden lg:block absolute bottom-24 left-[46%] w-1 h-1 rounded-full bg-blue-400/60 pointer-events-none"></span>
 
       {watermark && (
         <span
-          className="hidden lg:block absolute top-[14%] right-[2%] text-[280px] leading-none font-light text-blue-700/[0.04] pointer-events-none select-none"
+          className="hidden lg:block absolute top-[14%] right-[2%] text-[280px] leading-none font-light text-blue-300/[0.04] pointer-events-none select-none"
           style={{ fontFamily: '"Cormorant Garamond", serif' }}
         >
           {watermark}
@@ -74,29 +74,29 @@ export default function PageHero({
 
       <div className="relative px-6 md:px-16 lg:px-28">
         <div data-reveal className="flex items-center gap-3 mb-10">
-          <span className="block h-px w-12 bg-blue-700/70"></span>
-          <span className="text-[10px] tracking-[0.35em] uppercase text-blue-700 font-mono">
+          <span className="block h-px w-12 bg-blue-400/70"></span>
+          <span className="text-[10px] tracking-[0.35em] uppercase text-blue-300 font-mono">
             {crumb} / {eyebrow}
           </span>
-          <span className="block h-px flex-1 max-w-[160px] bg-slate-200"></span>
+          <span className="block h-px flex-1 max-w-[160px] bg-white/10"></span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
           <div className="lg:col-span-7">
             <div data-reveal style={{ ['--reveal-delay' as never]: '60ms' }}>
               {showEyebrow && (
-                <p className="text-[11px] tracking-[0.3em] uppercase text-blue-700 font-mono mb-6">
-                  <span className="inline-block w-6 h-px bg-blue-700/70 align-middle mr-3"></span>
+                <p className="text-[11px] tracking-[0.3em] uppercase text-blue-300 font-mono mb-6">
+                  <span className="inline-block w-6 h-px bg-blue-400/70 align-middle mr-3"></span>
                   {eyebrow}
                 </p>
               )}
               <h1
-                className="text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[3.75rem] leading-[1.05] font-bold text-slate-950 tracking-tight mb-7"
+                className="text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[3.75rem] leading-[1.05] font-bold text-white tracking-tight mb-7"
                 style={{ fontFamily: '"Cormorant Garamond", "Times New Roman", serif' }}
               >
                 {title}
               </h1>
-              <p className="text-[15px] md:text-[16px] leading-[1.8] text-slate-600 max-w-[600px]">{intro}</p>
+              <p className="text-[15px] md:text-[16px] leading-[1.8] text-slate-300 max-w-[600px]">{intro}</p>
             </div>
 
             {chips.length > 0 && (
@@ -104,16 +104,16 @@ export default function PageHero({
                 {chips.map((c) => (
                   <div
                     key={c.label}
-                    className="stagger-child inline-flex items-center gap-3 px-4 py-2.5 rounded-full border border-blue-100 bg-white"
+                    className="stagger-child inline-flex items-center gap-3 px-4 py-2.5 rounded-full border border-blue-400/25 bg-night-900"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
                     <span
-                      className="text-[15px] text-slate-900 font-light"
+                      className="text-[15px] text-white font-light"
                       style={{ fontFamily: '"Cormorant Garamond", serif' }}
                     >
                       {c.value}
                     </span>
-                    <span className="text-[10px] tracking-[0.25em] uppercase text-slate-500 font-mono">
+                    <span className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono">
                       {c.label}
                     </span>
                   </div>
@@ -129,14 +129,14 @@ export default function PageHero({
               style={{ ['--reveal-delay' as never]: '200ms' }}
             >
               <div className="relative">
-                <div className="absolute -top-6 -left-6 w-[78%] h-[58%] rounded-[24px] bg-blue-50 border border-blue-100 hidden md:block"></div>
-                <div className="absolute -bottom-6 -right-6 w-[42%] h-[28%] rounded-[20px] bg-slate-950 hidden md:block"></div>
+                <div className="absolute -top-6 -left-6 w-[78%] h-[58%] rounded-[24px] bg-blue-500/10 border border-blue-400/25 hidden md:block"></div>
+                <div className="absolute -bottom-6 -right-6 w-[42%] h-[28%] rounded-[20px] bg-blue-700 hidden md:block"></div>
 
                 <div
                   className={`relative w-full rounded-[28px] overflow-hidden img-zoom ${
                   imageFit === 'contain'
-                    ? 'aspect-square bg-white border border-slate-200'
-                    : 'aspect-[4/5] bg-slate-100'
+                    ? 'aspect-square bg-night-900 border border-white/10'
+                    : 'aspect-[4/5] bg-night-800'
                 }`}
               >
                 <img
@@ -172,7 +172,7 @@ export default function PageHero({
               {imageCaption && (
                 <div className="mt-5 pb-24 md:pb-28 text-center">
                   <p
-                    className="text-[15px] text-slate-950 leading-tight font-semibold"
+                    className="text-[15px] text-white leading-tight font-semibold"
                     style={{ fontFamily: '"Cormorant Garamond", serif' }}
                   >
                     {imageCaption.name}
@@ -186,7 +186,7 @@ export default function PageHero({
               {badgeTo ? (
                 <Link
                   to={badgeTo}
-                  className="absolute -bottom-7 -left-3 md:-left-8 bg-white rounded-2xl border border-blue-100 p-4 pr-6 flex items-center gap-3 max-w-[240px] cursor-pointer transition-colors hover:border-blue-300"
+                  className="absolute -bottom-7 -left-3 md:-left-8 bg-night-900 rounded-2xl border border-blue-400/25 p-4 pr-6 flex items-center gap-3 max-w-[240px] cursor-pointer transition-colors hover:border-blue-400/60"
                 >
                   {badgeAvatar ? (
                     <img
@@ -195,7 +195,7 @@ export default function PageHero({
                       width={44}
                       height={44}
                       decoding="async"
-                      className="w-11 h-11 rounded-full object-cover object-top shrink-0 border border-blue-100"
+                      className="w-11 h-11 rounded-full object-cover object-top shrink-0 border border-blue-400/25"
                     />
                   ) : (
                     <span className="w-11 h-11 rounded-full bg-blue-700 flex items-center justify-center shrink-0">
@@ -204,7 +204,7 @@ export default function PageHero({
                   )}
                   <div>
                     <p
-                      className="text-[15px] text-slate-950 leading-tight font-semibold"
+                      className="text-[15px] text-white leading-tight font-semibold"
                       style={{ fontFamily: '"Cormorant Garamond", serif' }}
                     >
                       {badgeLabel}
@@ -215,7 +215,7 @@ export default function PageHero({
                   </div>
                 </Link>
               ) : (
-                <div className="absolute -bottom-7 -left-3 md:-left-8 bg-white rounded-2xl border border-blue-100 p-4 pr-6 flex items-center gap-3 max-w-[240px]">
+                <div className="absolute -bottom-7 -left-3 md:-left-8 bg-night-900 rounded-2xl border border-blue-400/25 p-4 pr-6 flex items-center gap-3 max-w-[240px]">
                   {badgeAvatar ? (
                     <img
                       src={badgeAvatar}
@@ -223,7 +223,7 @@ export default function PageHero({
                       width={44}
                       height={44}
                       decoding="async"
-                      className="w-11 h-11 rounded-full object-cover object-top shrink-0 border border-blue-100"
+                      className="w-11 h-11 rounded-full object-cover object-top shrink-0 border border-blue-400/25"
                     />
                   ) : (
                     <span className="w-11 h-11 rounded-full bg-blue-700 flex items-center justify-center shrink-0">
@@ -232,7 +232,7 @@ export default function PageHero({
                   )}
                   <div>
                     <p
-                      className="text-[15px] text-slate-950 leading-tight font-semibold"
+                      className="text-[15px] text-white leading-tight font-semibold"
                       style={{ fontFamily: '"Cormorant Garamond", serif' }}
                     >
                       {badgeLabel}

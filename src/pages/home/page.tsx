@@ -8,14 +8,14 @@ import Footer from './components/Footer';
 
 export default function Home() {
   return (
-    <main className="dark min-h-screen bg-night-950">
-      <Navbar dark />
+    <main className="min-h-screen bg-night-950">
+      <Navbar />
       <Hero />
       <Solutions />
       <EnquiryFlow />
       <WhyVyson />
       <AuditCTA />
-      <Footer dark />
+      <Footer />
     </main>
   );
 }
