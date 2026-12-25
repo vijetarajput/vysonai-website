@@ -44,7 +44,7 @@ export default function BlogPostPage() {
       <Navbar />
 
       <article>
-        <header className="relative w-full pt-32 md:pt-40 lg:pt-44 pb-10 md:pb-12 overflow-hidden">
+        <header className="relative w-full pt-28 md:pt-32 lg:pt-28 pb-10 md:pb-12 overflow-hidden">
           <div className="pointer-events-none absolute -top-72 -right-24 w-[520px] h-[520px] rounded-full bg-blue-600/20 blur-3xl"></div>
           <div className="absolute inset-0 bg-grid-fine opacity-50 mask-radial-fade pointer-events-none"></div>
 

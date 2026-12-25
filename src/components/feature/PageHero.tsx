@@ -60,7 +60,7 @@ export default function PageHero({
         ))}
       </div>
 
-      <span className="hidden md:block absolute top-32 left-[40%] w-1.5 h-1.5 rounded-full bg-blue-400/50 animate-float-soft pointer-events-none"></span>
+      <span className="hidden md:block absolute top-24 left-[46%] w-1.5 h-1.5 rounded-full bg-blue-400/50 animate-float-soft pointer-events-none"></span>
       <span className="hidden lg:block absolute bottom-24 left-[46%] w-1 h-1 rounded-full bg-blue-400/60 pointer-events-none"></span>
 
       {watermark && (
@@ -73,7 +73,7 @@ export default function PageHero({
       )}
 
       <div className="relative px-6 md:px-16 lg:px-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7">
             <div data-reveal className="flex items-center gap-3 mb-8 lg:mb-10">
               <span className="block h-px w-12 bg-blue-400/70"></span>

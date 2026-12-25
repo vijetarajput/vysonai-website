@@ -14,11 +14,11 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full bg-night-950 overflow-hidden pt-[72px] md:pt-[86px] lg:pt-[100px] pb-8 md:pb-11"
+      className="relative w-full bg-night-950 overflow-hidden pt-[72px] md:pt-[84px] pb-8 md:pb-11"
     >
       <div className="px-4 md:px-16 lg:px-28">
         {/* TOP ROW: Scroll Down */}
-        <div className="flex items-center mb-5 md:mb-6 lg:mb-7">
+        <div className="flex items-center mb-5 md:mb-4">
           <div className="hidden md:flex items-center gap-3">
             <span className="text-[11px] tracking-[0.3em] text-slate-400 font-mono uppercase">Scroll Down</span>
             <span className="block h-px w-12 lg:w-16 bg-slate-500"></span>
@@ -27,7 +27,7 @@ export default function Hero() {
         </div>
 
         {/* MAIN CARD */}
-        <div className="relative w-full rounded-tr-[28px] rounded-bl-[28px] md:rounded-tr-[36px] md:rounded-bl-[36px] overflow-hidden bg-[#f1f7ff] min-h-[600px] md:min-h-[680px] lg:min-h-[700px] flex flex-col justify-center xl:flex-row xl:items-center xl:justify-start">
+        <div className="relative w-full rounded-tr-[28px] rounded-bl-[28px] md:rounded-tr-[36px] md:rounded-bl-[36px] overflow-hidden bg-[#f1f7ff] min-h-[600px] md:min-h-[680px] lg:min-h-[clamp(680px,calc(100vh-134px),700px)] flex flex-col justify-center xl:flex-row xl:items-center xl:justify-start">
           <div className="absolute inset-0 z-0">
             {isMobile ? (
               // Phones get a static, painted version of the same waves: no WebGL,

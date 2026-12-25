@@ -4,10 +4,10 @@ type Props = {
 
 export default function BlogHero({ count }: Props) {
   return (
-    <section className="relative w-full bg-night-950 pt-32 md:pt-40 lg:pt-44 pb-10 md:pb-14 overflow-hidden">
+    <section className="relative w-full bg-night-950 pt-28 md:pt-32 lg:pt-28 pb-10 md:pb-14 overflow-hidden">
       <div className="pointer-events-none absolute -top-72 -right-24 w-[560px] h-[560px] rounded-full bg-blue-600/20 blur-3xl"></div>
       <div className="absolute inset-0 bg-grid-fine opacity-60 mask-radial-fade pointer-events-none"></div>
-      <span className="hidden md:block absolute top-36 left-[48%] w-1.5 h-1.5 rounded-full bg-blue-400/50 animate-float-soft pointer-events-none"></span>
+      <span className="hidden md:block absolute top-24 left-[48%] w-1.5 h-1.5 rounded-full bg-blue-400/50 animate-float-soft pointer-events-none"></span>
 
       <div className="relative w-full px-4 md:px-16 lg:px-28">
         <div className="flex items-center gap-3 mb-8 md:mb-10">
