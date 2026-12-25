@@ -5,6 +5,7 @@ import {
   BOOKING_STEPS,
   checkAnswer,
   firstName,
+  replyAfterBooking,
   toEnquiry,
   wantsCall,
   type BookingAnswers,
@@ -58,6 +59,8 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
   const abortRef = useRef<AbortController | null>(null);
   const typingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastReplyRef = useRef('');
+  /** Set once the details are sent, until the visitor says something new. */
+  const justBookedRef = useRef(false);
   const usedVoiceRef = useRef(false);
   const spokenRef = useRef('');
   const pauseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -134,6 +137,7 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
   const endBooking = (sent: boolean, text: string) => {
     resetSpokenAnswer();
     setBooking(null);
+    justBookedRef.current = sent;
     callRef.current?.bookingEnded(sent);
     tellVisitor(text, () => callRef.current?.setMuted(false));
   };
@@ -146,7 +150,7 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
     if (result.ok === true) {
       endBooking(
         true,
-        `Thank you so much, ${firstName(answers)}! Your details have reached our team. We will contact you shortly to arrange the call.`,
+        `Thank you so much, ${firstName(answers)}! Your details have reached our team. We will contact you shortly to arrange the call. Is there anything else you would like to know?`,
       );
       return;
     }
@@ -214,10 +218,14 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
       answer(text);
       return;
     }
-    const previousReply = lastReplyRef.current;
+    // "Yes" here means another question, not another call.
+    const previousReply = justBookedRef.current ? '' : lastReplyRef.current;
+    const closing = justBookedRef.current ? replyAfterBooking(text) : undefined;
+    justBookedRef.current = false;
     hideSpeechRef.current = false;
     add('user', text);
-    if (wantsCall(text, previousReply)) startBooking();
+    if (closing && !callRef.current) tellVisitor(closing);
+    else if (wantsCall(text, previousReply)) startBooking();
     else if (callRef.current) callRef.current.sendText(text);
     else void chat(text);
   };
@@ -232,7 +240,8 @@ export default function ChatPanel({ visible, onClose, onCallChange }: Props) {
     }
     if (!current) {
       if (!isFinal) return;
-      const previousReply = lastReplyRef.current;
+      const previousReply = justBookedRef.current ? '' : lastReplyRef.current;
+      justBookedRef.current = false;
       hideSpeechRef.current = false;
       add('user', text);
       if (wantsCall(text, previousReply)) startBooking();
