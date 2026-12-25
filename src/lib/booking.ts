@@ -37,11 +37,11 @@ export const BOOKING_STEPS: Step[] = [
   },
   {
     field: 'company',
-    question: 'Please type your company name here. If you do not have one, type none.',
+    question: "Please type your company name here. If you do not have one, type 'None'.",
     typedOnly: true,
     inputType: 'text',
     autoComplete: 'organization',
-    placeholder: 'Type your company name, or none',
+    placeholder: "Company name, or 'None'",
     maxLength: 80,
   },
   {
@@ -84,7 +84,7 @@ export const BOOKING_STEPS: Step[] = [
   },
 ];
 
-const NO_COMPANY = /^(none|no|nil|na|n\/a|nothing|nahi|nahin|-)\.?$/i;
+const NO_COMPANY = /^['"‘“]?(none|no|nil|na|n\/a|nothing|nahi|nahin|-)[.'"’”]*$/i;
 const NO_EXTRA =
   /^(no|none|nope|nothing|nahi|nahin|bas|no,? thanks?|no,? thank you|no,? that'?s (all|it)|nothing (else|extra))[.!]?$/i;
 
@@ -100,7 +100,7 @@ export function checkAnswer(
     case 'company':
       return text
         ? { value: NO_COMPANY.test(text) ? 'None' : text }
-        : { error: 'Please type your company name, or type none.' };
+        : { error: "Please type your company name, or type 'None'." };
     case 'mobile': {
       const phone = validatePhone(text, DEFAULT_COUNTRY);
       return phone.ok
