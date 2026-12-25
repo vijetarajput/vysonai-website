@@ -94,23 +94,29 @@ export async function POST(request: Request): Promise<Response> {
     return json({ ok: false, code: 'NOT_AVAILABLE' }, 503);
   }
 
+  const init: RequestInit = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: `${INSTRUCTIONS}\n\n<website>\n${knowledge}\n</website>` }],
+      },
+      contents: messages.map(({ role, content }) => ({
+        role: role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: withoutContactDetails(content) }],
+      })),
+      generationConfig: { maxOutputTokens: 1000 },
+    }),
+    signal: AbortSignal.any([request.signal, AbortSignal.timeout(30_000)]),
+  };
   let upstream: Response;
   try {
-    upstream = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: `${INSTRUCTIONS}\n\n<website>\n${knowledge}\n</website>` }],
-        },
-        contents: messages.map(({ role, content }) => ({
-          role: role === 'assistant' ? 'model' : 'user',
-          parts: [{ text: withoutContactDetails(content) }],
-        })),
-        generationConfig: { maxOutputTokens: 1000 },
-      }),
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(30_000)]),
-    });
+    upstream = await fetch(API_URL, init);
+    // Google is now and then too busy for a moment, so try once more.
+    if (upstream.status >= 500) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      upstream = await fetch(API_URL, init);
+    }
   } catch {
     console.error('Chat: Gemini could not be reached');
     return json({ ok: false }, 502);
