@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import SolutionsMenu from './SolutionsMenu';
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -13,6 +14,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const desktopNav = useRef<HTMLElement>(null);
+  const solutionsButton = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -23,7 +27,35 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    setSolutionsOpen(false);
   }, [pathname]);
+
+  // The desktop dropdown closes on Escape and on a click or focus anywhere outside it.
+  // The phone menu is separate: there the list opens in place and stays open.
+  useEffect(() => {
+    if (!solutionsOpen || open) return;
+    const onOutside = (e: Event) => {
+      if (!desktopNav.current?.contains(e.target as Node)) setSolutionsOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setSolutionsOpen(false);
+      solutionsButton.current?.focus();
+    };
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [solutionsOpen, open]);
+
+  const closeMenus = () => {
+    setOpen(false);
+    setSolutionsOpen(false);
+  };
 
   const isActive = (to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to));
 
@@ -56,27 +88,60 @@ export default function Navbar() {
 
         {/* Desktop nav — centered pill */}
         <nav
+          ref={desktopNav}
           className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 px-2 py-1.5 rounded-full border border-white/15 bg-night-900/70 backdrop-blur-md"
           onMouseLeave={() => setHoverIdx(null)}
         >
           {navLinks.map((l, i) => {
             const active = isActive(l.to);
+            const className = `relative px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] rounded-full transition cursor-pointer whitespace-nowrap font-mono ${
+              hoverIdx === i || active ? 'text-white' : 'text-slate-300 hover:text-white'
+            }`;
+            const highlight = (hoverIdx === i || (hoverIdx === null && active)) && (
+              <span className="absolute inset-0 rounded-full bg-blue-500/30"></span>
+            );
+            if (l.to === '/solutions') {
+              return (
+                <button
+                  key={l.label}
+                  ref={solutionsButton}
+                  type="button"
+                  aria-expanded={solutionsOpen}
+                  aria-controls="solutions-menu"
+                  onClick={() => setSolutionsOpen(!solutionsOpen)}
+                  onMouseEnter={() => setHoverIdx(i)}
+                  className={className}
+                >
+                  {highlight}
+                  <span className="relative inline-flex items-center gap-1">
+                    {l.label}
+                    <i
+                      className={`ri-arrow-down-s-line w-3.5 h-3.5 -mr-1 flex items-center justify-center text-[14px] transition-transform ${
+                        solutionsOpen ? 'rotate-180' : ''
+                      }`}
+                    ></i>
+                  </span>
+                </button>
+              );
+            }
             return (
-              <Link
-                key={l.label}
-                to={l.to}
-                onMouseEnter={() => setHoverIdx(i)}
-                className={`relative px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] rounded-full transition cursor-pointer whitespace-nowrap font-mono ${
-                  hoverIdx === i || active ? 'text-white' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                {(hoverIdx === i || (hoverIdx === null && active)) && (
-                  <span className="absolute inset-0 rounded-full bg-blue-500/30"></span>
-                )}
+              <Link key={l.label} to={l.to} onMouseEnter={() => setHoverIdx(i)} className={className}>
+                {highlight}
                 <span className="relative">{l.label}</span>
               </Link>
             );
           })}
+
+          {/* Always in the page, so search engines can follow the links */}
+          <div
+            id="solutions-menu"
+            onMouseEnter={() => setHoverIdx(null)}
+            className={`absolute left-1/2 top-full mt-3 w-[min(980px,calc(100vw-2.5rem))] max-h-[calc(100vh-6.5rem)] -translate-x-1/2 overflow-y-auto rounded-[20px] border border-white/15 bg-night-900 p-6 shadow-2xl shadow-black/60 transition duration-200 ${
+              solutionsOpen ? 'visible opacity-100' : 'invisible opacity-0 -translate-y-1'
+            }`}
+          >
+            <SolutionsMenu onNavigate={closeMenus} />
+          </div>
         </nav>
 
         {/* Actions */}
@@ -101,7 +166,11 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <button
           aria-label="Toggle menu"
-          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          onClick={() => {
+            setOpen(!open);
+            setSolutionsOpen(false);
+          }}
           className="lg:hidden w-10 h-10 flex items-center justify-center rounded-md border border-white/20 text-white cursor-pointer"
         >
           <i className={`${open ? 'ri-close-line' : 'ri-menu-line'} text-xl w-5 h-5 flex items-center justify-center`}></i>
@@ -110,23 +179,45 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden border-t border-white/10 bg-night-950/95 backdrop-blur-xl">
+        <div className="lg:hidden max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-night-950/95 backdrop-blur-xl">
           <nav className="flex flex-col px-4 py-4 gap-1">
-            {navLinks.map((l) => (
-              <Link
-                key={l.label}
-                to={l.to}
-                onClick={() => setOpen(false)}
-                className={`px-3 py-3 text-sm rounded-md hover:bg-white/5 cursor-pointer font-mono uppercase tracking-[0.16em] ${
-                  isActive(l.to) ? 'text-blue-300' : 'text-slate-200'
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
+            {navLinks.map((l) => {
+              const className = `px-3 py-3 text-sm rounded-md hover:bg-white/5 cursor-pointer font-mono uppercase tracking-[0.16em] ${
+                isActive(l.to) ? 'text-blue-300' : 'text-slate-200'
+              }`;
+              if (l.to === '/solutions') {
+                return (
+                  <div key={l.label}>
+                    <button
+                      type="button"
+                      aria-expanded={solutionsOpen}
+                      onClick={() => setSolutionsOpen(!solutionsOpen)}
+                      className={`w-full flex items-center justify-between ${className}`}
+                    >
+                      {l.label}
+                      <i
+                        className={`ri-arrow-down-s-line w-5 h-5 flex items-center justify-center text-xl transition-transform ${
+                          solutionsOpen ? 'rotate-180' : ''
+                        }`}
+                      ></i>
+                    </button>
+                    {solutionsOpen && (
+                      <div className="my-2 ml-3 border-l border-white/15 pl-4">
+                        <SolutionsMenu onNavigate={closeMenus} />
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+              return (
+                <Link key={l.label} to={l.to} onClick={closeMenus} className={className}>
+                  {l.label}
+                </Link>
+              );
+            })}
             <Link
               to="/contact"
-              onClick={() => setOpen(false)}
+              onClick={closeMenus}
               className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-blue-700 text-white text-[13px] font-medium hover:bg-blue-500 cursor-pointer whitespace-nowrap"
             >
               Book a Free Discovery Call

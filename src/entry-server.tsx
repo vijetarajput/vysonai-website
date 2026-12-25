@@ -5,13 +5,17 @@ import { AppShell } from './App';
 import { blogPostSeo, pageSeo, withFaq, type PageSeo } from './lib/pageSeo';
 import { SITE_URL, toJsonLd } from './lib/structuredData';
 import { posts } from './pages/blog/posts';
-import { aiReceptionist, whatsappAutomation } from './pages/solutions/automation/services/content';
+import { aiReceptionist, whatsappAutomation } from './pages/solutions/services/content';
+import { leadFollowUp } from './pages/solutions/services/crmContent';
+import { threeDWebsites } from './pages/solutions/services/websiteContent';
 
 const seoOfEveryPage: PageSeo[] = [
   ...Object.values({
     ...pageSeo,
     aiReceptionist: withFaq(aiReceptionist.seo, aiReceptionist.faq),
     whatsappAutomation: withFaq(whatsappAutomation.seo, whatsappAutomation.faq),
+    threeDWebsites: withFaq(threeDWebsites.seo, threeDWebsites.faq),
+    leadFollowUp: withFaq(leadFollowUp.seo, leadFollowUp.faq),
   }),
   ...posts.map(blogPostSeo),
 ];

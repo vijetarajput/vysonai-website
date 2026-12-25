@@ -23,6 +23,7 @@ const servicePage = (path: string, title: string, description: string, parents: 
 const SOLUTIONS = { name: 'Solutions', path: '/solutions' };
 const AUTOMATION = { name: 'Automation & AI Agents', path: '/solutions/automation' };
 const CRM = { name: 'CRM & ERP Solutions', path: '/solutions/crm-erp' };
+const WEBSITES = { name: 'Websites & Web Apps', path: '/solutions/websites-web-apps' };
 const BLOG = { name: 'Blog', path: '/blog' };
 
 /**
@@ -49,12 +50,26 @@ export const pageSeo = {
     [SOLUTIONS],
     'AI-Enabled Websites & Web Apps',
   ),
+  threeDWebsites: servicePage(
+    '/solutions/websites-web-apps/3d-ai-websites',
+    '3D Website Design With AI Chat in India | VYSON AI, Ahmedabad',
+    '3D websites with an AI assistant for shops, studios and brands across India. Visitors turn your product around, ask questions and leave an enquiry.',
+    [SOLUTIONS, WEBSITES],
+    '3D AI Websites',
+  ),
   crm: servicePage(
     '/solutions/crm-erp',
     'CRM Automation & ERP Company in Ahmedabad | VYSON AI',
     'CRM and ERP systems for small businesses in Ahmedabad and Gujarat: leads, follow-ups, sales pipeline, operations and reports in one place.',
     [SOLUTIONS],
     'CRM & ERP Solutions',
+  ),
+  leadFollowUp: servicePage(
+    '/solutions/crm-erp/lead-follow-up-automation',
+    'Lead Follow-up Automation CRM in India | VYSON AI, Ahmedabad',
+    'CRM with automatic lead follow-up for businesses across India. Every enquiry gets an owner, a reminder and a next step. Based in Ahmedabad, Gujarat.',
+    [SOLUTIONS, CRM],
+    'Lead Follow-up Automation',
   ),
   crmDemo: page(
     '/solutions/crm-erp/demo',

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { automationServices } from '@/mocks/vyson';
+import AutomationTiles from './AutomationTiles';
 
 export default function AutomationList() {
   return (
@@ -7,6 +8,7 @@ export default function AutomationList() {
       <div className="absolute inset-0 bg-dots-soft-lg opacity-35 mask-radial-fade pointer-events-none"></div>
 
       <div className="relative px-4 md:px-16 lg:px-28">
+        <AutomationTiles />
         <div className="space-y-14 md:space-y-20">
           {automationServices.map((s, i) => {
             const reversed = i % 2 === 1;

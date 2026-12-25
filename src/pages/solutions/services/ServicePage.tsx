@@ -1,15 +1,22 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/pages/home/components/Navbar';
 import Footer from '@/pages/home/components/Footer';
 import usePageSeo from '@/hooks/usePageSeo';
 import { withFaq } from '@/lib/pageSeo';
-import type { ServiceContent } from './content';
-import ServiceDemo from './ServiceDemo';
+import type { PageContent } from './content';
 
 const serif = { fontFamily: '"Cormorant Garamond", "Times New Roman", serif' };
 
-export default function ServicePage({ content }: { content: ServiceContent }) {
-  const { seo, channel, eyebrow, title, intro, scenarios, stages, faq, related } = content;
+type Props = {
+  content: PageContent;
+  demo: ReactNode;
+  /** An extra section between the demo and the questions. */
+  children?: ReactNode;
+};
+
+export default function ServicePage({ content, demo, children }: Props) {
+  const { seo, eyebrow, title, intro, faq, related } = content;
 
   usePageSeo(withFaq(seo, faq));
 
@@ -45,11 +52,11 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
             </p>
           </div>
 
-          <div className="lg:col-span-7">
-            <ServiceDemo channel={channel} scenarios={scenarios} stages={stages} />
-          </div>
+          <div className="lg:col-span-7">{demo}</div>
         </div>
       </section>
+
+      {children}
 
       <section className="relative w-full border-t border-white/10 bg-night-950 py-14 md:py-16">
         <div className="mx-auto max-w-[820px] px-6 md:px-16 lg:px-0">

@@ -3,6 +3,7 @@ export const solutions = [
     no: '01',
     slug: 'websites-web-apps',
     title: 'AI-Enabled Websites & Web Apps',
+    menuLabel: 'Websites & Web Apps',
     icon: 'ri-global-line',
     short:
       'Modern, responsive websites and web applications designed to strengthen your digital presence and support your business goals.',
@@ -16,6 +17,7 @@ export const solutions = [
     no: '02',
     slug: 'crm-erp',
     title: 'CRM & ERP Solutions',
+    menuLabel: 'CRM & ERP',
     icon: 'ri-dashboard-3-line',
     short:
       'Smart business management systems to organise enquiries, customers, sales, operations and business information in one place.',
@@ -29,6 +31,7 @@ export const solutions = [
     no: '03',
     slug: 'automation',
     title: 'Business Automation & AI Agents',
+    menuLabel: 'Automation & AI Agents',
     icon: 'ri-robot-2-line',
     short:
       'Automate repetitive tasks, improve customer communication and streamline business workflows with practical AI-powered solutions.',
@@ -103,34 +106,84 @@ export const webProjects = [
   },
 ];
 
-export const crmCapabilities = [
+export type Capability = {
+  id: string;
+  icon: string;
+  title: string;
+  text: string;
+  /** The solution's own page, and the name it goes by there and in the menu. */
+  page?: { name: string; to: string };
+};
+
+export const webCapabilities: Capability[] = [
+  {
+    id: '3d-ai-websites',
+    icon: 'ri-box-3-line',
+    title: '3D AI Websites',
+    text: 'Visitors turn your product around on the screen, ask the AI assistant about it and leave an enquiry.',
+    page: { name: '3D AI Websites', to: '/solutions/websites-web-apps/3d-ai-websites' },
+  },
+  {
+    icon: 'ri-building-line',
+    id: 'business-websites',
+    title: 'Business & company websites',
+    text: 'A clear, credible website that explains what you do, who it is for and how to start a conversation.',
+  },
+  {
+    icon: 'ri-gallery-line',
+    id: 'portfolio-websites',
+    title: 'Portfolio & catalogue sites',
+    text: 'Image-first layouts for studios, jewellers and makers, with projects or collections that are easy to browse.',
+  },
+  {
+    icon: 'ri-apps-2-line',
+    id: 'web-apps',
+    title: 'Web apps & client portals',
+    text: 'Logged-in areas, dashboards and internal tools for the work that spreadsheets handle badly.',
+  },
+  {
+    icon: 'ri-rocket-2-line',
+    id: 'landing-pages',
+    title: 'Campaign & landing pages',
+    text: 'Focused pages for a launch or an ad campaign, with one clear action and enquiry tracking.',
+  },
+];
+
+export const crmCapabilities: Capability[] = [
   {
     icon: 'ri-contacts-book-2-line',
+    id: 'customer-records',
     title: 'Customer and lead information',
     text: 'One record per customer, with every conversation, note and document attached to it.',
   },
   {
     icon: 'ri-mail-unread-line',
+    id: 'enquiries',
     title: 'Enquiries and follow-ups',
     text: 'New enquiries land in a queue with an owner assigned, so nothing sits unanswered.',
+    page: { name: 'Lead Follow-up Automation', to: '/solutions/crm-erp/lead-follow-up-automation' },
   },
   {
     icon: 'ri-node-tree',
+    id: 'sales-pipeline',
     title: 'Sales pipeline',
     text: 'See how many opportunities are open, what stage each one is at and what is stalling.',
   },
   {
     icon: 'ri-checkbox-multiple-line',
+    id: 'tasks',
     title: 'Tasks and activities',
     text: 'Next steps with dates, so follow-ups happen when they should rather than when someone remembers.',
   },
   {
     icon: 'ri-building-4-line',
+    id: 'operations',
     title: 'Business operations',
     text: 'Orders, stock, vendors and internal processes organised in the same system as your sales.',
   },
   {
     icon: 'ri-bar-chart-box-line',
+    id: 'reports',
     title: 'Reports and dashboards',
     text: 'A short set of numbers that tell you what is working this month — not a wall of charts.',
   },
@@ -164,36 +217,18 @@ export const solutionDetails = [
     slug: 'websites-web-apps',
     lead:
       'A website should do more than look current. We design and build websites and web applications that explain what you do clearly, load quickly on a phone, and make it easy for the right person to get in touch.',
-    bullets: [
-      'Structured pages for services, projects and process',
-      'Responsive layouts tested on desktop, tablet and mobile',
-      'Enquiry forms connected to your inbox or CRM',
-      'Content you can update without a developer',
-    ],
     meta: 'Typical timeline · 3 to 6 weeks',
   },
   {
     slug: 'crm-erp',
     lead:
       'Most growing businesses run on a mix of spreadsheets, WhatsApp and memory. A CRM or ERP system brings enquiries, customers, sales and operations into one place, so you can see what is happening without asking five people.',
-    bullets: [
-      'One record per customer, with the full history attached',
-      'Enquiry queue with owners and follow-up dates',
-      'Sales pipeline by stage, with what is stalling visible',
-      'Operational records and reports on the same system',
-    ],
     meta: 'Typical timeline · 6 to 10 weeks',
   },
   {
     slug: 'automation',
     lead:
       'Automation works best when it starts with one repetitive task that genuinely costs you hours. We build practical AI agents around calls, WhatsApp, lead forms and outreach — then connect them to the systems you already use.',
-    bullets: [
-      'Calls answered and appointments captured',
-      'Common enquiries handled instantly, in writing',
-      'New leads logged, labelled and assigned automatically',
-      'A human loop for anything sensitive or unusual',
-    ],
     meta: 'Typical timeline · 2 to 4 weeks per workflow',
   },
 ];
@@ -225,6 +260,7 @@ export const automationServices = [
     to: '/solutions/automation/ai-receptionist',
     letter: 'A',
     title: 'AI Voice Receptionist',
+    short: 'Answers calls, notes the caller’s details and helps schedule appointments.',
     icon: 'ri-phone-line',
     intro:
       'AI-powered voice assistants that can answer incoming calls, respond to common enquiries, capture customer details and help schedule appointments.',
@@ -241,6 +277,7 @@ export const automationServices = [
     to: '/solutions/automation/whatsapp-automation',
     letter: 'B',
     title: 'WhatsApp Automation',
+    short: 'Instant replies, enquiry handling, notifications and follow-ups on WhatsApp.',
     icon: 'ri-whatsapp-line',
     intro:
       'Automate customer responses, enquiry handling, notifications, follow-ups and appointment-related communication.',
@@ -256,6 +293,7 @@ export const automationServices = [
     id: 'meta-ads',
     letter: 'C',
     title: 'Meta Ads & Lead Automation',
+    short: 'Facebook and Instagram leads captured, organised and followed up on time.',
     icon: 'ri-megaphone-line',
     intro:
       'Connect Facebook and Instagram lead forms with automated workflows to capture enquiries, organise leads in a CRM, notify the business and support timely follow-ups.',
@@ -271,6 +309,7 @@ export const automationServices = [
     id: 'linkedin-outreach',
     letter: 'D',
     title: 'LinkedIn Lead Generation & Outreach',
+    short: 'Prospect research and personalised messages you review and approve.',
     icon: 'ri-linkedin-box-line',
     intro:
       'Targeted prospect research, business lead identification, personalised outreach support and lead management to help businesses build meaningful connections.',

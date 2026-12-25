@@ -7,7 +7,9 @@ import Home from "../pages/home/page";
 // visit only downloads the code for the page being opened.
 const SolutionsPage = lazy(() => import("../pages/solutions/page"));
 const WebsitesPage = lazy(() => import("../pages/solutions/websites/page"));
+const ThreeDWebsitesPage = lazy(() => import("../pages/solutions/websites/3d-ai-websites/page"));
 const CrmPage = lazy(() => import("../pages/solutions/crm/page"));
+const LeadFollowUpPage = lazy(() => import("../pages/solutions/crm/lead-follow-up/page"));
 const CrmDemoPage = lazy(() => import("../pages/solutions/crm-demo/page"));
 const AutomationPage = lazy(() => import("../pages/solutions/automation/page"));
 const AiReceptionistPage = lazy(() => import("../pages/solutions/automation/ai-receptionist/page"));
@@ -34,8 +36,16 @@ const routes: RouteObject[] = [
     element: <WebsitesPage />,
   },
   {
+    path: "/solutions/websites-web-apps/3d-ai-websites",
+    element: <ThreeDWebsitesPage />,
+  },
+  {
     path: "/solutions/crm-erp",
     element: <CrmPage />,
+  },
+  {
+    path: "/solutions/crm-erp/lead-follow-up-automation",
+    element: <LeadFollowUpPage />,
   },
   {
     path: "/solutions/crm-erp/demo",
