@@ -36,11 +36,11 @@ export default function AuditCTA() {
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-[13px] text-slate-300">
               <a
-                href="mailto:viijetar@vysonai.com"
+                href="mailto:contact@vysonai.com"
                 className="inline-flex items-center gap-2 hover:text-blue-300 transition-colors cursor-pointer"
               >
                 <i className="ri-mail-line w-4 h-4 flex items-center justify-center text-blue-400"></i>
-                viijetar@vysonai.com
+                contact@vysonai.com
               </a>
               <p className="inline-flex items-center gap-2">
                 <i className="ri-map-pin-line w-4 h-4 flex items-center justify-center text-blue-400"></i>
