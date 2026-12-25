@@ -1,46 +1,37 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useState } from 'react';
 
-const WIDGET_SRC =
-  'https://readdy.ai/api/public/assistant/widget?projectId=9c5df049-fb1e-4fd5-b490-3ab89a244525';
+const ChatPanel = lazy(() => import('./ChatPanel'));
 
 /**
- * Mounts the built-in chat widget (bottom-right) once for the whole app.
- *
- * The widget is loaded from inside the app bundle rather than from the page
- * shell, so it is always present on every page and is not affected by how the
- * published HTML is processed.
+ * The chat button at the bottom right of every page. The chat itself is only
+ * downloaded once a visitor opens it, and stays mounted so a conversation or a
+ * voice call goes on when the window is closed or the page changes.
  */
 export default function AgentWidget() {
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    if (document.querySelector('script[data-vyson-agent="1"]')) return;
+  const [opened, setOpened] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [onCall, setOnCall] = useState(false);
 
-    const script = document.createElement('script');
-    script.src = WIDGET_SRC;
-    script.defer = true;
-    script.setAttribute('data-vyson-agent', '1');
-    script.setAttribute('mode', 'hybrid');
-    script.setAttribute('voice-show-transcript', 'true');
-    script.setAttribute('theme', 'light');
-    script.setAttribute('size', 'compact');
-    script.setAttribute('position', 'bottom-right');
-    script.setAttribute('accent-color', '#2563EB');
-    script.setAttribute('button-base-color', '#2563EB');
-    script.setAttribute('button-accent-color', '#FFFFFF');
-    script.setAttribute('main-label', 'Talk with VYSON AI');
-    script.setAttribute('start-button-text', 'Start');
-    script.setAttribute('end-button-text', 'End Call');
-    script.setAttribute(
-      'empty-chat-message',
-      "Hi, I'm the VYSON AI assistant. Ask me about our websites, CRM & ERP systems or business automation — or say 'book an audit' and I'll help you get started.",
-    );
-    script.setAttribute(
-      'empty-voice-message',
-      "Tap Start and speak — I can answer questions about VYSON AI's services and help you arrange an audit call.",
-    );
-
-    document.body.appendChild(script);
-  }, []);
-
-  return null;
+  return (
+    <>
+      {!visible && (
+        <button
+          type="button"
+          onClick={() => {
+            setOpened(true);
+            setVisible(true);
+          }}
+          className="fixed bottom-6 right-6 z-[9999] inline-flex h-12 items-center gap-3 rounded-2xl bg-blue-600 px-4 text-[14px] font-medium text-white shadow-xl transition hover:bg-blue-500 cursor-pointer"
+        >
+          <i className="ri-customer-service-2-line text-xl leading-none" aria-hidden="true"></i>
+          {onCall ? 'Call is on' : 'Talk with Us'}
+        </button>
+      )}
+      {opened && (
+        <Suspense fallback={null}>
+          <ChatPanel visible={visible} onClose={() => setVisible(false)} onCallChange={setOnCall} />
+        </Suspense>
+      )}
+    </>
+  );
 }
