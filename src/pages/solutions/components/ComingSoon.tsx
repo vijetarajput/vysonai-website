@@ -102,11 +102,11 @@ export default function ComingSoon({
                   30 minutes · no cost · no commitment
                 </p>
                 <a
-                  href="mailto:viijetar@vysonai.com"
+                  href="mailto:contact@vysonai.com"
                   className="inline-flex items-center gap-2 text-[11.5px] text-slate-400 hover:text-blue-300 transition-colors cursor-pointer break-all"
                 >
                   <i className="ri-mail-line w-4 h-4 flex items-center justify-center text-[13px] text-slate-400"></i>
-                  viijetar@vysonai.com
+                  contact@vysonai.com
                 </a>
               </div>
             </div>

@@ -6,7 +6,7 @@
 const TIMEOUT_MS = 10_000;
 const MAX_BODY_CHARS = 10 * 1024;
 const FROM = 'VYSON-AI Website <onboarding@resend.dev>';
-const FAILURE = 'Something went wrong. Please email us at viijetar@vysonai.com.';
+const FAILURE = 'Something went wrong. Please email us at contact@vysonai.com.';
 
 const LIMITS = {
   name: 120,

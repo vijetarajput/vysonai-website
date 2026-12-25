@@ -235,8 +235,8 @@ export default function AuditForm({ id = 'audit-form', className = '' }: Props) 
           <i className="ri-shield-check-line w-3.5 h-3.5 flex items-center justify-center mt-0.5"></i>
           <span>
             Your enquiry has been saved to our records. If it is urgent, write to{' '}
-            <a href="mailto:viijetar@vysonai.com" className="text-blue-300 hover:underline">
-              viijetar@vysonai.com
+            <a href="mailto:contact@vysonai.com" className="text-blue-300 hover:underline">
+              contact@vysonai.com
             </a>
             .
           </span>

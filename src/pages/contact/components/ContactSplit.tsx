@@ -4,8 +4,8 @@ const details = [
   {
     icon: 'ri-mail-line',
     label: 'Email',
-    value: 'viijetar@vysonai.com',
-    href: 'mailto:viijetar@vysonai.com',
+    value: 'contact@vysonai.com',
+    href: 'mailto:contact@vysonai.com',
     note: 'Best for longer questions',
   },
   {

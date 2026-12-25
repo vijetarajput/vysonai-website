@@ -1,7 +1,7 @@
 import type { LegalSection } from '@/lib/legal';
 
 export const LAST_UPDATED = 'December 2026';
-export const CONTACT_EMAIL = 'viijetar@vysonai.com';
+export const CONTACT_EMAIL = 'contact@vysonai.com';
 export const LOCATION = 'Gujarat, India';
 
 export const termsSections: LegalSection[] = [
