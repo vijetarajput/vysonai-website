@@ -1,4 +1,5 @@
 import type Vapi from '@vapi-ai/web';
+import { SPOKEN_NAME, speakBrand, writeBrand } from '@/lib/brandName';
 
 /**
  * The VYSON AI assistant. Its knowledge and voice are managed in Readdy and run on
@@ -12,8 +13,11 @@ const API_URL = 'https://api.vapi.ai';
 /** What the assistant says on a voice call to hand over to the booking questions. */
 export const HANDOVER = /take your details/i;
 
+/** The voice reads the assistant's words as spelled, so the spelling decides how it sounds. */
+const NAME_RULE = `Your words are read aloud. In every reply, always spell the company name exactly "${SPOKEN_NAME}", never "VYSON AI", "Vyson AI" or "VysonAI".`;
+
 const VOICE_RULES =
-  'This website collects the details for a call itself. When the visitor wants to book, arrange or schedule a call, audit or meeting with VYSON AI, reply only with: "Sure, I will take your details now." Never ask for their name, company, phone number or email yourself, and never tell them to fill in a form.';
+  'This website collects the details for a call itself. When the visitor wants to book, arrange or schedule a call, audit or meeting with the company, reply only with: "Sure, I will take your details now." Never ask for their name, company, phone number or email yourself, and never tell them to fill in a form.';
 
 const BOOKING_STARTED =
   'The website is now asking the visitor for their call details, one question at a time. Do not ask anything and do not comment on their answers until you are told that this has ended.';
@@ -79,7 +83,7 @@ const controls = (vapi: Vapi) => ({
   /** Speaks this exact text in the assistant's voice, over anything it was saying. */
   say: (text: string) => {
     vapi.send({ type: 'control', control: 'unmute-assistant' });
-    vapi.say(text, false, false, true);
+    vapi.say(speakBrand(text), false, false, true);
   },
   /** Keeps the assistant from replying while the website listens for an answer. */
   holdReplies: () => vapi.send({ type: 'control', control: 'mute-assistant' }),
@@ -88,7 +92,7 @@ const controls = (vapi: Vapi) => ({
     tell(
       vapi,
       sent
-        ? 'The call details were sent to the VYSON AI team, who will contact the visitor. Talk normally again and do not ask for the details.'
+        ? 'The call details were sent to the team, who will contact the visitor. Talk normally again and do not ask for the details.'
         : `The visitor stopped sharing call details. Talk normally again. ${VOICE_RULES}`,
     ),
 });
@@ -110,14 +114,14 @@ export async function startVoice(handlers: VoiceHandlers): Promise<VoiceCall> {
       : (loaded as { default: typeof Vapi }).default;
   const vapi = new VapiClient(PUBLIC_KEY);
   vapi.on('call-start', () => {
-    tell(vapi, VOICE_RULES);
+    tell(vapi, `${NAME_RULE} ${VOICE_RULES}`);
     handlers.onStart();
   });
   vapi.on('call-end', handlers.onEnd);
   vapi.on('error', handlers.onError);
   vapi.on('message', (message) => {
     if (message?.type !== 'transcript' || !message.transcript) return;
-    handlers.onTranscript(message.role, message.transcript, message.transcriptType === 'final');
+    handlers.onTranscript(message.role, writeBrand(message.transcript), message.transcriptType === 'final');
   });
   const call = await vapi.start(ASSISTANT_ID);
   if (!call) throw new Error('The voice call did not start');
