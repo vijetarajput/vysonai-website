@@ -33,7 +33,14 @@ export default function useDemoPlayer<Scenario extends DemoScenario>(scenarios: 
   const finished = shown === scenario.messages.length;
 
   useEffect(() => {
-    if (!playing) return undefined;
+    if (!playing) {
+      // The wish for less motion is only known after the first render, when playback has already begun.
+      if (started && choice === null) {
+        setStarted(false);
+        setFrame({ active: 0, shown: scenarios[0].messages.length, typing: false });
+      }
+      return undefined;
+    }
     if (!started) {
       setStarted(true);
       setFrame({ active: 0, shown: 0, typing: true });
@@ -49,7 +56,7 @@ export default function useDemoPlayer<Scenario extends DemoScenario>(scenarios: 
       else setFrame({ active, shown, typing: true });
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [playing, started, finished, typing, active, shown, scenario, scenarios.length]);
+  }, [playing, choice, scenarios, started, finished, typing, active, shown, scenario]);
 
   const select = (index: number) => {
     setChoice(true);

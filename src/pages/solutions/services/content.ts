@@ -205,3 +205,12 @@ export const whatsappAutomation: ServiceContent = {
     { label: 'CRM & ERP solutions', to: '/solutions/crm-erp' },
   ],
 };
+
+/** The events of a window demo: what happened, and the detail it adds to the notes card. */
+export const events = (...items: [text: string, label?: string, value?: string][]): DemoMessage[] =>
+  items.map(([text, label, value]) => ({ from: 'ai', text, ...(label && value ? { fact: { label, value } } : {}) }));
+
+export const outsideAhmedabad = (work: string) => ({
+  question: 'Do you work outside Ahmedabad?',
+  answer: `Yes. We are based in Ahmedabad and ${work} for businesses in Gujarat and every other part of India.`,
+});

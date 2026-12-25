@@ -43,13 +43,8 @@ export default function SolutionDirectory() {
                         className={`${item.icon} mt-0.5 w-6 h-6 shrink-0 flex items-center justify-center text-[20px] text-blue-300`}
                       ></i>
                       <div className="flex-1">
-                        <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[16px] font-medium leading-snug text-white group-hover:text-blue-300 transition-colors">
+                        <h3 className="text-[16px] font-medium leading-snug text-white group-hover:text-blue-300 transition-colors">
                           {item.title}
-                          {item.hasPage && (
-                            <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[11px] font-normal text-blue-200">
-                              Live demo
-                            </span>
-                          )}
                         </h3>
                         <p className="mt-1.5 text-[13.5px] leading-[1.7] text-slate-300">{item.text}</p>
                       </div>

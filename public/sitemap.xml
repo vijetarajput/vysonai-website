@@ -21,12 +21,57 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.vysonai.com/solutions/websites-web-apps/business-websites</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/websites-web-apps/portfolio-catalogue-websites</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/websites-web-apps/web-apps-client-portals</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/websites-web-apps/landing-pages</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.vysonai.com/solutions/crm-erp</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.vysonai.com/solutions/crm-erp/lead-follow-up-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/crm-erp/customer-record-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/crm-erp/sales-pipeline-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/crm-erp/task-reminder-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/crm-erp/stock-order-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/crm-erp/automatic-business-reports</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -42,6 +87,16 @@
   </url>
   <url>
     <loc>https://www.vysonai.com/solutions/automation/whatsapp-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/automation/meta-ads-lead-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vysonai.com/solutions/automation/linkedin-lead-generation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -23,14 +23,9 @@ export default function SolutionsMenu({ onNavigate }: { onNavigate: () => void }
                   <Link
                     to={item.to}
                     onClick={onNavigate}
-                    className="-mx-2 flex items-center justify-between gap-3 rounded-md px-2 py-2.5 lg:py-2 text-[13.5px] leading-snug text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                    className="-mx-2 block rounded-md px-2 py-2.5 lg:py-2 text-[13.5px] leading-snug text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
                   >
                     {item.title}
-                    {item.hasPage && (
-                      <span className="shrink-0 rounded-full bg-blue-500/20 px-2 py-0.5 text-[11px] text-blue-200">
-                        Live demo
-                      </span>
-                    )}
                   </Link>
                 </li>
               ))}

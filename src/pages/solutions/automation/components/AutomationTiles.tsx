@@ -20,10 +20,8 @@ export default function AutomationTiles() {
           </h2>
           <p className="mt-2.5 mb-5 text-[13.5px] leading-[1.7] text-slate-300">{tile.text}</p>
           <span className="mt-auto inline-flex items-center gap-2 text-[13.5px] font-medium text-blue-300 group-hover:text-white transition-colors">
-            {tile.hasPage ? 'See live demo' : 'See how it works'}
-            <i
-              className={`${tile.hasPage ? 'ri-arrow-right-line' : 'ri-arrow-down-line'} w-4 h-4 flex items-center justify-center`}
-            ></i>
+            See live demo
+            <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center"></i>
           </span>
         </Link>
       ))}
