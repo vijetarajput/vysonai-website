@@ -18,7 +18,7 @@ export default function ThreeDWebsitesPage() {
             <p className="mt-3 text-[14px] leading-[1.8] text-slate-300">
               Standard website demos we have built for different businesses. 3D and AI can be added to any of them.
             </p>
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {openableProjects.map((project) => (
                 <div key={project.no}>
                   <SitePreview project={project} />

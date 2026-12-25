@@ -9,6 +9,9 @@
     { "source": "/services/stock-management", "destination": "/solutions/crm-erp", "permanent": true },
     { "source": "/services/:path*", "destination": "/solutions/automation", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/demos/interior/:path*", "destination": "/demos/interior/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
