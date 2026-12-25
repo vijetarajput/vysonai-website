@@ -2,7 +2,7 @@ import Navbar from '@/pages/home/components/Navbar';
 import Footer from '@/pages/home/components/Footer';
 import PageHero from '@/components/feature/PageHero';
 import CrmCapabilities from './components/CrmCapabilities';
-import ComingSoon from '@/pages/solutions/components/ComingSoon';
+import DemoInvite from '@/pages/solutions/components/DemoInvite';
 import usePageSeo from '@/hooks/usePageSeo';
 import { pageSeo } from '@/lib/pageSeo';
 
@@ -35,18 +35,18 @@ export default function CrmPage() {
         watermark="C"
       />
       <CrmCapabilities />
-      <ComingSoon
+      <DemoInvite
         variant="crm"
         eyebrow="CRM & ERP Solutions"
         title={
           <>
-            Something Smarter
-            <br className="hidden md:block" /> Is Coming.
+            See It Working
+            <br className="hidden md:block" /> Before You Decide.
           </>
         }
         paragraphs={[
-          'We’re working on interactive demonstrations of our CRM and ERP solutions to help you see how businesses can manage leads, customers, sales and operations more efficiently.',
-          'In the meantime, let’s discuss your business requirements and explore the right solution for you.',
+          'Open the live demos to see how a business can manage its customers, leads, sales, stock and reports in one system.',
+          'Then tell us how your business works, and we’ll explore the right solution for you.',
         ]}
       />
       <Footer />

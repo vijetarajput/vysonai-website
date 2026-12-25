@@ -1,7 +1,7 @@
 import Navbar from '@/pages/home/components/Navbar';
 import Footer from '@/pages/home/components/Footer';
 import PageHero from '@/components/feature/PageHero';
-import ComingSoon from '@/pages/solutions/components/ComingSoon';
+import DemoInvite from '@/pages/solutions/components/DemoInvite';
 import AutomationList from './components/AutomationList';
 import AutomationPrinciples from './components/AutomationPrinciples';
 import usePageSeo from '@/hooks/usePageSeo';
@@ -37,7 +37,7 @@ export default function AutomationPage() {
       />
       <AutomationList />
       <AutomationPrinciples />
-      <ComingSoon
+      <DemoInvite
         variant="automation"
         eyebrow="Automation & AI Agents"
         title={
@@ -47,8 +47,8 @@ export default function AutomationPage() {
           </>
         }
         paragraphs={[
-          'We’re preparing interactive demonstrations of our AI-powered solutions, including voice receptionists, WhatsApp automation and intelligent business workflows.',
-          'You don’t have to wait to explore what’s possible. Let’s discuss your business needs and identify opportunities to simplify and automate your operations.',
+          'Open the live demos to see our voice receptionist, WhatsApp automation, ad leads and LinkedIn outreach at work.',
+          'Then let’s discuss your business needs and identify opportunities to simplify and automate your operations.',
         ]}
       />
       <Footer />

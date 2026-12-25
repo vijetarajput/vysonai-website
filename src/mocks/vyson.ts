@@ -107,17 +107,15 @@ export const webProjects = [
 ];
 
 export type Capability = {
-  id: string;
   icon: string;
   title: string;
   text: string;
   /** The solution's own page, and the name it goes by there and in the menu. */
-  page?: { name: string; to: string };
+  page: { name: string; to: string };
 };
 
 export const webCapabilities: Capability[] = [
   {
-    id: '3d-ai-websites',
     icon: 'ri-box-3-line',
     title: '3D AI Websites',
     text: 'Visitors turn your product around on the screen, ask the AI assistant about it and leave an enquiry.',
@@ -125,67 +123,66 @@ export const webCapabilities: Capability[] = [
   },
   {
     icon: 'ri-building-line',
-    id: 'business-websites',
     title: 'Business & company websites',
     text: 'A clear, credible website that explains what you do, who it is for and how to start a conversation.',
+    page: { name: 'Business Websites', to: '/solutions/websites-web-apps/business-websites' },
   },
   {
     icon: 'ri-gallery-line',
-    id: 'portfolio-websites',
     title: 'Portfolio & catalogue sites',
     text: 'Image-first layouts for studios, jewellers and makers, with projects or collections that are easy to browse.',
+    page: { name: 'Portfolio & Catalogue Websites', to: '/solutions/websites-web-apps/portfolio-catalogue-websites' },
   },
   {
     icon: 'ri-apps-2-line',
-    id: 'web-apps',
     title: 'Web apps & client portals',
     text: 'Logged-in areas, dashboards and internal tools for the work that spreadsheets handle badly.',
+    page: { name: 'Web Apps & Client Portals', to: '/solutions/websites-web-apps/web-apps-client-portals' },
   },
   {
     icon: 'ri-rocket-2-line',
-    id: 'landing-pages',
     title: 'Campaign & landing pages',
     text: 'Focused pages for a launch or an ad campaign, with one clear action and enquiry tracking.',
+    page: { name: 'Landing Pages for Ads', to: '/solutions/websites-web-apps/landing-pages' },
   },
 ];
 
 export const crmCapabilities: Capability[] = [
   {
     icon: 'ri-contacts-book-2-line',
-    id: 'customer-records',
     title: 'Customer and lead information',
     text: 'One record per customer, with every conversation, note and document attached to it.',
+    page: { name: 'Customer Record Automation', to: '/solutions/crm-erp/customer-record-automation' },
   },
   {
     icon: 'ri-mail-unread-line',
-    id: 'enquiries',
     title: 'Enquiries and follow-ups',
     text: 'New enquiries land in a queue with an owner assigned, so nothing sits unanswered.',
     page: { name: 'Lead Follow-up Automation', to: '/solutions/crm-erp/lead-follow-up-automation' },
   },
   {
     icon: 'ri-node-tree',
-    id: 'sales-pipeline',
     title: 'Sales pipeline',
     text: 'See how many opportunities are open, what stage each one is at and what is stalling.',
+    page: { name: 'Sales Pipeline Automation', to: '/solutions/crm-erp/sales-pipeline-automation' },
   },
   {
     icon: 'ri-checkbox-multiple-line',
-    id: 'tasks',
     title: 'Tasks and activities',
     text: 'Next steps with dates, so follow-ups happen when they should rather than when someone remembers.',
+    page: { name: 'Task & Reminder Automation', to: '/solutions/crm-erp/task-reminder-automation' },
   },
   {
     icon: 'ri-building-4-line',
-    id: 'operations',
     title: 'Business operations',
     text: 'Orders, stock, vendors and internal processes organised in the same system as your sales.',
+    page: { name: 'Stock & Order Automation', to: '/solutions/crm-erp/stock-order-automation' },
   },
   {
     icon: 'ri-bar-chart-box-line',
-    id: 'reports',
     title: 'Reports and dashboards',
     text: 'A short set of numbers that tell you what is working this month — not a wall of charts.',
+    page: { name: 'Automatic Business Reports', to: '/solutions/crm-erp/automatic-business-reports' },
   },
 ];
 
@@ -257,9 +254,9 @@ export const process = [
 export const automationServices = [
   {
     id: 'voice-receptionist',
-    to: '/solutions/automation/ai-receptionist',
     letter: 'A',
     title: 'AI Voice Receptionist',
+    page: { name: 'AI Voice Receptionist', to: '/solutions/automation/ai-receptionist' },
     short: 'Answers calls, notes the caller’s details and helps schedule appointments.',
     icon: 'ri-phone-line',
     intro:
@@ -274,9 +271,9 @@ export const automationServices = [
   },
   {
     id: 'whatsapp-automation',
-    to: '/solutions/automation/whatsapp-automation',
     letter: 'B',
     title: 'WhatsApp Automation',
+    page: { name: 'WhatsApp Automation', to: '/solutions/automation/whatsapp-automation' },
     short: 'Instant replies, enquiry handling, notifications and follow-ups on WhatsApp.',
     icon: 'ri-whatsapp-line',
     intro:
@@ -293,6 +290,7 @@ export const automationServices = [
     id: 'meta-ads',
     letter: 'C',
     title: 'Meta Ads & Lead Automation',
+    page: { name: 'Meta Ads Lead Automation', to: '/solutions/automation/meta-ads-lead-automation' },
     short: 'Facebook and Instagram leads captured, organised and followed up on time.',
     icon: 'ri-megaphone-line',
     intro:
@@ -309,6 +307,7 @@ export const automationServices = [
     id: 'linkedin-outreach',
     letter: 'D',
     title: 'LinkedIn Lead Generation & Outreach',
+    page: { name: 'LinkedIn Lead Generation', to: '/solutions/automation/linkedin-lead-generation' },
     short: 'Prospect research and personalised messages you review and approve.',
     icon: 'ri-linkedin-box-line',
     intro:

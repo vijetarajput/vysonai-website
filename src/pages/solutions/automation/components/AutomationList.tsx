@@ -33,7 +33,7 @@ export default function AutomationList() {
                     className="mt-4 text-[1.7rem] md:text-[2rem] lg:text-[2.25rem] leading-[1.15] font-bold text-white tracking-tight"
                     style={{ fontFamily: '"Cormorant Garamond", serif' }}
                   >
-                    {s.to ? <Link to={s.to}>{s.title}</Link> : s.title}
+                    <Link to={s.page.to}>{s.title}</Link>
                   </h2>
                   <p className="mt-4 text-[14.5px] leading-[1.85] text-slate-300 max-w-[520px]">{s.intro}</p>
 

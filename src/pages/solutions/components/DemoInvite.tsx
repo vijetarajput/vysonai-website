@@ -13,33 +13,33 @@ type Props = {
 };
 
 const crmTiles = [
-  { icon: 'ri-contacts-book-2-line', label: 'Customer records' },
-  { icon: 'ri-node-tree', label: 'Sales pipeline' },
-  { icon: 'ri-checkbox-multiple-line', label: 'Tasks & follow-ups' },
-  { icon: 'ri-bar-chart-box-line', label: 'Reports' },
+  { icon: 'ri-contacts-book-2-line', label: 'Customer records', to: '/solutions/crm-erp/customer-record-automation' },
+  { icon: 'ri-node-tree', label: 'Sales pipeline', to: '/solutions/crm-erp/sales-pipeline-automation' },
+  { icon: 'ri-checkbox-multiple-line', label: 'Tasks & follow-ups', to: '/solutions/crm-erp/task-reminder-automation' },
+  { icon: 'ri-bar-chart-box-line', label: 'Reports', to: '/solutions/crm-erp/automatic-business-reports' },
 ];
 
 const automationSteps = [
-  { icon: 'ri-phone-line', label: 'Voice receptionist', meta: 'Calls' },
-  { icon: 'ri-whatsapp-line', label: 'WhatsApp automation', meta: 'Chat' },
-  { icon: 'ri-megaphone-line', label: 'Meta ads & leads', meta: 'Capture' },
-  { icon: 'ri-linkedin-box-line', label: 'LinkedIn outreach', meta: 'Prospect' },
+  { icon: 'ri-phone-line', label: 'Voice receptionist', meta: 'Calls', to: '/solutions/automation/ai-receptionist' },
+  { icon: 'ri-whatsapp-line', label: 'WhatsApp automation', meta: 'Chat', to: '/solutions/automation/whatsapp-automation' },
+  { icon: 'ri-megaphone-line', label: 'Meta ads & leads', meta: 'Capture', to: '/solutions/automation/meta-ads-lead-automation' },
+  { icon: 'ri-linkedin-box-line', label: 'LinkedIn outreach', meta: 'Prospect', to: '/solutions/automation/linkedin-lead-generation' },
 ];
 
 const panelMeta: Record<Variant, { icon: string; label: string; caption: string }> = {
   crm: {
     icon: 'ri-dashboard-3-line',
-    label: 'In the workshop',
+    label: 'Open a demo',
     caption: 'Built around the way your business already works',
   },
   automation: {
     icon: 'ri-robot-2-line',
-    label: 'In the workshop',
+    label: 'Open a demo',
     caption: 'Every workflow keeps a human in the loop',
   },
 };
 
-export default function ComingSoon({
+export default function DemoInvite({
   variant,
   eyebrow,
   title,
@@ -51,7 +51,7 @@ export default function ComingSoon({
 
   return (
     <section
-      id="coming-soon"
+      id="live-demos"
       className="relative w-full bg-night-950 py-20 md:py-24 lg:py-28 border-t border-white/10 overflow-hidden scroll-mt-24"
     >
       <div className="absolute inset-0 bg-grid-fine opacity-50 mask-fade-y pointer-events-none"></div>
@@ -68,7 +68,7 @@ export default function ComingSoon({
                 <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-blue-700"></span>
               </span>
               <span className="text-[9.5px] tracking-[0.26em] uppercase text-blue-300 font-mono">
-                Coming soon · {eyebrow}
+                Live demos · {eyebrow}
               </span>
             </span>
 
@@ -122,7 +122,7 @@ export default function ComingSoon({
                   <p className="text-[9px] tracking-[0.28em] uppercase text-slate-400 font-mono">{meta.label}</p>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-night-900 px-2.5 py-1 text-[8.5px] tracking-[0.18em] uppercase text-slate-400 font-mono whitespace-nowrap">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                    Preview soon
+                    Example data
                   </span>
                 </div>
 
@@ -139,31 +139,34 @@ export default function ComingSoon({
                 {variant === 'crm' ? (
                   <div className="relative mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {crmTiles.map((t) => (
-                      <div
+                      <Link
                         key={t.label}
-                        className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-night-950/80 px-3 py-2.5"
+                        to={t.to}
+                        className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-night-950/80 px-3 py-2.5 transition-colors hover:border-blue-400/60"
                       >
                         <span className="w-7 h-7 shrink-0 rounded-full border border-blue-400/25 bg-blue-500/10 flex items-center justify-center">
                           <i className={`${t.icon} w-3.5 h-3.5 flex items-center justify-center text-[13px] text-blue-300`}></i>
                         </span>
                         <span className="min-w-0 text-[11.5px] text-slate-200 truncate">{t.label}</span>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 ) : (
                   <ol className="relative mt-5 space-y-2">
                     {automationSteps.map((s, i) => (
-                      <li
-                        key={s.label}
-                        className="relative flex items-center gap-2.5 rounded-xl border border-white/10 bg-night-950/80 px-3 py-2.5"
-                      >
-                        <span className="w-7 h-7 shrink-0 rounded-full border border-blue-400/25 bg-blue-500/10 flex items-center justify-center">
-                          <i className={`${s.icon} w-3.5 h-3.5 flex items-center justify-center text-[13px] text-blue-300`}></i>
-                        </span>
-                        <span className="min-w-0 flex-1 text-[11.5px] text-slate-200 truncate">{s.label}</span>
-                        <span className="shrink-0 text-[8.5px] tracking-[0.16em] uppercase text-slate-400 font-mono whitespace-nowrap">
-                          {String(i + 1).padStart(2, '0')} · {s.meta}
-                        </span>
+                      <li key={s.label}>
+                        <Link
+                          to={s.to}
+                          className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-night-950/80 px-3 py-2.5 transition-colors hover:border-blue-400/60"
+                        >
+                          <span className="w-7 h-7 shrink-0 rounded-full border border-blue-400/25 bg-blue-500/10 flex items-center justify-center">
+                            <i className={`${s.icon} w-3.5 h-3.5 flex items-center justify-center text-[13px] text-blue-300`}></i>
+                          </span>
+                          <span className="min-w-0 flex-1 text-[11.5px] text-slate-200 truncate">{s.label}</span>
+                          <span className="shrink-0 text-[8.5px] tracking-[0.16em] uppercase text-slate-400 font-mono whitespace-nowrap">
+                            {String(i + 1).padStart(2, '0')} · {s.meta}
+                          </span>
+                        </Link>
                       </li>
                     ))}
                   </ol>
