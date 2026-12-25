@@ -249,9 +249,7 @@ export const contact = {
   name: 'ATELIER NOIR',
   city: 'Ahmedabad',
   tagline: 'Interior architecture and design, rooted in Ahmedabad.',
-  address: ['Address to be added', 'Ahmedabad, Gujarat, India'],
-  phone: '+91 00000 00000',
-  phoneHref: 'tel:+910000000000',
+  address: 'Ahmedabad, Gujarat, India',
   email: 'viijetar@vysonai.com',
   instagram: 'https://www.instagram.com/',
 };

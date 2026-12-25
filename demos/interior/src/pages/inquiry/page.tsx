@@ -38,13 +38,11 @@ export default function InquiryPage() {
                 <div>
                   <p className="mono text-foreground-500 mb-2">Studio</p>
                   <address className="t-body not-italic text-foreground-900">
-                    {contact.address[0]}<br />
-                    {contact.address[1]}
+                    {contact.address}
                   </address>
                 </div>
                 <div>
                   <p className="mono text-foreground-500 mb-2">Reach us</p>
-                  <a href={contact.phoneHref} className="t-body block link-line w-fit text-foreground-900 cursor-pointer">{contact.phone}</a>
                   <a href={`mailto:${contact.email}`} className="t-body block link-line w-fit mt-2 text-foreground-900 cursor-pointer break-all">{contact.email}</a>
                   <a href={contact.instagram} target="_blank" rel="noopener noreferrer" className="mono block link-line w-fit mt-4 text-foreground-700">Instagram</a>
                 </div>

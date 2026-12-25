@@ -28,7 +28,7 @@ export default function Footer() {
             </div>
             <div className="flex flex-col gap-2">
               <span className="mono text-background-50/50 mb-1">{contact.city}</span>
-              <address className="mono not-italic">{contact.address[0]}<br />{contact.address[1]}</address>
+              <address className="mono not-italic">{contact.address}</address>
               <a href={`mailto:${contact.email}`} className="mono link-line w-fit break-all">{contact.email}</a>
             </div>
             <div className="flex flex-col gap-2">
@@ -44,7 +44,6 @@ export default function Footer() {
           </div>
           <ul className="flex flex-col">
             <li className="border-t border-foreground-950/10"><Link to="/inquiry" className="mono py-4 flex justify-between items-center cursor-pointer group">Start a project<span className="w-4 h-4 flex items-center justify-center transition-transform group-hover:translate-x-1"><i className="ri-arrow-right-line" /></span></Link></li>
-            <li className="border-t border-foreground-950/10"><a href={contact.phoneHref} className="mono py-4 flex justify-between items-center cursor-pointer group">Call {contact.phone}<span className="w-4 h-4 flex items-center justify-center transition-transform group-hover:translate-x-1"><i className="ri-arrow-right-line" /></span></a></li>
             <li className="border-y border-foreground-950/10"><a href={`mailto:${contact.email}`} className="mono py-4 flex justify-between items-center cursor-pointer group">{contact.email}<span className="w-4 h-4 flex items-center justify-center transition-transform group-hover:translate-x-1"><i className="ri-arrow-right-line" /></span></a></li>
           </ul>
           <div className="flex items-end justify-between gap-4">
