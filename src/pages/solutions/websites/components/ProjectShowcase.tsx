@@ -21,10 +21,10 @@ export default function ProjectShowcase() {
             className="text-[1.8rem] md:text-[2.2rem] lg:text-[2.5rem] leading-[1.14] font-bold text-white tracking-tight mb-4"
             style={{ fontFamily: '"Cormorant Garamond", serif' }}
           >
-            Four builds, four different jobs.
+            Two builds, two different jobs.
           </h2>
           <p className="text-[14.5px] leading-[1.85] text-slate-300">
-            A studio portfolio, a fitness site, a jewellery catalogue and a product-led brand site.
+            A studio portfolio and a jewellery catalogue.
             {hasLivePreview &&
               ' Live previews load the real website, so you can open one and click through it yourself.'}
           </p>
