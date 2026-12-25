@@ -189,6 +189,14 @@ const OFFERS_CALL = new RegExp(
 const YES =
   /^(?:yes|yeah|yep|yup|sure|ok|okay|haan?|ha|ji|haan ji|ji haan|of course|definitely|please)(?:[\s,.!]+(?:please|sure|ok|okay|ji|do it|let'?s do it|thanks|thank you|book it|kar do))*[.!]?$/;
 
+/** The reply to a bare yes or no after "anything else you would like to know?". */
+export function replyAfterBooking(message: string): string | undefined {
+  const text = message.toLowerCase().replace(/’/g, "'").trim();
+  if (NO_EXTRA.test(text)) return 'Alright! Thank you for your time, and have a great day.';
+  if (YES.test(text)) return 'Sure, please go ahead and ask me.';
+  return undefined;
+}
+
 /** True when the visitor's message asks for a call, or accepts the offer of one. */
 export function wantsCall(message: string, previousReply = ''): boolean {
   const text = message.toLowerCase().replace(/’/g, "'").trim();
