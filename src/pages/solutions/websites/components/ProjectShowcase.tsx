@@ -1,6 +1,8 @@
 import { webProjects } from '@/mocks/vyson';
 import SitePreview from './SitePreview';
 
+const hasLivePreview = webProjects.some((project) => project.url);
+
 export default function ProjectShowcase() {
   return (
     <section
@@ -22,8 +24,9 @@ export default function ProjectShowcase() {
             Four builds, four different jobs.
           </h2>
           <p className="text-[14.5px] leading-[1.85] text-slate-300">
-            A studio portfolio, a fitness site, a jewellery catalogue and a product-led brand site. Live previews
-            load the real website, so you can open one and click through it yourself.
+            A studio portfolio, a fitness site, a jewellery catalogue and a product-led brand site.
+            {hasLivePreview &&
+              ' Live previews load the real website, so you can open one and click through it yourself.'}
           </p>
         </div>
 
@@ -74,13 +77,15 @@ export default function ProjectShowcase() {
           ))}
         </div>
 
-        <p data-reveal className="mt-6 flex items-start gap-2 text-[12px] leading-relaxed text-slate-400 max-w-[680px]">
-          <i className="ri-information-line w-4 h-4 flex items-center justify-center text-[14px] text-slate-400 mt-0.5 shrink-0"></i>
-          <span>
-            Each live preview is the published website itself, rendered directly in the page. If a preview is
-            slow to load on a mobile connection, use the button to open the project in full.
-          </span>
-        </p>
+        {hasLivePreview && (
+          <p data-reveal className="mt-6 flex items-start gap-2 text-[12px] leading-relaxed text-slate-400 max-w-[680px]">
+            <i className="ri-information-line w-4 h-4 flex items-center justify-center text-[14px] text-slate-400 mt-0.5 shrink-0"></i>
+            <span>
+              Each live preview is the published website itself, rendered directly in the page. If a preview is
+              slow to load on a mobile connection, use the button to open the project in full.
+            </span>
+          </p>
+        )}
       </div>
     </section>
   );
