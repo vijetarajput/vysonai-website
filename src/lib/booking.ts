@@ -13,8 +13,6 @@ type Step = {
   field: BookingField;
   /** What the assistant says, given the answers so far. */
   question: (answers: BookingAnswers) => string;
-  /** Exact spelling matters here, so a voice visitor has to type the answer. */
-  typedOnly: boolean;
   inputType: 'text' | 'tel' | 'email';
   autoComplete: string;
   placeholder: string;
@@ -34,7 +32,6 @@ export const BOOKING_STEPS: Step[] = [
     field: 'name',
     question: () =>
       "Sure, I'd be happy to arrange a call! First, please tell me your full name by typing it here, so I get the spelling right.",
-    typedOnly: true,
     inputType: 'text',
     autoComplete: 'name',
     placeholder: 'Type your full name',
@@ -44,7 +41,6 @@ export const BOOKING_STEPS: Step[] = [
     field: 'company',
     question: (answers) =>
       `Nice to meet you, ${firstName(answers)}! And what is your company name? Please type it here. If you do not have one, type 'None'.`,
-    typedOnly: true,
     inputType: 'text',
     autoComplete: 'organization',
     placeholder: "Company name, or 'None'",
@@ -54,7 +50,6 @@ export const BOOKING_STEPS: Step[] = [
     field: 'mobile',
     question: (answers) =>
       `${answers.company === 'None' ? 'No problem at all.' : 'Great, thank you.'} Which mobile number can we reach you on? Please type it here, so I do not note down a wrong number.`,
-    typedOnly: true,
     inputType: 'tel',
     autoComplete: 'tel',
     placeholder: '98765 43210',
@@ -64,7 +59,6 @@ export const BOOKING_STEPS: Step[] = [
     field: 'email',
     question: () =>
       'Got it. And your email address? Please type this one too, so I do not miss a letter.',
-    typedOnly: true,
     inputType: 'email',
     autoComplete: 'email',
     placeholder: 'you@company.com',
@@ -74,7 +68,6 @@ export const BOOKING_STEPS: Step[] = [
     field: 'solution',
     question: (answers) =>
       `Perfect, thank you ${firstName(answers)}. Now tell me, what kind of solution are you looking for?`,
-    typedOnly: false,
     inputType: 'text',
     autoComplete: 'off',
     placeholder: 'Type your answer',
@@ -85,7 +78,6 @@ export const BOOKING_STEPS: Step[] = [
     field: 'extra',
     question: (answers) =>
       `${answers.solution === NOT_SURE ? "That's okay, our team will guide you." : "Alright, I've noted that."} Is there anything extra you want me to know before the call?`,
-    typedOnly: false,
     inputType: 'text',
     autoComplete: 'off',
     placeholder: 'Type your answer',
@@ -131,10 +123,10 @@ export function checkAnswer(
   }
 }
 
-export function toEnquiry(answers: BookingAnswers, byVoice: boolean): EnquiryPayload {
+export function toEnquiry(answers: BookingAnswers): EnquiryPayload {
   const phone = validatePhone(answers.mobile ?? '', DEFAULT_COUNTRY);
   return {
-    source: byVoice ? 'AI chatbot (voice)' : 'AI chatbot',
+    source: 'AI chatbot',
     name: answers.name ?? '',
     company: answers.company ?? '',
     email: answers.email ?? '',

@@ -32,10 +32,32 @@ const withHead = (html, { title, description, canonical }) =>
     [/(<meta name="twitter:description" content=")[^"]*(")/, description],
   ].reduce((result, [pattern, value]) => fill(result, pattern, value), html);
 
+// The chatbot (api/chat.ts) answers from the text of these pages. Legal pages and the
+// sample CRM would only add noise.
+const NOT_FOR_CHAT = /^\/(?:privacy-policy|terms|solutions\/crm-erp\/demo)$/;
+
+const pageText = (html) =>
+  html
+    .replace(/<(script|style|svg|nav|header|footer)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<\/?(?:p|div|li|ul|ol|h[1-6]|section|article|br|button|dt|dd|tr)\b[^>]*>/g, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/[^\S\n]+/g, ' ')
+    .replace(/ ?\n\s*/g, '\n')
+    .trim();
+
+const chatPages = [];
 const template = await readFile(join(OUT, 'index.html'), 'utf8');
 
 for (const page of pages) {
   const body = await render(page.path);
+  if (!NOT_FOR_CHAT.test(page.path)) {
+    chatPages.push(`# ${page.title}\n${page.canonical}\n${pageText(body)}`);
+  }
   if (!body.includes('<h1')) throw new Error(`prerender: ${page.path} has no heading, so its content is missing`);
   const jsonLd = page.jsonLd.replace(/</g, '\\u003c');
   let html = withHead(template, page);
@@ -45,6 +67,12 @@ for (const page of pages) {
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
 }
+
+// Committed, so that the chatbot has it however Vercel orders the build.
+await writeFile(
+  new URL('../api/_knowledge.ts', import.meta.url),
+  `// Written by scripts/prerender.mjs on every build. Do not edit.\nexport const knowledge = ${JSON.stringify(chatPages.join('\n\n'))};\n`,
+);
 
 // Vercel answers unknown addresses with this file and a real 404 status.
 let notFound = fill(template, /(<title>)[^<]*(<\/title>)/, 'Page not found | VYSON AI');

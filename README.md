@@ -14,3 +14,4 @@ The sites opened from the project cards are served from `public/demos/`.
 - `gym` and `tableware` are single hand-written pages: edit them there.
 - `interior` and `jewellery` are React projects in `demos/`. To change one, edit it there, run `npm install && npm run build` in its folder, and commit the new files in `public/demos/`. The main build does not do this.
 - The enquiry form of the interior demo sends to `/api/lead`, like the contact form.
+- `api/chat.ts` is the chatbot. It answers from `api/_knowledge.ts`, the text of the site's own pages, which `npm run build` rewrites: commit it when page text changes. It uses the free plan of the Google Gemini API and needs `GEMINI_API_KEY` in Vercel. Without the key, or when the free limit is used up, the chat offers a call instead.
