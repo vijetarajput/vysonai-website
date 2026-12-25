@@ -8,7 +8,7 @@ import ProjectProcess from './components/ProjectProcess';
 
 export default function WebsitesPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-night-950">
       <Navbar />
       <PageHero
         eyebrow="Websites & Web Apps"

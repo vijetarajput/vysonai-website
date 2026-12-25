@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
   });
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-night-950">
       <Navbar />
 
       <LegalHero
@@ -35,19 +35,19 @@ export default function PrivacyPolicyPage() {
             <div className="lg:col-span-8 w-full min-w-0">
               <LegalBody sections={policySections} />
 
-              <div className="mt-4 rounded-[20px] border border-slate-200 bg-slate-50/70 p-6 md:p-8">
-                <p className="text-[10px] tracking-[0.28em] uppercase text-blue-700 font-mono mb-3">
+              <div className="mt-4 rounded-[20px] border border-white/10 bg-night-800/60 p-6 md:p-8">
+                <p className="text-[10px] tracking-[0.28em] uppercase text-blue-300 font-mono mb-3">
                   Still have a question?
                 </p>
-                <p className="text-[14px] leading-[1.85] text-slate-600 max-w-[540px]">
+                <p className="text-[14px] leading-[1.85] text-slate-300 max-w-[540px]">
                   Email{' '}
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-700 hover:underline break-all">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-300 hover:underline break-all">
                     {CONTACT_EMAIL}
                   </a>{' '}
                   and a real person will reply. You can also read the rules for using this website in our{' '}
                   <Link
                     to="/terms"
-                    className="text-blue-700 underline decoration-blue-200 underline-offset-2 hover:decoration-blue-700 transition-colors cursor-pointer"
+                    className="text-blue-300 underline decoration-blue-300/40 underline-offset-2 hover:decoration-blue-300 transition-colors cursor-pointer"
                   >
                     Terms of Use
                   </Link>
@@ -56,14 +56,14 @@ export default function PrivacyPolicyPage() {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 rounded-md bg-slate-950 px-4 py-2.5 text-[12.5px] text-white hover:bg-blue-700 transition cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 rounded-md bg-blue-700 px-4 py-2.5 text-[12.5px] text-white hover:bg-blue-500 transition cursor-pointer whitespace-nowrap"
                   >
                     Book a Free Discovery Call
                     <i className="ri-arrow-right-up-line w-4 h-4 flex items-center justify-center"></i>
                   </Link>
                   <Link
                     to="/terms"
-                    className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-[12.5px] text-slate-700 hover:border-blue-300 hover:text-blue-700 transition cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-night-900 px-4 py-2.5 text-[12.5px] text-slate-200 hover:border-blue-400/60 hover:text-blue-300 transition cursor-pointer whitespace-nowrap"
                   >
                     <i className="ri-file-text-line w-4 h-4 flex items-center justify-center"></i>
                     Terms of Use

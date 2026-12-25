@@ -9,114 +9,85 @@ const imageAlt: Record<string, string> = {
 
 export default function Solutions() {
   return (
-    <section
-      id="solutions"
-      className="relative w-full bg-white py-20 md:py-24 lg:py-28 overflow-hidden border-t border-slate-200/70"
-    >
-      <div className="hidden md:flex absolute top-8 left-6 md:left-16 lg:left-28 items-center gap-3 z-[5]">
-        <span className="text-[10px] tracking-[0.3em] uppercase text-slate-400 font-mono">02 / 04</span>
-        <span className="block h-px w-10 bg-slate-300"></span>
-        <span className="text-[10px] tracking-[0.3em] uppercase text-slate-400 font-mono">Our solutions</span>
-      </div>
-
-      <div className="absolute inset-0 bg-grid-fine opacity-70 mask-fade-y pointer-events-none"></div>
-      <span className="hidden md:block absolute top-24 left-[5%] w-1.5 h-1.5 rounded-full bg-blue-600/40 pointer-events-none"></span>
-      <span className="hidden md:block absolute top-1/2 right-[4%] w-2 h-2 rounded-full bg-blue-600/30 pointer-events-none"></span>
-      <span className="hidden md:block absolute bottom-32 left-[8%] w-1 h-1 rounded-full bg-blue-700/50 pointer-events-none"></span>
-
-      <div className="relative px-4 md:px-16 lg:px-28 pt-8 md:pt-10">
-        <div data-reveal className="mb-12 md:mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-7">
-            <p className="text-[11px] tracking-[0.3em] uppercase text-blue-700 font-mono mb-6">
-              <span className="inline-block w-6 h-px bg-blue-700/70 align-middle mr-3"></span>
-              Our solutions
-            </p>
-            <h2
-              className="text-3xl md:text-4xl lg:text-[2.7rem] leading-[1.12] font-bold text-slate-950 tracking-tight"
-              style={{ fontFamily: '"Cormorant Garamond", serif' }}
-            >
-              Three ways we help your
-              <br className="hidden md:block" /> business move forward.
-            </h2>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="text-[15px] leading-[1.8] text-slate-600 max-w-[430px]">
-              Start with the area that takes up most of your day. Each solution works on its own, and they
-              are designed to fit together when you are ready for the next step.
-            </p>
-          </div>
+    <section id="solutions" className="relative w-full bg-night-950 py-20 md:py-24 lg:py-28 overflow-hidden">
+      <div className="relative px-4 md:px-16 lg:px-28">
+        <div data-reveal className="mb-12 md:mb-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+          <h2 className="lg:col-span-7 font-serif text-[2rem] md:text-[2.6rem] lg:text-[3.1rem] leading-[1.08] font-bold text-white tracking-tight [text-wrap:balance]">
+            Three ways we help your business move forward.
+          </h2>
+          <p className="lg:col-span-5 text-[15px] leading-[1.8] text-slate-300 max-w-[430px] lg:justify-self-end">
+            Start with the area that takes up most of your day. Each solution works on its own, and they
+            are designed to fit together when you are ready for the next step.
+          </p>
         </div>
 
-        <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          {solutions.map((s) => (
-            <article
-              key={s.slug}
-              className="stagger-child group flex flex-col rounded-[22px] border border-slate-200 bg-white overflow-hidden lift-on-hover hover:border-blue-300"
-            >
-              <div className="relative w-full h-[220px] md:h-[210px] lg:h-[230px] bg-slate-100 img-zoom">
-                <img
-                  src={s.image}
-                  alt={imageAlt[s.slug] ?? `${s.title} — VYSON AI`}
-                  title={`${s.title} — VYSON AI`}
-                  width={900}
-                  height={700}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent"></div>
-                <span className="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-sm text-[9px] tracking-[0.25em] uppercase text-slate-600 font-mono">
-                  {s.no}
-                </span>
-              </div>
+        {/* The first solution leads; the other two sit beside it on wide screens */}
+        <div data-reveal-stagger className="grid grid-cols-1 xl:grid-cols-12 xl:grid-rows-2 gap-5">
+          {solutions.map((s, i) => {
+            const lead = i === 0;
+            return (
+              <Link
+                key={s.slug}
+                to={s.to}
+                className={`stagger-child group flex flex-col overflow-hidden rounded-[24px] border border-white/10 bg-night-900 transition-colors hover:border-blue-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 ${
+                  lead ? 'xl:col-span-6 xl:row-span-2' : 'md:flex-row xl:col-span-6'
+                }`}
+              >
+                <div
+                  className={`relative shrink-0 img-zoom bg-night-800 ${
+                    lead ? 'h-[230px] md:h-[340px] xl:h-auto xl:min-h-[300px] xl:flex-1' : 'h-[210px] md:h-auto md:w-[38%]'
+                  }`}
+                >
+                  <img
+                    src={s.image}
+                    alt={imageAlt[s.slug] ?? `${s.title} — VYSON AI`}
+                    width={900}
+                    height={700}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  {/* Blue tint, so the bright photos sit in the dark page */}
+                  <div className="absolute inset-0 bg-[#8db4ff] mix-blend-multiply"></div>
+                </div>
 
-              <div className="flex flex-col flex-1 p-6">
-                <div className="flex items-start gap-3">
-                  <span className="w-10 h-10 shrink-0 rounded-full border border-blue-200 bg-white flex items-center justify-center">
-                    <i className={`${s.icon} w-5 h-5 flex items-center justify-center text-[17px] text-blue-700`}></i>
-                  </span>
+                <div className={`flex flex-col ${lead ? 'p-6 md:p-8' : 'flex-1 p-6 md:p-7'}`}>
                   <h3
-                    className="text-[20px] leading-[1.2] font-semibold text-slate-950 tracking-tight pt-1"
-                    style={{ fontFamily: '"Cormorant Garamond", serif' }}
+                    className={`font-serif font-semibold text-white leading-[1.15] tracking-tight ${
+                      lead ? 'text-[26px] md:text-[32px]' : 'text-[23px] md:text-[25px]'
+                    }`}
                   >
                     {s.title}
                   </h3>
+                  <p className="mt-3 text-[14px] leading-[1.75] text-slate-300 max-w-[560px]">{s.short}</p>
+                  <ul className="mt-5 space-y-2">
+                    {s.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2.5 text-[13px] leading-snug text-slate-300">
+                        <i className="ri-check-line w-4 h-4 flex items-center justify-center text-[14px] text-blue-400 shrink-0"></i>
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="mt-6 inline-flex items-center gap-2 text-[13.5px] font-medium text-blue-300 group-hover:text-white transition-colors">
+                    {s.cta}
+                    <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center transition-transform group-hover:translate-x-1"></i>
+                  </span>
                 </div>
-
-                <p className="mt-4 text-[13.5px] leading-[1.75] text-slate-600">{s.short}</p>
-
-                <ul className="mt-5 space-y-2">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-[12.5px] leading-snug text-slate-500">
-                      <i className="ri-check-line w-3.5 h-3.5 flex items-center justify-center text-[12px] text-blue-700 mt-0.5 shrink-0"></i>
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  to={s.to}
-                  className="mt-6 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase text-slate-500 font-mono hover:text-blue-700 transition-colors cursor-pointer group-hover:text-blue-700"
-                >
-                  <span>{s.cta}</span>
-                  <i className="ri-arrow-right-line w-3.5 h-3.5 flex items-center justify-center transition-transform group-hover:translate-x-1"></i>
-                </Link>
-              </div>
-            </article>
-          ))}
+              </Link>
+            );
+          })}
         </div>
 
-        <div className="mt-12 md:mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-slate-200 pt-8">
-          <p className="text-[13px] leading-relaxed text-slate-500 max-w-[460px]">
+        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <p className="text-[13.5px] leading-relaxed text-slate-400 max-w-[460px]">
             Not sure where to start? The free 30-minute Solution Discovery Call is there to answer exactly that question.
           </p>
-          <Link to="/solutions" className="group inline-flex items-center gap-4 cursor-pointer shrink-0">
-            <span className="w-12 h-12 rounded-full bg-blue-700 flex items-center justify-center transition-all group-hover:bg-slate-900">
-              <i className="ri-arrow-right-line w-5 h-5 flex items-center justify-center text-white"></i>
-            </span>
-            <span className="text-[15px] text-slate-900 tracking-wide group-hover:translate-x-1 transition-transform whitespace-nowrap">
-              Compare all solutions
-            </span>
+          <Link
+            to="/solutions"
+            className="group inline-flex items-center gap-2 text-[14.5px] text-white hover:text-blue-300 transition-colors cursor-pointer shrink-0"
+          >
+            Compare all solutions
+            <i className="ri-arrow-right-line w-5 h-5 flex items-center justify-center transition-transform group-hover:translate-x-1"></i>
           </Link>
         </div>
       </div>

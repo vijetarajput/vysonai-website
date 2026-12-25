@@ -6,6 +6,9 @@ export default {
     ],
     theme: {
       extend: {
+        colors: {
+          night: { 950: '#060d1b', 900: '#0b1628', 800: '#13223d' },
+        },
         fontFamily: {
           sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
           serif: ['"Cormorant Garamond"', '"Times New Roman"', 'serif'],

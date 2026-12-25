@@ -9,12 +9,27 @@ html, body {
   text-rendering: optimizeLegibility;
 }
 
+/* The whole site is dark, including overscroll and native form controls */
+html {
+  background-color: #060d1b;
+  color-scheme: dark;
+}
+
+/* Still version of the sky blue hero waves, for panels that echo the hero */
+.bg-sky-waves {
+  background-color: #dbe8ff;
+  background-image:
+    radial-gradient(ellipse 60% 70% at 88% 8%, #a9c6fb 0%, rgba(169, 198, 251, 0) 65%),
+    radial-gradient(ellipse 55% 60% at 70% 95%, #bcd4fd 0%, rgba(188, 212, 253, 0) 62%),
+    radial-gradient(ellipse 60% 80% at 8% 30%, #f3f7ff 0%, rgba(243, 247, 255, 0) 70%);
+}
+
 /* ============================
    Decorative background patterns
    ============================ */
 
 .bg-dots-soft-lg {
-  background-image: radial-gradient(rgba(30, 64, 175, 0.14) 1.2px, transparent 1.5px);
+  background-image: radial-gradient(rgba(147, 178, 255, 0.16) 1.2px, transparent 1.5px);
   background-size: 32px 32px;
   background-position: 0 0;
 }
@@ -22,8 +37,8 @@ html, body {
 /* Fine grid lines — extremely subtle */
 .bg-grid-fine {
   background-image:
-    linear-gradient(to right, rgba(30, 64, 175, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 64, 175, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(147, 178, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 178, 255, 0.06) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -31,8 +46,8 @@ html, body {
 .bg-rules-v {
   background-image: repeating-linear-gradient(
     to right,
-    rgba(15, 23, 42, 0.05) 0,
-    rgba(15, 23, 42, 0.05) 1px,
+    rgba(147, 178, 255, 0.05) 0,
+    rgba(147, 178, 255, 0.05) 1px,
     transparent 1px,
     transparent 96px
   );
@@ -141,6 +156,48 @@ html, body {
   transform: translateY(-4px);
 }
 
+/* Hero product screens: one slides out while the next slides in.
+   --slide-dir is 1 when moving forward and -1 when moving back. */
+@keyframes hero-screen-in {
+  0%   { transform: translateX(calc(var(--slide-dir, 1) * 104%)); }
+  100% { transform: translateX(0); }
+}
+@keyframes hero-screen-out {
+  0%   { transform: translateX(0); visibility: visible; }
+  100% { transform: translateX(calc(var(--slide-dir, 1) * -104%)); visibility: hidden; }
+}
+@keyframes hero-screen-progress {
+  0%   { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.hero-screen-in {
+  animation: hero-screen-in 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.hero-screen-out {
+  animation: hero-screen-out 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.hero-screen-progress {
+  transform-origin: left;
+  animation: hero-screen-progress linear both;
+}
+
+/* Enquiry flow: a short light travels along each connector */
+@keyframes enquiry-pulse {
+  0%        { stroke-dashoffset: 22; }
+  60%, 100% { stroke-dashoffset: -600; }
+}
+.enquiry-pulse {
+  stroke-dasharray: 22 1200;
+  stroke-dashoffset: 22;
+  animation: enquiry-pulse 2.8s linear infinite;
+}
+
+/* Chat button icon: white on the blue button. The widget draws it in its accent
+   colour, which has to stay blue for the buttons inside the open chat. */
+#vapi-widget-floating-button svg path {
+  fill: #fff;
+}
+
 /* Image zoom container */
 .img-zoom {
   overflow: hidden;
@@ -179,5 +236,18 @@ html, body {
   .animate-slide-up-overlay,
   .animate-float-soft {
     animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enquiry-pulse {
+    animation: none;
+  }
+  .hero-screen-in {
+    animation: none;
+  }
+  .hero-screen-out {
+    animation: none;
+    visibility: hidden;
   }
 }

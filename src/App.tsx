@@ -15,7 +15,7 @@ function App() {
       <ScrollProgress />
       <RevealRoot />
       <AgentWidget />
-      <Suspense fallback={<div className="min-h-screen bg-white" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-screen bg-night-950" aria-hidden="true" />}>
         <AppRoutes />
       </Suspense>
     </BrowserRouter>

@@ -18,7 +18,7 @@ const principles = [
 
 export default function AutomationPrinciples() {
   return (
-    <section className="relative w-full bg-slate-950 py-16 md:py-20 lg:py-24 overflow-hidden">
+    <section className="relative w-full bg-night-950 border-t border-white/10 py-16 md:py-20 lg:py-24 overflow-hidden">
       <div className="pointer-events-none absolute -top-24 left-1/4 w-[480px] h-[480px] rounded-full bg-blue-600/20 blur-3xl"></div>
 
       <div className="relative px-4 md:px-16 lg:px-28">
@@ -35,7 +35,7 @@ export default function AutomationPrinciples() {
               Practical automation,
               <br className="hidden md:block" /> not hype.
             </h2>
-            <p className="mt-4 text-[14px] leading-[1.85] text-white/55 max-w-[360px]">
+            <p className="mt-4 text-[14px] leading-[1.85] text-slate-300 max-w-[360px]">
               AI is only useful where it reliably saves time or answers customers well. If it does not, we
               will say so on the call.
             </p>
@@ -53,7 +53,7 @@ export default function AutomationPrinciples() {
                 >
                   {p.title}
                 </h3>
-                <p className="mt-2 text-[12.5px] leading-[1.75] text-white/50">{p.text}</p>
+                <p className="mt-2 text-[12.5px] leading-[1.75] text-slate-300">{p.text}</p>
               </div>
             ))}
           </div>

@@ -45,7 +45,7 @@ export default function DemoDialog({ open, onClose }: Props) {
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-slate-950/70 backdrop-blur-sm ${
+        className={`absolute inset-0 bg-night-950/70 backdrop-blur-sm ${
           open ? 'animate-fade-in-dialog' : 'opacity-0 transition-opacity duration-300'
         }`}
       ></div>
@@ -56,27 +56,27 @@ export default function DemoDialog({ open, onClose }: Props) {
           open ? 'animate-slide-up-overlay' : 'opacity-0'
         }`}
       >
-        <div className="relative rounded-[24px] bg-white border border-blue-100 px-7 md:px-10 py-9 md:py-10">
+        <div className="relative rounded-[24px] bg-night-900 border border-blue-400/25 px-7 md:px-10 py-9 md:py-10">
           {/* close */}
           <button
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-5 right-5 w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:border-slate-400 transition cursor-pointer"
+            className="absolute top-5 right-5 w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/40 transition cursor-pointer"
           >
             <i className="ri-close-line w-4 h-4 flex items-center justify-center"></i>
           </button>
 
-          <p className="text-[11px] tracking-[0.3em] uppercase text-blue-700 font-mono mb-5">
-            <span className="inline-block w-6 h-px bg-blue-700/70 align-middle mr-3"></span>
+          <p className="text-[11px] tracking-[0.3em] uppercase text-blue-300 font-mono mb-5">
+            <span className="inline-block w-6 h-px bg-blue-400/70 align-middle mr-3"></span>
             Book a demo
           </p>
           <h5
-            className="text-[26px] md:text-[28px] leading-[1.2] font-bold text-slate-950 tracking-tight mb-3"
+            className="text-[26px] md:text-[28px] leading-[1.2] font-bold text-white tracking-tight mb-3"
             style={{ fontFamily: '"Cormorant Garamond", serif' }}
           >
             Let&rsquo;s find 20 calm minutes.
           </h5>
-          <p className="text-[14px] leading-[1.75] text-slate-600 mb-7">
+          <p className="text-[14px] leading-[1.75] text-slate-300 mb-7">
             Drop your work email and we&rsquo;ll send three time slots tailored to your timezone. No sales decks &mdash; just a quiet walkthrough.
           </p>
 
@@ -91,7 +91,7 @@ export default function DemoDialog({ open, onClose }: Props) {
               type="email"
               required
               placeholder="you@yourcompany.com"
-              className="flex-1 px-4 py-3 rounded-md border border-blue-100 bg-white text-[15px] text-slate-900 placeholder:text-slate-400 outline-none focus:border-blue-500 transition"
+              className="flex-1 px-4 py-3 rounded-md border border-blue-400/25 bg-night-900 text-[15px] text-white placeholder:text-slate-400 outline-none focus:border-blue-400 transition"
             />
             <button
               type="submit"

@@ -2,7 +2,7 @@ import { automationServices } from '@/mocks/vyson';
 
 export default function AutomationList() {
   return (
-    <section className="relative w-full bg-white py-16 md:py-20 lg:py-24 border-t border-slate-200/70 overflow-hidden">
+    <section className="relative w-full bg-night-950 py-16 md:py-20 lg:py-24 border-t border-white/10 overflow-hidden">
       <div className="absolute inset-0 bg-dots-soft-lg opacity-35 mask-radial-fade pointer-events-none"></div>
 
       <div className="relative px-4 md:px-16 lg:px-28">
@@ -18,7 +18,7 @@ export default function AutomationList() {
               >
                 <div className={`lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
                   <div className="flex items-center gap-3">
-                    <span className="w-9 h-9 rounded-full border border-blue-200 bg-white flex items-center justify-center text-[11px] text-blue-700 font-mono">
+                    <span className="w-9 h-9 rounded-full border border-blue-400/25 bg-night-900 flex items-center justify-center text-[11px] text-blue-300 font-mono">
                       {s.letter}
                     </span>
                     <span className="text-[10px] tracking-[0.28em] uppercase text-slate-400 font-mono">
@@ -27,18 +27,18 @@ export default function AutomationList() {
                   </div>
 
                   <h2
-                    className="mt-4 text-[1.7rem] md:text-[2rem] lg:text-[2.25rem] leading-[1.15] font-bold text-slate-950 tracking-tight"
+                    className="mt-4 text-[1.7rem] md:text-[2rem] lg:text-[2.25rem] leading-[1.15] font-bold text-white tracking-tight"
                     style={{ fontFamily: '"Cormorant Garamond", serif' }}
                   >
                     {s.title}
                   </h2>
-                  <p className="mt-4 text-[14.5px] leading-[1.85] text-slate-600 max-w-[520px]">{s.intro}</p>
+                  <p className="mt-4 text-[14.5px] leading-[1.85] text-slate-300 max-w-[520px]">{s.intro}</p>
 
                   <ul className="mt-6 space-y-3">
                     {s.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-3 text-[13px] leading-[1.7] text-slate-600">
-                        <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full border border-blue-200 flex items-center justify-center">
-                          <i className="ri-check-line w-3 h-3 flex items-center justify-center text-[11px] text-blue-700"></i>
+                      <li key={b} className="flex items-start gap-3 text-[13px] leading-[1.7] text-slate-300">
+                        <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full border border-blue-400/25 flex items-center justify-center">
+                          <i className="ri-check-line w-3 h-3 flex items-center justify-center text-[11px] text-blue-300"></i>
                         </span>
                         <span>{b}</span>
                       </li>
@@ -48,7 +48,7 @@ export default function AutomationList() {
 
                 {/* Workflow illustration */}
                 <div className={`lg:col-span-5 w-full ${reversed ? 'lg:order-1' : ''}`}>
-                  <div className="relative rounded-[22px] border border-slate-200 bg-slate-50/80 p-5 md:p-6">
+                  <div className="relative rounded-[22px] border border-white/10 bg-night-800/60 p-5 md:p-6">
                     <div className="flex items-center justify-between mb-5">
                       <p className="text-[9px] tracking-[0.28em] uppercase text-slate-400 font-mono">How it runs</p>
                       <span className="inline-flex items-center gap-1.5">
@@ -65,20 +65,20 @@ export default function AutomationList() {
                           {idx < s.flow.length - 1 && (
                             <span
                               aria-hidden="true"
-                              className="absolute left-[15px] top-8 bottom-0 w-px bg-blue-200"
+                              className="absolute left-[15px] top-8 bottom-0 w-px bg-blue-400/30"
                             ></span>
                           )}
                           <span
                             className={`relative w-8 h-8 shrink-0 rounded-full border flex items-center justify-center text-[10px] font-mono ${
                               idx === s.flow.length - 1
-                                ? 'bg-blue-700 border-blue-700 text-white'
-                                : 'bg-white border-blue-200 text-blue-700'
+                                ? 'bg-blue-700 border-blue-500 text-white'
+                                : 'bg-night-900 border-blue-400/25 text-blue-300'
                             }`}
                           >
                             {idx + 1}
                           </span>
                           <div className="pt-1.5">
-                            <p className="text-[12.5px] leading-tight text-slate-900">{step}</p>
+                            <p className="text-[12.5px] leading-tight text-white">{step}</p>
                             <p className="mt-1 text-[10px] tracking-[0.12em] uppercase text-slate-400 font-mono">
                               {idx === 0 ? 'Trigger' : idx === s.flow.length - 1 ? 'Outcome' : 'Automated step'}
                             </p>
@@ -87,9 +87,9 @@ export default function AutomationList() {
                       ))}
                     </ol>
 
-                    <div className="mt-5 flex items-center gap-2 rounded-lg border border-blue-100 bg-white px-3 py-2.5">
-                      <i className={`${s.icon} w-3.5 h-3.5 flex items-center justify-center text-[14px] text-blue-700`}></i>
-                      <span className="text-[10.5px] leading-snug text-slate-500">
+                    <div className="mt-5 flex items-center gap-2 rounded-lg border border-blue-400/25 bg-night-900 px-3 py-2.5">
+                      <i className={`${s.icon} w-3.5 h-3.5 flex items-center justify-center text-[14px] text-blue-300`}></i>
+                      <span className="text-[10.5px] leading-snug text-slate-400">
                         Anything unusual is handed to your team, with the conversation attached.
                       </span>
                     </div>
