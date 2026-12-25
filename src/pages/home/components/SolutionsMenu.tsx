@@ -33,14 +33,26 @@ export default function SolutionsMenu({ onNavigate }: { onNavigate: () => void }
           </div>
         ))}
       </div>
-      <Link
-        to="/solutions"
-        onClick={onNavigate}
-        className="group mt-4 inline-flex items-center gap-2 py-2 text-[13.5px] font-medium text-blue-300 hover:text-white transition-colors"
-      >
-        See all solutions
-        <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center transition-transform group-hover:translate-x-1"></i>
-      </Link>
+      <div className="mt-4 flex flex-col items-start gap-x-6 gap-y-1 lg:flex-row lg:items-center lg:justify-between">
+        <Link
+          to="/solutions"
+          onClick={onNavigate}
+          className="group inline-flex items-center gap-2 py-2 text-[13.5px] font-medium text-blue-300 hover:text-white transition-colors"
+        >
+          See all solutions
+          <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center transition-transform group-hover:translate-x-1"></i>
+        </Link>
+        <Link
+          to="/contact#contact-form"
+          onClick={onNavigate}
+          className="group inline-flex items-center gap-2 py-2 text-[13.5px] text-slate-300 hover:text-white transition-colors"
+        >
+          <span>
+            Not listed? <span className="font-medium text-blue-300 group-hover:text-white transition-colors">Talk to us</span>
+          </span>
+          <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center text-blue-300 transition-transform group-hover:translate-x-1"></i>
+        </Link>
+      </div>
     </>
   );
 }
