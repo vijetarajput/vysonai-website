@@ -46,7 +46,7 @@ export default function PageHero({
   crumb = 'VYSON-AI',
 }: Props) {
   return (
-    <section className="relative w-full bg-night-950 pt-32 md:pt-40 lg:pt-44 pb-16 md:pb-20 overflow-hidden">
+    <section className="relative w-full bg-night-950 pt-28 md:pt-32 lg:pt-28 pb-16 lg:pb-14 overflow-hidden">
       <div className="pointer-events-none absolute -top-24 -right-24 w-[620px] h-[620px] rounded-full bg-blue-600/20 blur-3xl"></div>
       <div className="pointer-events-none absolute -bottom-32 -left-24 w-[480px] h-[480px] rounded-full bg-blue-500/10 blur-3xl"></div>
       <div className="absolute inset-0 bg-grid-fine opacity-60 mask-radial-fade pointer-events-none"></div>
@@ -73,16 +73,16 @@ export default function PageHero({
       )}
 
       <div className="relative px-6 md:px-16 lg:px-28">
-        <div data-reveal className="flex items-center gap-3 mb-10">
-          <span className="block h-px w-12 bg-blue-400/70"></span>
-          <span className="text-[10px] tracking-[0.35em] uppercase text-blue-300 font-mono">
-            {crumb} / {eyebrow}
-          </span>
-          <span className="block h-px flex-1 max-w-[160px] bg-white/10"></span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
+            <div data-reveal className="flex items-center gap-3 mb-8 lg:mb-10">
+              <span className="block h-px w-12 bg-blue-400/70"></span>
+              <span className="text-[10px] tracking-[0.35em] uppercase text-blue-300 font-mono">
+                {crumb} / {eyebrow}
+              </span>
+              <span className="block h-px flex-1 max-w-[160px] bg-white/10"></span>
+            </div>
+
             <div data-reveal style={{ ['--reveal-delay' as never]: '60ms' }}>
               {showEyebrow && (
                 <p className="text-[11px] tracking-[0.3em] uppercase text-blue-300 font-mono mb-6">
@@ -91,7 +91,7 @@ export default function PageHero({
                 </p>
               )}
               <h1
-                className="text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[3.75rem] leading-[1.05] font-bold text-white tracking-tight mb-7"
+                className="text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[3.75rem] leading-[1.05] font-bold text-white tracking-tight mb-7 [text-wrap:balance]"
                 style={{ fontFamily: '"Cormorant Garamond", "Times New Roman", serif' }}
               >
                 {title}
@@ -122,10 +122,15 @@ export default function PageHero({
             )}
           </div>
 
-          <div className="lg:col-span-5 relative">
+          <div className="lg:col-span-5 relative lg:pt-6">
             <div
               data-reveal="scale"
-              className="relative w-full max-w-[440px] mx-auto lg:ml-auto"
+              // On wide screens the photo is sized from the window height, so the whole hero fits in one view
+              className={`relative w-full max-w-[440px] mx-auto lg:mr-0 ${
+                imageCaption
+                  ? 'lg:max-w-[clamp(280px,calc(100vh-346px),440px)]'
+                  : 'lg:max-w-[clamp(280px,calc(80vh-176px),440px)]'
+              }`}
               style={{ ['--reveal-delay' as never]: '200ms' }}
             >
               <div className="relative">
@@ -135,7 +140,7 @@ export default function PageHero({
                 <div
                   className={`relative w-full rounded-[28px] overflow-hidden img-zoom ${
                   imageFit === 'contain'
-                    ? 'aspect-square bg-night-900 border border-white/10'
+                    ? 'aspect-square bg-white'
                     : 'aspect-[4/5] bg-night-800'
                 }`}
               >
@@ -160,17 +165,78 @@ export default function PageHero({
                   </>
                 )}
 
-                <span className="absolute top-5 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm">
+                <span className="absolute top-5 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-night-950/75 backdrop-blur-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span className="text-[10px] tracking-[0.3em] uppercase text-white font-mono whitespace-nowrap">
+                  <span className="text-[10px] tracking-[0.12em] uppercase text-white font-mono whitespace-nowrap">
                     {photoBadge ?? badgeMeta}
                   </span>
                 </span>
                 </div>
+
+                {badgeTo ? (
+                  <Link
+                    to={badgeTo}
+                    className={`absolute ${imageCaption ? '-bottom-10' : '-bottom-7'} -left-3 md:-left-8 bg-night-900 rounded-2xl border border-blue-400/25 p-4 pr-6 flex items-center gap-3 max-w-[240px] cursor-pointer transition-colors hover:border-blue-400/60`}
+                  >
+                    {badgeAvatar ? (
+                      <img
+                        src={badgeAvatar}
+                        alt={badgeLabel}
+                        width={44}
+                        height={44}
+                        decoding="async"
+                        className="w-11 h-11 rounded-full object-cover object-top shrink-0 border border-blue-400/25"
+                      />
+                    ) : (
+                      <span className="w-11 h-11 rounded-full bg-blue-700 flex items-center justify-center shrink-0">
+                        <i className={`${badgeIcon} w-5 h-5 flex items-center justify-center text-white text-[18px]`}></i>
+                      </span>
+                    )}
+                    <div>
+                      <p
+                        className="text-[15px] text-white leading-tight font-semibold"
+                        style={{ fontFamily: '"Cormorant Garamond", serif' }}
+                      >
+                        {badgeLabel}
+                      </p>
+                      <p className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono mt-1">
+                        {badgeMeta}
+                      </p>
+                    </div>
+                  </Link>
+                ) : (
+                  <div className={`absolute ${imageCaption ? '-bottom-10' : '-bottom-7'} -left-3 md:-left-8 bg-night-900 rounded-2xl border border-blue-400/25 p-4 pr-6 flex items-center gap-3 max-w-[240px]`}>
+                    {badgeAvatar ? (
+                      <img
+                        src={badgeAvatar}
+                        alt={badgeLabel}
+                        width={44}
+                        height={44}
+                        decoding="async"
+                        className="w-11 h-11 rounded-full object-cover object-top shrink-0 border border-blue-400/25"
+                      />
+                    ) : (
+                      <span className="w-11 h-11 rounded-full bg-blue-700 flex items-center justify-center shrink-0">
+                        <i className={`${badgeIcon} w-5 h-5 flex items-center justify-center text-white text-[18px]`}></i>
+                      </span>
+                    )}
+                    <div>
+                      <p
+                        className="text-[15px] text-white leading-tight font-semibold"
+                        style={{ fontFamily: '"Cormorant Garamond", serif' }}
+                      >
+                        {badgeLabel}
+                      </p>
+                      <p className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono mt-1">
+                        {badgeMeta}
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {imageCaption && (
-                <div className="mt-5 pb-24 md:pb-28 text-center">
+                <div className="mt-14 text-center">
                   <p
                     className="text-[15px] text-white leading-tight font-semibold"
                     style={{ fontFamily: '"Cormorant Garamond", serif' }}
@@ -180,67 +246,6 @@ export default function PageHero({
                   <p className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono mt-1.5">
                     {imageCaption.meta}
                   </p>
-                </div>
-              )}
-
-              {badgeTo ? (
-                <Link
-                  to={badgeTo}
-                  className="absolute -bottom-7 -left-3 md:-left-8 bg-night-900 rounded-2xl border border-blue-400/25 p-4 pr-6 flex items-center gap-3 max-w-[240px] cursor-pointer transition-colors hover:border-blue-400/60"
-                >
-                  {badgeAvatar ? (
-                    <img
-                      src={badgeAvatar}
-                      alt={badgeLabel}
-                      width={44}
-                      height={44}
-                      decoding="async"
-                      className="w-11 h-11 rounded-full object-cover object-top shrink-0 border border-blue-400/25"
-                    />
-                  ) : (
-                    <span className="w-11 h-11 rounded-full bg-blue-700 flex items-center justify-center shrink-0">
-                      <i className={`${badgeIcon} w-5 h-5 flex items-center justify-center text-white text-[18px]`}></i>
-                    </span>
-                  )}
-                  <div>
-                    <p
-                      className="text-[15px] text-white leading-tight font-semibold"
-                      style={{ fontFamily: '"Cormorant Garamond", serif' }}
-                    >
-                      {badgeLabel}
-                    </p>
-                    <p className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono mt-1">
-                      {badgeMeta}
-                    </p>
-                  </div>
-                </Link>
-              ) : (
-                <div className="absolute -bottom-7 -left-3 md:-left-8 bg-night-900 rounded-2xl border border-blue-400/25 p-4 pr-6 flex items-center gap-3 max-w-[240px]">
-                  {badgeAvatar ? (
-                    <img
-                      src={badgeAvatar}
-                      alt={badgeLabel}
-                      width={44}
-                      height={44}
-                      decoding="async"
-                      className="w-11 h-11 rounded-full object-cover object-top shrink-0 border border-blue-400/25"
-                    />
-                  ) : (
-                    <span className="w-11 h-11 rounded-full bg-blue-700 flex items-center justify-center shrink-0">
-                      <i className={`${badgeIcon} w-5 h-5 flex items-center justify-center text-white text-[18px]`}></i>
-                    </span>
-                  )}
-                  <div>
-                    <p
-                      className="text-[15px] text-white leading-tight font-semibold"
-                      style={{ fontFamily: '"Cormorant Garamond", serif' }}
-                    >
-                      {badgeLabel}
-                    </p>
-                    <p className="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-mono mt-1">
-                      {badgeMeta}
-                    </p>
-                  </div>
                 </div>
               )}
             </div>
