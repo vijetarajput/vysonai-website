@@ -24,7 +24,7 @@ export const aiReceptionist: ServiceContent = {
   eyebrow: 'AI Receptionist',
   title: ['AI receptionist', 'in Ahmedabad.'],
   intro:
-    'VYSON AI sets up AI receptionists for businesses in Ahmedabad and across Gujarat. Calls are answered when your team is busy or closed, the caller’s details are written down, and appointments are requested without anyone waiting on hold.',
+    'Based in Ahmedabad, VYSON AI sets up AI receptionists for businesses across Gujarat and India. Calls are answered when your team is busy or closed, the caller’s details are written down, and appointments are requested without anyone waiting on hold.',
   imageAlt: 'AI receptionist workflow connecting calls, messages and customer leads',
   badge: { icon: 'ri-phone-line', label: 'Calls answered', meta: 'day · night · holidays' },
   chips: [
@@ -97,6 +97,11 @@ export const aiReceptionist: ServiceContent = {
         'It depends on how many calls you get and what the assistant has to do. After the free call you get a written scope and estimate, so you know the cost before you commit.',
     },
     {
+      question: 'Do you work with businesses outside Ahmedabad?',
+      answer:
+        'Yes. We are based in Ahmedabad and set up AI receptionists for small businesses across Gujarat and the rest of India. It starts with the same free 30-minute call, wherever you are.',
+    },
+    {
       question: 'What happens when a caller wants to talk to a person?',
       answer: 'The call is passed to your team, or the caller’s details are saved for a call back. It never refuses to hand over.',
     },
@@ -119,7 +124,7 @@ export const whatsappAutomation: ServiceContent = {
   eyebrow: 'WhatsApp Automation',
   title: ['WhatsApp automation', 'company in Ahmedabad.'],
   intro:
-    'VYSON AI builds WhatsApp automation for businesses in Ahmedabad and across Gujarat. Common questions get an instant reply, every enquiry is saved, and follow-ups go out on time, while your team steps in whenever a person is needed.',
+    'Based in Ahmedabad, VYSON AI builds WhatsApp automation for businesses across Gujarat and India. Common questions get an instant reply, every enquiry is saved, and follow-ups go out on time, while your team steps in whenever a person is needed.',
   imageAlt: 'WhatsApp automation workflow connecting chat messages, customer leads and follow-ups',
   badge: { icon: 'ri-whatsapp-line', label: 'Instant replies', meta: 'enquiry · follow-up · crm' },
   chips: [
@@ -190,6 +195,11 @@ export const whatsappAutomation: ServiceContent = {
       question: 'How much does WhatsApp automation cost?',
       answer:
         'It depends on the number of messages and what has to be connected. WhatsApp also charges for some business messages. After the free call you get a written scope and estimate before you commit.',
+    },
+    {
+      question: 'Do you work with businesses outside Ahmedabad?',
+      answer:
+        'Yes. We are based in Ahmedabad and set up WhatsApp automation for small businesses across Gujarat and the rest of India. It starts with the same free 30-minute call, wherever you are.',
     },
     {
       question: 'Can my team still reply themselves?',
