@@ -4,10 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "redirects": [
-    { "source": "/services", "destination": "/solutions", "permanent": false },
-    { "source": "/services/crm", "destination": "/solutions/crm-erp", "permanent": false },
-    { "source": "/services/stock-management", "destination": "/solutions/crm-erp", "permanent": false },
-    { "source": "/services/:path*", "destination": "/solutions/automation", "permanent": false }
+    { "source": "/services", "destination": "/solutions", "permanent": true },
+    { "source": "/services/crm", "destination": "/solutions/crm-erp", "permanent": true },
+    { "source": "/services/stock-management", "destination": "/solutions/crm-erp", "permanent": true },
+    { "source": "/services/:path*", "destination": "/solutions/automation", "permanent": true }
   ],
   "rewrites": [{ "source": "/((?!api/|assets/|images/).*)", "destination": "/index.html" }],
   "headers": [

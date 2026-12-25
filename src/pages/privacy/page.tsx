@@ -4,15 +4,11 @@ import Footer from '@/pages/home/components/Footer';
 import LegalHero from '@/components/feature/LegalHero';
 import { LegalBody, LegalToc } from '@/components/feature/LegalContent';
 import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 import { CONTACT_EMAIL, LAST_UPDATED, policySections } from './content';
 
 export default function PrivacyPolicyPage() {
-  usePageSeo({
-    title: 'Privacy Policy | VYSON-AI',
-    description:
-      'How VYSON-AI collects, uses and protects the information you share through our website, contact form, Solution Discovery Call form and chat widget. Plain English privacy policy.',
-    canonical: 'https://www.vysonai.com/privacy-policy',
-  });
+  usePageSeo(pageSeo.privacy);
 
   return (
     <main className="min-h-screen bg-night-950">

@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import AutoImport from "unplugin-auto-import/vite";
+import pageHtml from "./vite.page-html";
 // import { readdyJsxRuntimeProxyPlugin } from "./vite.jsx-runtime-proxy";
 
 const base = process.env.BASE_PATH || "/";
@@ -19,6 +20,7 @@ export default defineConfig({
   plugins: [
     // ...proxyPlugins,
     react(),
+    pageHtml(),
     AutoImport({
       imports: [
         {

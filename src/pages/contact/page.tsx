@@ -3,8 +3,12 @@ import Footer from '@/pages/home/components/Footer';
 import PageHero from '@/components/feature/PageHero';
 import ContactSplit from './components/ContactSplit';
 import BeforeCall from './components/BeforeCall';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 
 export default function ContactPage() {
+  usePageSeo(pageSeo.contact);
+
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />

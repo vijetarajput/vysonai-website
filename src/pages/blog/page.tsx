@@ -3,15 +3,11 @@ import Footer from '@/pages/home/components/Footer';
 import BlogHero from './components/BlogHero';
 import BlogRow from './components/BlogRow';
 import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 import { posts } from './posts';
 
 export default function BlogPage() {
-  usePageSeo({
-    title: 'Blog | AI Agents, WhatsApp Automation & CRM Guides | VYSON-AI',
-    description:
-      'Practical guides on AI agents, WhatsApp automation, CRM and websites for small businesses in India. Plain-English explanations, no jargon, no invented statistics.',
-    canonical: 'https://www.vysonai.com/blog',
-  });
+  usePageSeo(pageSeo.blog);
 
   const orderedPosts = [...posts].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
 

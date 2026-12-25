@@ -5,8 +5,12 @@ import CtaBand from '@/components/feature/CtaBand';
 import WebCapabilities from './components/WebCapabilities';
 import ProjectShowcase from './components/ProjectShowcase';
 import ProjectProcess from './components/ProjectProcess';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 
 export default function WebsitesPage() {
+  usePageSeo(pageSeo.websites);
+
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />

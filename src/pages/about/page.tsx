@@ -5,10 +5,14 @@ import CtaBand from '@/components/feature/CtaBand';
 import Story from './components/Story';
 import Principles from './components/Principles';
 import WhatWeDo from './components/WhatWeDo';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 const founderImage =
   '/images/founder.webp';
 
 export default function AboutPage() {
+  usePageSeo(pageSeo.about);
+
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />

@@ -3,6 +3,7 @@ import Navbar from '@/pages/home/components/Navbar';
 import Footer from '@/pages/home/components/Footer';
 import PostBody from '@/pages/blog/components/PostBody';
 import usePageSeo from '@/hooks/usePageSeo';
+import { blogPostSeo, pageSeo } from '@/lib/pageSeo';
 import useJsonLd from '@/hooks/useJsonLd';
 import { blogPostBySlug } from '@/pages/blog/posts';
 
@@ -10,13 +11,7 @@ export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? blogPostBySlug(slug) : undefined;
 
-  usePageSeo({
-    title: post ? post.seoTitle : 'Blog | VYSON-AI',
-    description: post
-      ? post.seoDescription
-      : 'Practical guides on AI agents, WhatsApp automation, CRM and websites for small businesses in India.',
-    canonical: post ? `https://www.vysonai.com/blog/${post.slug}` : 'https://www.vysonai.com/blog',
-  });
+  usePageSeo(post ? blogPostSeo(post) : pageSeo.blog);
 
   const faqJsonLd = post
     ? JSON.stringify({

@@ -3,8 +3,12 @@ import Footer from '@/pages/home/components/Footer';
 import PageHero from '@/components/feature/PageHero';
 import CtaBand from '@/components/feature/CtaBand';
 import SolutionRows from './components/SolutionRows';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 
 export default function SolutionsPage() {
+  usePageSeo(pageSeo.solutions);
+
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />

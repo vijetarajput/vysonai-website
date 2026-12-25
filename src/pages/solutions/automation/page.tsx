@@ -4,8 +4,12 @@ import PageHero from '@/components/feature/PageHero';
 import ComingSoon from '@/pages/solutions/components/ComingSoon';
 import AutomationList from './components/AutomationList';
 import AutomationPrinciples from './components/AutomationPrinciples';
+import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 
 export default function AutomationPage() {
+  usePageSeo(pageSeo.automation);
+
   return (
     <main className="min-h-screen bg-night-950">
       <Navbar />

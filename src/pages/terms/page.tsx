@@ -4,15 +4,11 @@ import Footer from '@/pages/home/components/Footer';
 import LegalHero from '@/components/feature/LegalHero';
 import { LegalBody, LegalToc } from '@/components/feature/LegalContent';
 import usePageSeo from '@/hooks/usePageSeo';
+import { pageSeo } from '@/lib/pageSeo';
 import { CONTACT_EMAIL, LAST_UPDATED, termsSections } from './content';
 
 export default function TermsPage() {
-  usePageSeo({
-    title: 'Terms of Use | VYSON-AI',
-    description:
-      'The terms for using the VYSON-AI website and services — our free Solution Discovery Call, estimates, AI and automation disclaimers, intellectual property and liability, in plain English.',
-    canonical: 'https://www.vysonai.com/terms',
-  });
+  usePageSeo(pageSeo.terms);
 
   return (
     <main className="min-h-screen bg-night-950">
