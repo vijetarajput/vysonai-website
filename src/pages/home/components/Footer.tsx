@@ -18,44 +18,36 @@ const solutionLinks = [
 
 export default function Footer() {
   return (
-    <footer id="footer" className="relative w-full bg-[#f4efe5] pt-16 md:pt-20 pb-8 overflow-hidden">
-      <div className="absolute inset-0 bg-grid-fine opacity-40 mask-fade-y pointer-events-none"></div>
+    <footer id="footer" className="relative w-full bg-slate-50 pt-20 md:pt-28 pb-10 overflow-hidden border-t border-slate-200">
+      <div className="absolute inset-0 bg-rules-v opacity-60 pointer-events-none"></div>
 
-      <div className="relative w-full mx-auto max-w-[1560px] px-4 md:px-10 lg:px-16 xl:px-20">
+      <div className="relative px-4 md:px-16 lg:px-28">
         {/* Brand banner */}
-        <div className="relative w-full rounded-[22px] md:rounded-[26px] overflow-hidden mb-12 md:mb-16 border border-hair bg-gradient-to-br from-white via-[#fbf8f1] to-white">
-          <div className="relative px-6 py-9 md:px-12 md:py-12 lg:px-14 lg:py-14">
-            <div className="flex items-start justify-between gap-6">
-              <Link to="/" aria-label="VYSON AI — home" className="block w-full max-w-[820px] cursor-pointer">
-                <img
-                  src="/images/vyson-logo-header.webp"
-                  alt="VYSON AI — Data, AI and digital solutions"
-                  title="VYSON AI — data, AI and digital solutions"
-                  loading="lazy"
-                  decoding="async"
-                  className="block w-full h-auto object-contain mix-blend-multiply"
-                />
-              </Link>
-              <span className="hidden lg:inline-flex items-center gap-2 rounded-full border border-hair bg-white px-3 py-1.5 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-copper"></span>
-                <span className="text-[9px] tracking-[0.24em] uppercase text-slate-500 font-mono whitespace-nowrap">
-                  Gujarat, India
-                </span>
-              </span>
-            </div>
+        <div className="relative w-full rounded-[22px] md:rounded-[28px] overflow-hidden mb-14 md:mb-20 border border-slate-200 bg-gradient-to-br from-white via-blue-50/50 to-white">
+          <div className="relative px-6 py-10 md:px-14 md:py-14 lg:px-16 lg:py-16">
+            <Link to="/" aria-label="VYSON AI — home" className="block w-full cursor-pointer">
+              <img
+                src="/images/vyson-logo-header.webp"
+                alt="VYSON AI — Data, AI and digital solutions"
+                title="VYSON AI — data, AI and digital solutions"
+                loading="lazy"
+                decoding="async"
+                className="block w-full h-auto object-contain mix-blend-multiply"
+              />
+            </Link>
 
-            <div className="mt-7 md:mt-9 flex items-center gap-4">
-              <span className="h-px flex-1 bg-[#e2dacb]"></span>
-              <span className="text-[9px] md:text-[10px] tracking-[0.26em] md:tracking-[0.3em] uppercase text-slate-500 font-mono whitespace-nowrap">
+            <div className="mt-8 md:mt-10 flex items-center gap-4">
+              <span className="h-px flex-1 bg-slate-200"></span>
+              <span className="text-[9px] md:text-[10px] tracking-[0.28em] md:tracking-[0.3em] uppercase text-slate-500 font-mono whitespace-nowrap">
                 Data × AI × Digital Solutions
               </span>
-              <span className="h-px flex-1 bg-[#e2dacb]"></span>
+              <span className="h-px flex-1 bg-slate-200"></span>
             </div>
           </div>
         </div>
 
         {/* Links */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-9 lg:gap-8 text-[13.5px] text-slate-600">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 lg:gap-8 text-[13.5px] text-slate-600">
           {/* Brand block */}
           <div className="col-span-2 lg:col-span-1">
             <p className="text-[10px] tracking-[0.3em] uppercase text-slate-400 font-mono">VYSON AI</p>
@@ -74,11 +66,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {pageLinks.map((l) => (
                 <li key={l.label}>
-                  <Link
-                    to={l.to}
-                    className="group inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    <span className="block w-0 h-px bg-blue-700 transition-all group-hover:w-3"></span>
+                  <Link to={l.to} className="hover:text-blue-700 transition-colors cursor-pointer whitespace-nowrap">
                     {l.label}
                   </Link>
                 </li>
@@ -92,11 +80,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {solutionLinks.map((l) => (
                 <li key={l.label}>
-                  <Link
-                    to={l.to}
-                    className="group inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors cursor-pointer"
-                  >
-                    <span className="block w-0 h-px bg-blue-700 transition-all group-hover:w-3"></span>
+                  <Link to={l.to} className="hover:text-blue-700 transition-colors cursor-pointer">
                     {l.label}
                   </Link>
                 </li>
@@ -128,7 +112,7 @@ export default function Footer() {
             </ul>
             <Link
               to="/contact"
-              className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-ink text-paper text-[12.5px] hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
+              className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-md bg-slate-950 text-white text-[12.5px] hover:bg-blue-700 transition cursor-pointer whitespace-nowrap"
             >
               Book a Free Discovery Call
               <i className="ri-arrow-right-up-line w-4 h-4 flex items-center justify-center"></i>
@@ -137,7 +121,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[#e2dacb] pt-6 text-[12px] text-slate-500">
+        <div className="mt-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-200 pt-6 text-[12px] text-slate-500">
           <p>© 2026 VYSON AI. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link to="/privacy-policy" className="hover:text-blue-700 transition-colors cursor-pointer whitespace-nowrap">

@@ -2,39 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
-
 html, body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-::selection {
-  background: #0d1b24;
-  color: #faf8f3;
-}
-
-/* ============================
-   Refreshed surfaces & accents
-   ============================ */
-@layer utilities {
-  .bg-paper { background-color: #faf8f3; }
-  .text-paper { color: #faf8f3; }
-  .bg-ink { background-color: #0d1b24; }
-  .text-ink { color: #0d1b24; }
-  .bg-copper { background-color: #b4643a; }
-  .text-copper { color: #b4643a; }
-  .border-hair { border-color: #e7e0d4; }
-  .hairline { background-color: #e7e0d4; }
-}
-
-/* Serif display tuning — keeps Cormorant from looking thin at large sizes */
-.font-serif {
-  font-feature-settings: 'lnum' 1;
 }
 
 /* ============================
@@ -50,8 +22,8 @@ html, body {
 /* Fine grid lines — extremely subtle */
 .bg-grid-fine {
   background-image:
-    linear-gradient(to right, rgba(13, 27, 36, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 27, 36, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(30, 64, 175, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -163,19 +135,10 @@ html, body {
 
 /* Card hover lift utility */
 .lift-on-hover {
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background-color 0.35s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
 }
 .lift-on-hover:hover {
-  transform: translateY(-5px);
-}
-
-/* Soft breathing glow used behind hero artwork */
-@keyframes halo-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
-  50%      { transform: translate3d(0, -14px, 0) scale(1.04); opacity: 1; }
-}
-.animate-halo {
-  animation: halo-drift 14s ease-in-out infinite;
+  transform: translateY(-4px);
 }
 
 /* Image zoom container */

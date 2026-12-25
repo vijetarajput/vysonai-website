@@ -22,7 +22,7 @@ export default function SolutionsPage() {
         imageAlt="Three connected layers of AI, CRM and website solutions for small businesses"
         badgeIcon="ri-stack-line"
         badgeLabel="Three layers"
-        badgeMeta="WEBSITES → CRM → AUTOMATION"
+        badgeMeta="ai · crm · websites"
         chips={[
           { value: 'Websites', label: 'layer one' },
           { value: 'CRM & ERP', label: 'layer two' },
