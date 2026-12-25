@@ -141,6 +141,31 @@ html, body {
   transform: translateY(-4px);
 }
 
+/* Hero product screens: one slides out while the next slides in.
+   --slide-dir is 1 when moving forward and -1 when moving back. */
+@keyframes hero-screen-in {
+  0%   { transform: translateX(calc(var(--slide-dir, 1) * 104%)); }
+  100% { transform: translateX(0); }
+}
+@keyframes hero-screen-out {
+  0%   { transform: translateX(0); visibility: visible; }
+  100% { transform: translateX(calc(var(--slide-dir, 1) * -104%)); visibility: hidden; }
+}
+@keyframes hero-screen-progress {
+  0%   { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.hero-screen-in {
+  animation: hero-screen-in 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.hero-screen-out {
+  animation: hero-screen-out 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.hero-screen-progress {
+  transform-origin: left;
+  animation: hero-screen-progress linear both;
+}
+
 /* Image zoom container */
 .img-zoom {
   overflow: hidden;
@@ -179,5 +204,15 @@ html, body {
   .animate-slide-up-overlay,
   .animate-float-soft {
     animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-screen-in {
+    animation: none;
+  }
+  .hero-screen-out {
+    animation: none;
+    visibility: hidden;
   }
 }
