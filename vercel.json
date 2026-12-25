@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
+  "redirects": [
+    { "source": "/services", "destination": "/solutions", "permanent": false },
+    { "source": "/services/crm", "destination": "/solutions/crm-erp", "permanent": false },
+    { "source": "/services/stock-management", "destination": "/solutions/crm-erp", "permanent": false },
+    { "source": "/services/:path*", "destination": "/solutions/automation", "permanent": false }
+  ],
+  "rewrites": [{ "source": "/((?!api/|assets/|images/).*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}
