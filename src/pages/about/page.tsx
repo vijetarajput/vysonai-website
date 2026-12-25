@@ -19,7 +19,7 @@ export default function AboutPage() {
         intro="VYSON AI (vysonai.com) builds AI agents, WhatsApp customer support, websites and CRM for small businesses in India. We keep the scope clear, deliver working software, and build for long-term value."
         image={founderImage}
         imageAlt="Viijeta R, founder of VYSON AI and University of East London alumna"
-        imageFit="contain"
+        imageFit="circle"
         badgeAvatar={founderImage}
         badgeIcon="ri-user-line"
         badgeLabel="Talk to me directly"
