@@ -110,6 +110,8 @@ const NOT_ALLOWED = [
   /\bguarantee/i,
 ];
 
+export const isAllowedText = (text: string) => !NOT_ALLOWED.some((pattern) => pattern.test(text));
+
 const oneLine = (value: string) => value.replace(/\s+/g, ' ').trim();
 
 /** Checks what the AI wrote. Returns undefined when it must not be sent. */
@@ -125,7 +127,7 @@ export function readDraft(text: string): Draft | undefined {
   if (value.kind === 'not_customer') return { kind: 'not_customer', summary, reply: '', writtenBy: 'ai' };
   const reply = value.reply.trim();
   if (reply.length < 40 || reply.length > 900) return undefined;
-  if (NOT_ALLOWED.some((pattern) => pattern.test(reply))) return undefined;
+  if (!isAllowedText(reply)) return undefined;
   return { kind: 'customer', summary, reply, writtenBy: 'ai' };
 }
 
