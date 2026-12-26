@@ -277,13 +277,13 @@ export default function AuditForm({ id = 'audit-form', className = '' }: Props) 
 
       <p className="text-[10px] tracking-[0.3em] uppercase text-blue-300 font-mono mb-4">
         <span className="inline-block w-6 h-px bg-blue-700/70 align-middle mr-3"></span>
-        Free 30-minute Solution Discovery Call
+        Free 60-minute Solution Discovery Call
       </p>
       <h3
         className="text-[24px] md:text-[28px] leading-[1.2] font-bold text-white tracking-tight"
         style={{ fontFamily: '"Cormorant Garamond", serif' }}
       >
-        Book your 30 minutes.
+        Book your 60 minutes.
       </h3>
       <p className="mt-2 text-[13.5px] leading-[1.75] text-slate-300">
         A short conversation about how your business runs today — and what could be simpler.

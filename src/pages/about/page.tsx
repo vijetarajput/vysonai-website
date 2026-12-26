@@ -53,7 +53,7 @@ export default function AboutPage() {
       <CtaBand
         eyebrow="Next step"
         title="Start with a conversation about the problem."
-        text="Not a pitch about AI. Thirty minutes on how your business runs today, where the time goes, and whether any of it is worth changing now."
+        text="Not a pitch about AI. Sixty minutes on how your business runs today, where the time goes, and whether any of it is worth changing now."
         primaryLabel="Book a Free Discovery Call"
         secondaryLabel="Explore solutions"
       />

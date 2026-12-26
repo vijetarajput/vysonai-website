@@ -169,7 +169,7 @@ const WANTS_CALL = [
     `\\b(?:book|arrange|schedule|set\\s?up|fix|organi[sz]e|request)\\b.{0,30}\\b${MEETING}s?\\b${NOT_A_PRODUCT}`,
   ),
   new RegExp(
-    `\\b(?:want|need|like)\\s+(?:to\\s+have\\s+)?(?:a|an|the)\\s+(?:(?:free|quick|short|phone|discovery|solution|30|minute|min)[\\s-]+)*${MEETING}\\b${NOT_A_PRODUCT}`,
+    `\\b(?:want|need|like)\\s+(?:to\\s+have\\s+)?(?:a|an|the)\\s+(?:(?:free|quick|short|phone|discovery|solution|\\d+|minute|min)[\\s-]+)*${MEETING}\\b${NOT_A_PRODUCT}`,
   ),
   /\b(?:call|ring|phone) me\b(?! when)|\bcall ?back\b/,
   /\b(?:talk|speak) (?:to|with) (?:a |an |your |the )?(?:human|person|someone|team|expert|founder|vii?jeta)\b/,

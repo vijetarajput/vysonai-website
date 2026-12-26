@@ -80,7 +80,7 @@ export default function Solutions() {
 
         <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <p className="text-[13.5px] leading-relaxed text-slate-400 max-w-[460px]">
-            Not sure where to start? The free 30-minute Solution Discovery Call is there to answer exactly that question.
+            Not sure where to start? The free 60-minute Solution Discovery Call is there to answer exactly that question.
           </p>
           <Link
             to="/solutions"

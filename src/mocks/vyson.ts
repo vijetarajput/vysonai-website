@@ -216,7 +216,7 @@ export const solutionDetails = [
 export const process = [
   {
     no: '01',
-    title: 'Free 30-minute Solution Discovery Call',
+    title: 'Free 60-minute Solution Discovery Call',
     text: 'We look at how your business works today and where time is being lost. No cost, no commitment, no slide deck.',
     meta: 'Week one',
   },
