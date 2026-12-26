@@ -2,7 +2,16 @@
  * POST /api/lead: delivers a website enquiry by email (Resend) and, when
  * configured, to Telegram and an n8n webhook. Settings live in Vercel's
  * environment variables; see .env.example. Personal data is never logged.
+ * With SPEED_TO_LEAD=on, the visitor also gets a reply and a booking link, see _reply.ts.
  */
+import { waitUntil } from '@vercel/functions';
+import { detectLanguage, escapeHtml } from './_agent.js';
+import { sealBooking } from './_bookingToken.js';
+import { mayUseGemini } from './_privacy.js';
+import { rateLimiter, visitorIp } from './_rateLimit.js';
+import { agentIsOn, replyToLead, siteUrl } from './_reply.js';
+import { sendEmail, sendTelegram } from './_send.js';
+
 const TIMEOUT_MS = 10_000;
 const MAX_BODY_CHARS = 10 * 1024;
 // vysonai.com must stay verified in Resend, or every email is refused.
@@ -26,29 +35,12 @@ type Lead = Record<keyof typeof LIMITS, string>;
 
 const json = (body: object, status = 200) => Response.json(body, { status });
 
-// Per server instance, so this only slows down basic abuse.
-const hits = new Map<string, number[]>();
-const WINDOW_MS = 10 * 60 * 1000;
+const isRateLimited = rateLimiter(5);
+// One address gets at most two replies, whoever fills in the form.
+const isReplyLimited = rateLimiter(2);
 
-function isRateLimited(key: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
-  if (recent.length < 5) recent.push(now);
-  else {
-    hits.set(key, recent);
-    return true;
-  }
-  hits.set(key, recent);
-  if (hits.size > 5000) {
-    for (const [k, times] of hits) {
-      if (times.every((time) => now - time >= WINDOW_MS)) hits.delete(k);
-    }
-  }
-  return false;
-}
-
-const escapeHtml = (value: string) =>
-  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// The demo websites also post here, and their visitors are not our leads.
+const REPLY_TO_SOURCES = new Set(['home-page', 'contact-page', 'AI chatbot']);
 
 function rows(lead: Lead): [string, string][] {
   const time = new Intl.DateTimeFormat('en-IN', {
@@ -71,49 +63,20 @@ function rows(lead: Lead): [string, string][] {
   ];
 }
 
-async function sendEmail(lead: Lead): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.LEAD_NOTIFY_EMAIL;
-  if (!key || !to) {
-    console.error('Lead delivery: email is not configured');
-    return false;
-  }
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: FROM,
-      to,
-      reply_to: lead.email,
-      subject: `New lead: ${lead.name} (${lead.solution_interest.slice(0, 80)})`.replace(/[\r\n]+/g, ' '),
-      text: rows(lead).map(([label, value]) => `${label}: ${value}`).join('\n'),
-      html: rows(lead)
-        .map(([label, value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`)
-        .join(''),
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+const emailTeam = (lead: Lead) =>
+  sendEmail({
+    from: FROM,
+    to: process.env.LEAD_NOTIFY_EMAIL ?? '',
+    reply_to: lead.email,
+    subject: `New lead: ${lead.name} (${lead.solution_interest.slice(0, 80)})`,
+    text: rows(lead).map(([label, value]) => `${label}: ${value}`).join('\n'),
+    html: rows(lead)
+      .map(([label, value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`)
+      .join(''),
   });
-  if (!response.ok) console.error(`Lead delivery: email failed with ${response.status}`);
-  return response.ok;
-}
 
-async function sendTelegram(lead: Lead): Promise<boolean> {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return false;
-  const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text: ['New lead', ...rows(lead).map(([label, value]) => `${label}: ${value}`)].join('\n'),
-      disable_web_page_preview: true,
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!response.ok) console.error(`Lead delivery: telegram failed with ${response.status}`);
-  return response.ok;
-}
+const telegramTeam = (lead: Lead) =>
+  sendTelegram(['New lead', ...rows(lead).map(([label, value]) => `${label}: ${value}`)].join('\n'));
 
 /** Optional extra copy. Its result never changes what the visitor sees. */
 async function sendN8n(lead: Lead): Promise<boolean> {
@@ -148,6 +111,7 @@ async function sendN8n(lead: Lead): Promise<boolean> {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const receivedAt = Date.now();
   const raw = await request.text();
   if (raw.length > MAX_BODY_CHARS) return json({ ok: false, message: FAILURE }, 413);
 
@@ -176,12 +140,11 @@ export async function POST(request: Request): Promise<Response> {
     return json({ ok: false, message: FAILURE }, 400);
   }
 
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-  if (isRateLimited(ip)) return json({ ok: false, code: 'RATE_LIMITED' }, 429);
+  if (isRateLimited(visitorIp(request))) return json({ ok: false, code: 'RATE_LIMITED' }, 429);
 
   const [email, telegram, n8n] = await Promise.allSettled([
-    sendEmail(lead),
-    sendTelegram(lead),
+    emailTeam(lead),
+    telegramTeam(lead),
     sendN8n(lead),
   ]);
   // The rejection reason can contain a URL with a token, so only the channel is logged.
@@ -190,5 +153,42 @@ export async function POST(request: Request): Promise<Response> {
   if (n8n.status === 'rejected') console.error('Lead delivery: n8n network error');
 
   const delivered = [email, telegram].some((r) => r.status === 'fulfilled' && r.value);
-  return delivered ? json({ ok: true, code: 'OK' }) : json({ ok: false, message: FAILURE }, 502);
+  if (!delivered) return json({ ok: false, message: FAILURE }, 502);
+  return json({ ok: true, code: 'OK', ...(await startReply(request, lead, receivedAt)) });
+}
+
+/** The visitor's answer does not wait for the email, and a problem here never loses the lead. */
+async function startReply(request: Request, lead: Lead, receivedAt: number): Promise<{ booking?: string }> {
+  if (!agentIsOn() || !REPLY_TO_SOURCES.has(lead.source)) return {};
+  if (isReplyLimited(lead.email.toLowerCase())) return {};
+  try {
+    const token = await sealBooking({
+      id: crypto.randomUUID(),
+      lead: {
+        name: lead.name,
+        company: lead.company,
+        email: lead.email,
+        mobile: lead.mobile,
+        business_type: lead.business_type,
+        solution_interest: lead.solution_interest,
+        message: lead.message,
+      },
+      language: detectLanguage(lead.message),
+      sentAt: receivedAt,
+    });
+    // After the #, so that the enquiry never reaches server logs or analytics.
+    const booking = `/book-call#${token}`;
+    waitUntil(
+      replyToLead({
+        lead,
+        bookingUrl: `${siteUrl()}${booking}`,
+        useAi: mayUseGemini(request),
+        receivedAt,
+      }).catch(() => console.error('Speed to Lead: the reply failed')),
+    );
+    return { booking };
+  } catch {
+    console.error('Speed to Lead: the reply could not be started');
+    return {};
+  }
 }

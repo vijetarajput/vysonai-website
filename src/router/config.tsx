@@ -27,6 +27,7 @@ const MetaAdsPage = lazy(() => import("../pages/solutions/automation/meta-ads/pa
 const LinkedInPage = lazy(() => import("../pages/solutions/automation/linkedin/page"));
 const AboutPage = lazy(() => import("../pages/about/page"));
 const ContactPage = lazy(() => import("../pages/contact/page"));
+const BookCallPage = lazy(() => import("../pages/book-call/page"));
 const PrivacyPolicyPage = lazy(() => import("../pages/privacy/page"));
 const TermsPage = lazy(() => import("../pages/terms/page"));
 const BlogPage = lazy(() => import("../pages/blog/page"));
@@ -129,6 +130,10 @@ const routes: RouteObject[] = [
   {
     path: "/contact",
     element: <ContactPage />,
+  },
+  {
+    path: "/book-call",
+    element: <BookCallPage />,
   },
   {
     path: "/privacy-policy",

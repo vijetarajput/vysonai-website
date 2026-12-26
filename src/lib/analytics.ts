@@ -57,7 +57,7 @@ export function trackPageView(pagePath: string): void {
 
   window.gtag('event', 'page_view', {
     page_path: pagePath,
-    page_location: window.location.href,
+    page_location: window.location.href.split('#')[0],
     page_title: document.title,
   });
 }

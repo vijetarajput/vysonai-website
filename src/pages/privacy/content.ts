@@ -44,6 +44,10 @@ export const policySections: LegalSection[] = [
             text: 'anything you type in our chat widget. Google’s Gemini AI reads your questions to write the answers, and Google may use them to improve its products, including review by people. Please do not type private details in a question. The details you give to arrange a call are not sent to it.',
           },
           {
+            label: 'Enquiries',
+            text: 'when you send an enquiry, Gemini may read your business type, the solution you chose and your message, to write our first reply by email. Your name, company, email address and phone number are not sent to it. The same terms apply as for chat messages, so please do not write private details in the message.',
+          },
+          {
             label: 'Project details',
             text: 'information you share while we scope or deliver work, such as the tools you use, how your team works and who to contact.',
           },
@@ -116,7 +120,7 @@ export const policySections: LegalSection[] = [
         items: [
           { text: 'Website hosting and infrastructure providers.' },
           { text: 'Form handling and email delivery providers.' },
-          { text: 'Google, whose Gemini AI writes the answers in our chat widget.' },
+          { text: 'Google, whose Gemini AI writes the answers in our chat widget and our first reply to an enquiry.' },
           { text: 'Analytics providers that show us how the website is being used.' },
           { text: 'Our own team members and contractors who work on your enquiry or project.' },
         ],

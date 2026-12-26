@@ -15,7 +15,8 @@ export type EnquiryPayload = {
 };
 
 export type EnquiryResult =
-  | { ok: true }
+  /** `booking` is the address where the visitor can pick a time for the call. */
+  | { ok: true; booking?: string }
   | {
       ok: false;
       reason: 'invalid' | 'network' | 'server';
@@ -35,6 +36,7 @@ type RelayResponse = {
   ok?: boolean;
   code?: string;
   message?: string;
+  booking?: string;
 };
 
 /**
@@ -65,7 +67,8 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquiryRes
     const code = String(parsed?.code || '').toUpperCase();
 
     if (response.ok && parsed?.ok === true && (code === '' || code === 'OK')) {
-      return { ok: true };
+      const booking = parsed.booking?.startsWith('/book-call#') ? parsed.booking : undefined;
+      return { ok: true, booking };
     }
 
     if (code === 'INVALID_EMAIL' || code === 'INVALID_PHONE') {

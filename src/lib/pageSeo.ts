@@ -190,6 +190,11 @@ export const pageSeo = {
     [],
     'Contact',
   ),
+  bookCall: page(
+    '/book-call',
+    'Pick a Time for Your Call | VYSON AI',
+    'Choose a time for your free 30-minute Solution Discovery Call with VYSON AI.',
+  ),
   blog: page(
     '/blog',
     'Blog | AI Agents, WhatsApp Automation & CRM Guides | VYSON-AI',

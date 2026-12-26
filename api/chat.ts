@@ -5,6 +5,7 @@
  * When this fails for any reason, the chat offers the visitor a call with the team.
  */
 import { knowledge } from './_knowledge.js';
+import { mayUseGemini, withoutContactDetails } from './_privacy.js';
 
 const API_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse';
@@ -51,14 +52,6 @@ function isRateLimited(key: string): boolean {
   return count > MAX_PER_WINDOW;
 }
 
-// Google's terms do not allow its free plan for visitors in the EEA, the UK and Switzerland.
-const FREE_PLAN_NOT_ALLOWED = new Set(
-  'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' '),
-);
-
-const withoutContactDetails = (text: string) =>
-  text.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]').replace(/\+?\d(?:[\s()-]*\d){8,}/g, '[phone number]');
-
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
 /** Returns the conversation, or undefined when it is not one this page would send. */
@@ -98,7 +91,7 @@ export async function POST(request: Request): Promise<Response> {
     console.error('Chat: GEMINI_API_KEY is not set');
     return json({ ok: false }, 503);
   }
-  if (FREE_PLAN_NOT_ALLOWED.has(request.headers.get('x-vercel-ip-country') ?? '')) {
+  if (!mayUseGemini(request)) {
     return json({ ok: false, code: 'NOT_AVAILABLE' }, 503);
   }
 

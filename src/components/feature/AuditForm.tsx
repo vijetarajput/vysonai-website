@@ -60,6 +60,7 @@ const errorId = (id: string, field: string) => `${id}-${field}-error`;
 export default function AuditForm({ id = 'audit-form', className = '' }: Props) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [booking, setBooking] = useState<string>();
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -190,6 +191,7 @@ export default function AuditForm({ id = 'audit-form', className = '' }: Props) 
       });
 
       if (result.ok === true) {
+        setBooking(result.booking);
         completeSuccess(form);
         return;
       }
@@ -229,8 +231,19 @@ export default function AuditForm({ id = 'audit-form', className = '' }: Props) 
           Thank you for contacting VYSON AI!
         </h3>
         <p className="text-[14px] leading-[1.8] text-slate-300 max-w-[440px]">
-          {ENQUIRY_SUCCESS_MESSAGE.replace('Thank you for contacting VYSON AI! ', '')}
+          {booking
+            ? 'Your enquiry has been received. You can pick a time for your free call right now, or later from the email we are sending you.'
+            : ENQUIRY_SUCCESS_MESSAGE.replace('Thank you for contacting VYSON AI! ', '')}
         </p>
+        {booking && (
+          <a
+            href={booking}
+            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-blue-700 px-5 py-3 text-[14px] font-medium text-white hover:bg-blue-500 transition"
+          >
+            Pick a time for your call
+            <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center"></i>
+          </a>
+        )}
         <p className="mt-4 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-400">
           <i className="ri-shield-check-line w-3.5 h-3.5 flex items-center justify-center mt-0.5"></i>
           <span>

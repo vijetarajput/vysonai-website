@@ -32,9 +32,9 @@ const withHead = (html, { title, description, canonical }) =>
     [/(<meta name="twitter:description" content=")[^"]*(")/, description],
   ].reduce((result, [pattern, value]) => fill(result, pattern, value), html);
 
-// The chatbot (api/chat.ts) answers from the text of these pages. Legal pages and the
-// sample CRM would only add noise.
-const NOT_FOR_CHAT = /^\/(?:privacy-policy|terms|solutions\/crm-erp\/demo)$/;
+// The chatbot (api/chat.ts) answers from the text of these pages. Legal pages, the booking
+// page and the sample CRM would only add noise.
+const NOT_FOR_CHAT = /^\/(?:privacy-policy|terms|book-call|solutions\/crm-erp\/demo)$/;
 
 const pageText = (html) =>
   html
