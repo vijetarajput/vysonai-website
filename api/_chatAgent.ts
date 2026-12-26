@@ -1,7 +1,7 @@
 /**
  * The WhatsApp side of the Speed to Lead agent: a short chat that qualifies a lead and books
  * the call. It decides what to say next and nothing more: sending messages, storing the
- * conversation and calling the AI belong to whoever uses it. Not connected to WhatsApp yet.
+ * conversation and calling the AI belong to _whatsappAgent.ts.
  * The questions run without AI; the AI only reads free text and answers side questions.
  */
 import {
@@ -80,7 +80,9 @@ const TEXT = {
     booked: (when: string, mobile: string) =>
       `Done. Your call is booked for ${when}. We will call you on ${mobile}. If you need to change anything, just write here.`,
     again: 'Sorry, I did not get that. Please pick one of the options.',
-    person: 'I am passing this chat to our team. They will reply to you here.',
+    person: 'I am passing this to our team. They will contact you on this number.',
+    onlyText: 'Sorry, I can only read text here. Please write it, or pick an option.',
+    failed: `Sorry, that did not work. Please try again in a few minutes, or write to ${business.email}.`,
     later: 'No problem. Write here whenever you are ready.',
     stopped: 'Understood. We will not message you again.',
     noted: 'Thank you, I have noted that.',
@@ -100,7 +102,9 @@ const TEXT = {
     booked: (when: string, mobile: string) =>
       `Ho gaya. Aapki call ${when} ke liye book hai. Hum aapko ${mobile} par call karenge. Kuch badalna ho to yahin likh dijiye.`,
     again: 'Maaf kijiye, main samajh nahi paaya. Neeche se ek option chun lijiye.',
-    person: 'Main yeh chat hamari team ko de raha hoon. Woh aapko yahin jawab denge.',
+    person: 'Main yeh baat hamari team ko de raha hoon. Woh aapse isi number par contact karenge.',
+    onlyText: 'Maaf kijiye, main yahan sirf text padh sakta hoon. Likh dijiye, ya ek option chun lijiye.',
+    failed: `Maaf kijiye, yeh nahi ho paaya. Kuch minute baad phir try kijiye, ya ${business.email} par likhiye.`,
     later: 'Koi baat nahi. Jab bhi time ho, yahin likh dijiye.',
     stopped: 'Theek hai. Hum aapko dobara message nahi karenge.',
     noted: 'Shukriya, maine note kar liya.',
@@ -120,7 +124,9 @@ const TEXT = {
     booked: (when: string, mobile: string) =>
       `हो गया। आपकी कॉल ${when} के लिए बुक है। हम आपको ${mobile} पर कॉल करेंगे। कुछ बदलना हो तो यहीं लिख दीजिए।`,
     again: 'माफ़ कीजिए, मैं समझ नहीं पाया। नीचे से एक विकल्प चुन लीजिए।',
-    person: 'मैं यह चैट हमारी टीम को दे रहा हूँ। वे आपको यहीं जवाब देंगे।',
+    person: 'मैं यह बात हमारी टीम को दे रहा हूँ। वे आपसे इसी नंबर पर संपर्क करेंगे।',
+    onlyText: 'माफ़ कीजिए, मैं यहाँ सिर्फ़ टेक्स्ट पढ़ सकता हूँ। लिख दीजिए, या एक विकल्प चुन लीजिए।',
+    failed: `माफ़ कीजिए, यह नहीं हो पाया। कुछ मिनट बाद फिर कोशिश कीजिए, या ${business.email} पर लिखिए।`,
     later: 'कोई बात नहीं। जब भी समय हो, यहीं लिख दीजिए।',
     stopped: 'ठीक है। हम आपको दोबारा मैसेज नहीं करेंगे।',
     noted: 'शुक्रिया, मैंने नोट कर लिया।',
@@ -202,6 +208,13 @@ const PERSON =
   /\b(?:human|real person|talk to (?:a |some)?(?:person|one)|insaan se|kisi se baat)\b|इंसान से|किसी से बात/i;
 const YES = /^\s*(?:yes|yeah|yep|sure|ok|okay|haan?|ha|ji|haan ji|ji haan|poochh?iye|poochh?o|हाँ|हां|जी|पूछिए)[\s.!]*$/i;
 const NO = /^\s*(?:no|nope|not now|later|nahi|nahin|abhi nahi|baad mein|नहीं|अभी नहीं|बाद में)[\s.!]*$/i;
+
+export const asksForPersonOrStop = (text: string): 'person' | 'stop' | undefined =>
+  STOP.test(text) ? 'stop' : PERSON.test(text) ? 'person' : undefined;
+
+/** A message outside the questions, with the choices of the current question under it. */
+export const fixedText = (chat: Chat, text: 'onlyText' | 'failed', now: number): Message =>
+  withChoices(chat, TEXT[chat.language][text], now);
 
 const plain = (text: string) => text.toLowerCase().replace(/[₹,.!?।\s]+/g, ' ').trim();
 

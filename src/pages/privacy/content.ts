@@ -48,6 +48,10 @@ export const policySections: LegalSection[] = [
             text: 'when you send an enquiry, Gemini may read your business type, the solution you chose and your message, to write our first reply by email. Your name, company, email address and phone number are not sent to it. The same terms apply as for chat messages, so please do not write private details in the message.',
           },
           {
+            label: 'WhatsApp messages',
+            text: 'we may reply to your enquiry on WhatsApp, where an AI assistant asks a few questions and books your call. Gemini may read what you write there, with email addresses and phone numbers taken out. The same terms apply as for chat messages. Write STOP to get no more messages.',
+          },
+          {
             label: 'Project details',
             text: 'information you share while we scope or deliver work, such as the tools you use, how your team works and who to contact.',
           },
@@ -121,6 +125,7 @@ export const policySections: LegalSection[] = [
           { text: 'Website hosting and infrastructure providers.' },
           { text: 'Form handling and email delivery providers.' },
           { text: 'Google, whose Gemini AI writes the answers in our chat widget and our first reply to an enquiry.' },
+          { text: 'Meta, which delivers WhatsApp messages, and the database provider that keeps the WhatsApp chat.' },
           { text: 'Analytics providers that show us how the website is being used.' },
           { text: 'Our own team members and contractors who work on your enquiry or project.' },
         ],
@@ -175,6 +180,10 @@ export const policySections: LegalSection[] = [
             text: 'up to 24 months after our last contact, so we can pick the conversation up again if you come back.',
           },
           { label: 'Chat conversations', text: 'up to 12 months.' },
+          {
+            label: 'WhatsApp chats with our AI assistant',
+            text: '30 days after the last message. If you wrote STOP, we remember that for a year.',
+          },
           {
             label: 'Client and project records',
             text: 'for the length of our agreement and up to 7 years afterwards, because tax and accounting rules require it.',

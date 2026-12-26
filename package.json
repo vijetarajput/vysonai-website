@@ -45,7 +45,7 @@
     "dev": "vite",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "test": "tsc --project tsconfig.test.json && node node_modules/.agent-test/tests/speedToLead.test.js && node node_modules/.agent-test/tests/chatAgent.test.js",
+    "test": "tsc --project tsconfig.test.json && node node_modules/.agent-test/tests/speedToLead.test.js && node node_modules/.agent-test/tests/chatAgent.test.js && node node_modules/.agent-test/tests/whatsapp.test.js",
     "type-check": "tsc --noEmit --project tsconfig.app.json"
   },
   "type": "module",

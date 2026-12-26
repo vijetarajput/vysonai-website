@@ -418,6 +418,39 @@ export function handledMail(lead: AgentLead, draft: Draft, sent: boolean, second
   ]);
 }
 
+const waLink = (lead: AgentLead) => `https://wa.me/${lead.mobile.replace(/\D/g, '')}`;
+
+export const invitedMail = (lead: AgentLead) =>
+  teamMail(`WhatsApp sent to ${lead.name}`, [
+    `The agent sent ${lead.name} (${lead.company}, ${lead.mobile}) a WhatsApp message and will ask its questions there.`,
+    'You get another message when they book a call or want to speak to a person. If WhatsApp cannot deliver, they get the email instead.',
+  ]);
+
+/** The agent's number has no inbox, so the team answers from its own phone. */
+export function personMail(lead: AgentLead, answers: Answers, said: string): Mail {
+  const score = scoreLead(lead, answers);
+  return teamMail(`Please contact ${lead.name}: they need a person`, [
+    `The agent has stopped answering ${lead.name}. It told them that your team will contact them on ${lead.mobile}.`,
+    `Their last message: ${said || 'none'}`,
+    `Write to them: ${waLink(lead)}`,
+    `Score so far: ${score.total}/10 (${score.label})`,
+    ...score.parts,
+    `Interested in: ${lead.solution_interest}`,
+    `Message: ${lead.message || 'none'}`,
+  ]);
+}
+
+export const waitingMail = (lead: AgentLead, said: string) =>
+  teamMail(`${lead.name} wrote again on WhatsApp`, [
+    `${lead.name} is waiting for a person and wrote: ${said}`,
+    `Write to them: ${waLink(lead)}`,
+  ]);
+
+export const stoppedMail = (lead: AgentLead) =>
+  teamMail(`${lead.name} wants no more WhatsApp messages`, [
+    `${lead.name} (${lead.mobile}) asked for no more messages. The agent will not write to them again. Please do not message them either.`,
+  ]);
+
 export function bookingMail(lead: AgentLead, slot: string, answers: Answers): Mail {
   const score = scoreLead(lead, answers);
   const start = Date.parse(slot);
@@ -433,7 +466,7 @@ export function bookingMail(lead: AgentLead, slot: string, answers: Answers): Ma
     `Business: ${lead.business_type || 'not given'}`,
     `Interested in: ${lead.solution_interest}`,
     `Message: ${lead.message || 'none'}`,
-    `Email: ${lead.email}`,
+    `Email: ${lead.email || 'not given'}`,
   ]);
   return {
     ...mail,

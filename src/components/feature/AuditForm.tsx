@@ -540,7 +540,7 @@ export default function AuditForm({ id = 'audit-form', className = '' }: Props) 
           />
           <p className="min-w-0">
             <label htmlFor={`${id}-consent`} className="cursor-pointer">
-              I am happy to be contacted about the discovery call on email or phone.
+              I am happy to be contacted about the discovery call on email, phone or WhatsApp.
             </label>{' '}
             <span className="text-slate-400">
               Read our{' '}
