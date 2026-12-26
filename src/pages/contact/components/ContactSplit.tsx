@@ -36,7 +36,7 @@ export default function ContactSplit() {
               className="text-[1.8rem] md:text-[2.2rem] lg:text-[2.4rem] leading-[1.14] font-bold text-white tracking-tight mb-5"
               style={{ fontFamily: '"Cormorant Garamond", serif' }}
             >
-              Book a free 30-minute
+              Book a free 60-minute
               <br className="hidden md:block" /> Solution Discovery Call.
             </h2>
             <p className="text-[14.5px] leading-[1.85] text-slate-300 max-w-[420px] mb-8">

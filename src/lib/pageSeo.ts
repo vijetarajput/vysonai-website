@@ -34,7 +34,7 @@ export const pageSeo = {
   home: page(
     '/',
     'VYSON AI | AI Automation & Website Company in Ahmedabad',
-    'VYSON AI in Ahmedabad, Gujarat builds AI agents, WhatsApp automation, websites and CRM for small businesses. Book a free 30-minute call.',
+    'VYSON AI in Ahmedabad, Gujarat builds AI agents, WhatsApp automation, websites and CRM for small businesses. Book a free 60-minute call.',
   ),
   solutions: page(
     '/solutions',
@@ -186,7 +186,7 @@ export const pageSeo = {
   contact: page(
     '/contact',
     'Contact VYSON AI, Ahmedabad | Book a Free Discovery Call',
-    'Book a free 30-minute Solution Discovery Call with VYSON AI, Ahmedabad. Tell us how your business runs and get a straight answer on what to improve.',
+    'Book a free 60-minute Solution Discovery Call with VYSON AI, Ahmedabad. Tell us how your business runs and get a straight answer on what to improve.',
     [],
     'Contact',
   ),

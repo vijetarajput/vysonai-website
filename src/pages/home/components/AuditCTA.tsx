@@ -9,7 +9,7 @@ export default function AuditCTA() {
           {/* Steps */}
           <div data-reveal className="lg:col-span-6 lg:sticky lg:top-28">
             <h2 className="font-serif text-[2rem] md:text-[2.5rem] lg:text-[2.9rem] leading-[1.1] font-bold text-white tracking-tight [text-wrap:balance]">
-              Start with a free 30-minute Solution Discovery Call.
+              Start with a free 60-minute Solution Discovery Call.
             </h2>
             <p className="mt-5 text-[15px] leading-[1.8] text-slate-300 max-w-[460px]">
               No cost and no commitment. We look at how your business runs today, show you what could be

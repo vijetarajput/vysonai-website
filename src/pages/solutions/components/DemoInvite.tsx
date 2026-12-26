@@ -99,7 +99,7 @@ export default function DemoInvite({
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <p className="inline-flex items-center gap-2 text-[11.5px] text-slate-400">
                   <i className="ri-time-line w-4 h-4 flex items-center justify-center text-[13px] text-slate-400"></i>
-                  30 minutes · no cost · no commitment
+                  60 minutes · no cost · no commitment
                 </p>
                 <a
                   href="mailto:contact@vysonai.com"
