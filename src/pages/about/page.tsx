@@ -27,7 +27,7 @@ export default function AboutPage() {
         }
         intro="VYSON AI (vysonai.com) builds AI agents, WhatsApp customer support, websites and CRM for small businesses in India. We keep the scope clear, deliver working software, and build for long-term value."
         image={founderImage}
-        imageAlt="Viijeta R, founder of VYSON AI and University of East London alumna"
+        imageAlt="Vijeta Singh Rajput, founder of VYSON AI and University of East London alumna"
         imageFit="contain"
         badgeAvatar={founderImage}
         badgeIcon="ri-user-line"
@@ -36,7 +36,7 @@ export default function AboutPage() {
         photoBadge="Direct access · talk to the founder"
         badgeTo="/contact"
         imageCaption={{
-          name: 'Viijeta R',
+          name: 'Vijeta Singh Rajput',
           meta: 'Founder, VYSON AI · University of East London alumna',
         }}
         showEyebrow={false}

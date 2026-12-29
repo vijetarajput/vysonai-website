@@ -179,7 +179,7 @@ export const pageSeo = {
   about: page(
     '/about',
     'About VYSON AI | AI & Automation Company in Ahmedabad',
-    'Meet VYSON AI and its founder, Viijeta R. From Ahmedabad, Gujarat, we build AI agents, WhatsApp support, websites and CRM for small businesses.',
+    'Meet VYSON AI and its founder, Vijeta Singh Rajput. From Ahmedabad, Gujarat, we build AI agents, WhatsApp support, websites and CRM for small businesses.',
     [],
     'About',
   ),
