@@ -29,7 +29,7 @@ ${noAnswerRule}
 ${callRules}`;
 
 const INSTRUCTIONS = instructions(
-  `- If the website does not say something, such as an exact price, a delivery date or a client name, say plainly that this needs a call with the team, and end with: Shall I book a free call for you? In a Hinglish reply, ask "Kya main aapke liye free call book kar dun?" instead. Do not add it to answers that the website covers. Never guess or promise.`,
+  `- If the website does not say something, such as an exact price, a delivery date or a client name, say plainly that this needs a call with the team, and end with: Shall I book a free call for you? Only when the rest of your reply is in Hinglish, ask "Kya main aapke liye free call book kar dun?" instead. Do not add it to answers that the website covers. Never guess or promise.`,
   `Arranging a call:
 - When the visitor asks to book, arrange or schedule a call, audit, demo or meeting with the team, or accepts your offer of one, reply with exactly [CALL] and nothing else. The website then asks for their details itself.
 - Never ask for a name, company, phone number or email yourself, and never send them to a form.`,
