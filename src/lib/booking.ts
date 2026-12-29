@@ -203,6 +203,12 @@ const OFFERS_CALL = new RegExp(
 const YES =
   /^(?:yes|yeah|yep|yup|sure|ok|okay|haan?|ha|ji|haan ji|ji haan|of course|definitely|please)(?:[\s,.!]+(?:please|sure|ok|okay|ji|do it|let'?s do it|thanks|thank you|book it|kar do))*[.!]?$/;
 
+/** Takes the offer of a call out of a reply, for a visitor who already has one coming. */
+export const withoutCallOffer = (reply: string): string =>
+  reply
+    .replace(/[^.!?\n]*\?/g, (question) => (OFFERS_CALL.test(question.toLowerCase()) ? '' : question))
+    .trimEnd();
+
 /** The reply to a bare yes or no after "anything else you would like to know?". */
 export function replyAfterBooking(message: string): string | undefined {
   const text = message.toLowerCase().replace(/’/g, "'").trim();
