@@ -94,6 +94,13 @@ export const BOOKING_STEPS: Step[] = [
   },
 ];
 
+/** For a visitor who already gave their details in this chat and asks for a call again. */
+const CHANGE_DETAILS = 'Change my details';
+export const FOLLOW_UP_CHOICES = [NOTHING_EXTRA, CHANGE_DETAILS];
+
+export const followUpQuestion = (answers: BookingAnswers) =>
+  `Your call request is already with our team, ${firstName(answers)}, so you do not need to share your details again. Is there anything you want me to add for them?`;
+
 const NO_COMPANY = /^['"‘“]?(none|no|nil|na|n\/a|nothing|nahi|nahin|-)[.'"’”]*$/i;
 const NO_EXTRA =
   /^(no|none|nope|nothing|nahi|nahin|bas|no,? thanks?|no,? thank you|no,? that'?s (all|it)|nothing (else|extra))[.!]?$/i;
@@ -203,6 +210,15 @@ export function replyAfterBooking(message: string): string | undefined {
   if (YES.test(text)) return 'Sure, please go ahead and ask me.';
   return undefined;
 }
+
+/** True for a bare "yes" to "anything extra?", which still leaves the answer open. */
+export const isBareYes = (message: string) => YES.test(normalize(message));
+
+const DETAIL = '(?:number|mobile|phone|e-?mail|name|company|details?)';
+const CHANGE = '(?:change|correct|update|edit|wrong|galat|badal\\w*)';
+const WANTS_CHANGE = new RegExp(`\\b${CHANGE}\\b.*\\b${DETAIL}\\b|\\b${DETAIL}\\b.*\\b${CHANGE}\\b`);
+
+export const wantsToChangeDetails = (message: string) => WANTS_CHANGE.test(normalize(message));
 
 /** True when the visitor's message asks for a call, or accepts the offer of one. */
 export function wantsCall(message: string, previousReply = ''): boolean {

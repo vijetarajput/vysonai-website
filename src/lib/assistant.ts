@@ -15,8 +15,8 @@ export async function askAssistant(
   conversation: ChatMessage[],
   onReply: (reply: string) => void,
   signal: AbortSignal,
-  /** The visitor is in the middle of giving their details for a call. */
-  booking = false,
+  /** Whether the visitor is giving their details for a call, or already gave them in this chat. */
+  { booking, booked }: { booking: boolean; booked: boolean },
 ): Promise<'answered' | 'call'> {
   const recent = conversation
     .slice(-MAX_HISTORY)
@@ -27,6 +27,7 @@ export async function askAssistant(
     body: JSON.stringify({
       messages: recent.slice(recent.findIndex((m) => m.role === 'user')),
       booking,
+      booked,
     }),
     signal,
   });
