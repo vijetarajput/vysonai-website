@@ -5,6 +5,10 @@ export type ChatMessage = { role: 'user' | 'assistant'; content: string };
 /** The assistant's whole reply when the visitor wants a call. Must match api/chat.ts. */
 const CALL_MARKER = '[CALL]';
 
+/** Takes out a marker that the assistant wrongly added to an answer, also while it is still arriving. */
+const withoutMarker = (text: string) =>
+  text.replaceAll(CALL_MARKER, '').replace(/\[(?:C(?:A(?:LL?)?)?)?$/, '').trimEnd();
+
 /** How much of the conversation goes with each question. Must stay within the limits in api/chat.ts. */
 const MAX_HISTORY = 11;
 const MAX_MESSAGE_CHARS = 3000;
@@ -46,7 +50,8 @@ export async function askAssistant(
     if (text.startsWith(CALL_MARKER)) return 'call';
     // Until it is longer than the marker, the reply could still turn out to be it.
     if (CALL_MARKER.startsWith(text)) continue;
-    shown = booked ? withoutCallOffer(text) : text;
+    const clean = withoutMarker(text);
+    shown = booked ? withoutCallOffer(clean) : clean;
     if (shown) onReply(shown);
   }
   if (!reply.trim()) throw new Error('Empty reply');
