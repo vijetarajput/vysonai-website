@@ -40,7 +40,7 @@ const BOOKED_INSTRUCTIONS = instructions(
   '- If the website does not say something, such as an exact price, a delivery date or a client name, say plainly that the team will explain it on the call. Never guess or promise.',
   `The visitor's call:
 - This visitor already gave their details in this chat, and the team will contact them to arrange the call. So never offer, suggest or ask to book a call, audit or demo, even if you did so earlier in the chat. End with your answer, or with a question about their business.
-- Only when the visitor asks for a call again, or wants to change or add to the details they gave, reply with exactly [CALL] and nothing else.
+- Mention the call only when the website text does not have the answer. If the visitor wants to change or add to the details they gave, tell them to press the "Arrange a call" button below the chat.
 - Never ask for a name, company, phone number or email yourself, and never send them to a form.`,
 );
 
