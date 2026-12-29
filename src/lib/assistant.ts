@@ -1,3 +1,5 @@
+import { withoutCallOffer } from '@/lib/booking';
+
 export type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
 /** The assistant's whole reply when the visitor wants a call. Must match api/chat.ts. */
@@ -35,6 +37,7 @@ export async function askAssistant(
 
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let reply = '';
+  let shown = '';
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -42,8 +45,12 @@ export async function askAssistant(
     const text = reply.trimStart();
     if (text.startsWith(CALL_MARKER)) return 'call';
     // Until it is longer than the marker, the reply could still turn out to be it.
-    if (!CALL_MARKER.startsWith(text)) onReply(text);
+    if (CALL_MARKER.startsWith(text)) continue;
+    shown = booked ? withoutCallOffer(text) : text;
+    if (shown) onReply(shown);
   }
   if (!reply.trim()) throw new Error('Empty reply');
+  // Nothing but the offer of a call that the visitor already has: the website explains that.
+  if (booked && !shown) return 'call';
   return 'answered';
 }
