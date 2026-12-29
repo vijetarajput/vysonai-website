@@ -3,21 +3,32 @@ import { Link } from 'react-router-dom';
 import { askAssistant, type ChatMessage } from '@/lib/assistant';
 import {
   BOOKING_STEPS,
+  FOLLOW_UP_CHOICES,
   asksSomething,
   cancelsBooking,
   checkAnswer,
   firstName,
+  followUpQuestion,
+  isBareYes,
   replyAfterBooking,
   toEnquiry,
   wantsCall,
+  wantsToChangeDetails,
   type BookingAnswers,
 } from '@/lib/booking';
 import { submitEnquiry } from '@/lib/submitEnquiry';
 
 type Props = { visible: boolean; onClose: () => void };
 type Message = { id: number; role: 'user' | 'assistant'; text: string };
-type Booking = { step: number; answers: BookingAnswers; status: 'typing' | 'asking' | 'sending' | 'failed' };
+type Booking = {
+  step: number;
+  answers: BookingAnswers;
+  status: 'typing' | 'asking' | 'sending' | 'failed';
+  /** The details were already sent in this chat, so only a note can be added. */
+  followUp: boolean;
+};
 
+const LAST_STEP = BOOKING_STEPS.length - 1;
 const CONTACT_EMAIL = 'contact@vysonai.com';
 const joinLines = (...lines: (string | undefined)[]) => lines.filter(Boolean).join('\n');
 /** How long the typing dots show before the assistant's next line, longer for a longer line. */
@@ -52,6 +63,8 @@ export default function ChatPanel({ visible, onClose }: Props) {
   const abortRef = useRef<AbortController | null>(null);
   const typingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastReplyRef = useRef('');
+  /** The details already sent in this chat, so that they are not asked for twice. */
+  const sentRef = useRef<BookingAnswers | null>(null);
   /** Set once the details are sent, until the visitor says something new. */
   const justBookedRef = useRef(false);
   /** What we last took for a question during the booking. Typed twice, it is the answer. */
@@ -79,9 +92,9 @@ export default function ChatPanel({ visible, onClose }: Props) {
   };
 
   /** Says a line of the current question, then waits for the answer. */
-  const prompt = (text: string, step: number, answers: BookingAnswers) => {
-    setBooking({ step, answers, status: 'typing' });
-    tellVisitor(text, () => setBooking({ step, answers, status: 'asking' }));
+  const prompt = (text: string, step: number, answers: BookingAnswers, followUp = false) => {
+    setBooking({ step, answers, status: 'typing', followUp });
+    tellVisitor(text, () => setBooking({ step, answers, status: 'asking', followUp }));
   };
 
   const ask = (step: number, answers: BookingAnswers) =>
@@ -91,7 +104,9 @@ export default function ChatPanel({ visible, onClose }: Props) {
     if (booking) return;
     abortRef.current?.abort();
     setReplying(false);
-    ask(0, {});
+    const sent = sentRef.current;
+    if (sent) prompt(followUpQuestion(sent), LAST_STEP, { ...sent, extra: '' }, true);
+    else ask(0, {});
   };
 
   const endBooking = (sent: boolean, text: string) => {
@@ -105,17 +120,24 @@ export default function ChatPanel({ visible, onClose }: Props) {
   const stopBooking = () =>
     endBooking(false, 'No problem, I have stopped. What else can I help you with?');
 
-  const send = async (answers: BookingAnswers) => {
-    setBooking({ step: BOOKING_STEPS.length - 1, answers, status: 'sending' });
-    const result = await submitEnquiry(toEnquiry(answers));
+  const send = async (answers: BookingAnswers, followUp: boolean) => {
+    setBooking({ step: LAST_STEP, answers, status: 'sending', followUp });
+    const result = await submitEnquiry(
+      toEnquiry(
+        followUp ? { ...answers, extra: `Added later in the same chat: ${answers.extra}` } : answers,
+      ),
+    );
     if (result.ok === true) {
+      sentRef.current = answers;
       endBooking(
         true,
-        `Thank you so much, ${firstName(answers)}! Your details have reached our team. We will contact you shortly to arrange the call. Is there anything else you would like to know?`,
+        followUp
+          ? `Done, ${firstName(answers)}! I have passed this on to our team. Is there anything else you would like to know?`
+          : `Thank you so much, ${firstName(answers)}! Your details have reached our team. We will contact you shortly to arrange the call. Is there anything else you would like to know?`,
       );
       return;
     }
-    setBooking({ step: BOOKING_STEPS.length - 1, answers, status: 'failed' });
+    setBooking({ step: LAST_STEP, answers, status: 'failed', followUp });
     tellVisitor(
       `Sorry, your details could not be sent. Please try again, or email us at ${CONTACT_EMAIL}.`,
     );
@@ -130,6 +152,14 @@ export default function ChatPanel({ visible, onClose }: Props) {
       stopBooking();
       return;
     }
+    if (booking.followUp && wantsToChangeDetails(text)) {
+      ask(0, {});
+      return;
+    }
+    if (field === 'extra' && isBareYes(text)) {
+      prompt('Sure, please type it here.', booking.step, booking.answers, booking.followUp);
+      return;
+    }
     if (text !== lastAsideRef.current && asksSomething(field, text)) {
       lastAsideRef.current = text;
       // A last question is also worth passing on to the team.
@@ -142,12 +172,17 @@ export default function ChatPanel({ visible, onClose }: Props) {
     }
     const checked = checkAnswer(field, text);
     if ('error' in checked) {
-      prompt(checked.error, booking.step, booking.answers);
+      prompt(checked.error, booking.step, booking.answers, booking.followUp);
       return;
     }
     const answers = { ...booking.answers, [field]: joinLines(booking.answers[field], checked.value) };
-    if (booking.step + 1 < BOOKING_STEPS.length) ask(booking.step + 1, answers);
-    else void send(answers);
+    if (booking.step < LAST_STEP) ask(booking.step + 1, answers);
+    else if (booking.followUp && !answers.extra) {
+      endBooking(
+        true,
+        'Alright! Our team will contact you shortly. Is there anything else you would like to know?',
+      );
+    } else void send(answers, booking.followUp);
   };
 
   /** Answers a question. During a booking, it then asks the current booking question again. */
@@ -171,7 +206,7 @@ export default function ChatPanel({ visible, onClose }: Props) {
           else setMessages((all) => all.map((m) => (m.id === id ? { ...m, text: reply } : m)));
         },
         controller.signal,
-        Boolean(during),
+        { booking: Boolean(during), booked: Boolean(sentRef.current) },
       );
       if (controller.signal.aborted) return;
       if (outcome === 'call') {
@@ -181,14 +216,14 @@ export default function ChatPanel({ visible, onClose }: Props) {
       if (controller.signal.aborted) return;
       add(
         'assistant',
-        during
+        during || sentRef.current
           ? 'Good question. Our team will answer that on the call.'
           : 'To answer this properly, our team needs to talk with you. Shall I book a free call for you?',
       );
     } finally {
       if (abortRef.current === controller) setReplying(false);
     }
-    if (during) prompt(BOOKING_STEPS[during.step].again, during.step, during.answers);
+    if (during) prompt(BOOKING_STEPS[during.step].again, during.step, during.answers, during.followUp);
   };
 
   const submitText = (raw: string) => {
@@ -227,6 +262,7 @@ export default function ChatPanel({ visible, onClose }: Props) {
   }, [visible, booking?.step, booking?.status]);
 
   const step = booking ? BOOKING_STEPS[booking.step] : null;
+  const choices = booking?.followUp ? FOLLOW_UP_CHOICES : step?.choices;
   const sending = booking?.status === 'sending';
   const showDots =
     typing || sending || (replying && messages[messages.length - 1]?.role === 'user');
@@ -246,9 +282,11 @@ export default function ChatPanel({ visible, onClose }: Props) {
         <div className="min-w-0">
           <p className="text-[14px] font-semibold">Talk with VYSON AI</p>
           <p className="text-[12px] text-slate-500" aria-live="polite">
-            {booking
-              ? `Arranging your call, question ${booking.step + 1} of ${BOOKING_STEPS.length}`
-              : 'Ask us anything about our work'}
+            {!booking
+              ? 'Ask us anything about our work'
+              : booking.followUp
+                ? 'Your call is already requested'
+                : `Arranging your call, question ${booking.step + 1} of ${BOOKING_STEPS.length}`}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -297,9 +335,9 @@ export default function ChatPanel({ visible, onClose }: Props) {
             <span className="chat-dot"></span>
           </div>
         )}
-        {asking && step?.choices && (
+        {asking && choices && (
           <div className="chat-bubble-in flex flex-wrap gap-2">
-            {step.choices.map((choice) => (
+            {choices.map((choice) => (
               <button key={choice} type="button" onClick={() => answer(choice)} className={chipClass}>
                 {choice}
               </button>
@@ -307,7 +345,7 @@ export default function ChatPanel({ visible, onClose }: Props) {
           </div>
         )}
         {booking?.status === 'failed' && (
-          <button type="button" onClick={() => void send(booking.answers)} className={chipClass}>
+          <button type="button" onClick={() => void send(booking.answers, booking.followUp)} className={chipClass}>
             Send again
           </button>
         )}

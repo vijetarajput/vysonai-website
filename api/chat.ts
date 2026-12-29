@@ -34,6 +34,10 @@ const DURING_BOOKING = `
 
 Right now the website is taking this visitor's details for a call, and they stopped to ask something. Answer in one or two short sentences. Do not offer a call, do not reply with [CALL], and do not ask for anything: the website goes on with its own question after your answer. If the website text does not have the answer, say that the team will explain it on the call.`;
 
+const AFTER_BOOKING = `
+
+This visitor has already given their details in this chat, and the team will contact them to arrange the call. Never offer a call or ask to book one again: this replaces the rule about ending with that offer. If the website text does not have the answer, say that the team will explain it on the call. Only when the visitor asks for a call again, or wants to change or add to the details they gave, reply with exactly [CALL] and nothing else.`;
+
 const json = (body: object, status: number) => Response.json(body, { status });
 
 // Per server instance, so this only slows down basic abuse. Google's daily limit is the hard one.
@@ -63,11 +67,14 @@ const withoutContactDetails = (text: string) =>
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
 /** Returns the conversation, or undefined when it is not one this page would send. */
-function readRequest(raw: string): { messages: ChatMessage[]; booking: boolean } | undefined {
+function readRequest(
+  raw: string,
+): { messages: ChatMessage[]; booking: boolean; booked: boolean } | undefined {
   let messages: unknown;
   let booking: unknown;
+  let booked: unknown;
   try {
-    ({ messages, booking } = JSON.parse(raw) ?? {});
+    ({ messages, booking, booked } = JSON.parse(raw) ?? {});
   } catch {
     return undefined;
   }
@@ -83,6 +90,7 @@ function readRequest(raw: string): { messages: ChatMessage[]; booking: boolean }
   return {
     messages: messages.map(({ role, content }) => ({ role, content })),
     booking: booking === true,
+    booked: booked === true,
   };
 }
 
@@ -103,6 +111,7 @@ export async function POST(request: Request): Promise<Response> {
     return json({ ok: false, code: 'NOT_AVAILABLE' }, 503);
   }
 
+  const stage = asked.booking ? DURING_BOOKING : asked.booked ? AFTER_BOOKING : '';
   const init: RequestInit = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
@@ -110,7 +119,7 @@ export async function POST(request: Request): Promise<Response> {
       systemInstruction: {
         parts: [
           {
-            text: `${INSTRUCTIONS}\n\n<website>\n${knowledge}\n</website>${asked.booking ? DURING_BOOKING : ''}`,
+            text: `${INSTRUCTIONS}\n\n<website>\n${knowledge}\n</website>${stage}`,
           },
         ],
       },
