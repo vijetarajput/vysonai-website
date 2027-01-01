@@ -17,18 +17,18 @@ export default function ContactPage() {
         crumb="VYSON AI"
         title={
           <>
-            Start with a 30-minute
+            Start with a 60-minute
             <br className="hidden md:block" /> Solution Discovery Call.
           </>
         }
         intro="Tell us how your business runs today and what you would like to improve. We will arrange a free call, look at the details and give you a straight answer about what is worth doing."
         image="/images/hero-contact.webp"
-        imageAlt="A consultant ready for a 30-minute solution discovery call"
+        imageAlt="A consultant ready for a 60-minute solution discovery call"
         badgeIcon="ri-mail-send-line"
         badgeLabel="One business day"
         badgeMeta="real humans · always"
         chips={[
-          { value: '30 min', label: 'discovery call' },
+          { value: '60 min', label: 'discovery call' },
           { value: 'Free', label: 'no cost' },
           { value: '0', label: 'commitment' },
         ]}

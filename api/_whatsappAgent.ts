@@ -130,7 +130,7 @@ async function answer(incoming: Extract<Incoming, { kind: 'message' }>): Promise
       solution_interest: 'Not sure yet, wrote on WhatsApp',
       message: text.slice(0, 600),
     };
-    const { chat, messages } = startChat(lead, now);
+    const { chat, messages } = startChat(lead, now, true);
     record = { id: crypto.randomUUID(), chat, useAi: mayUseGeminiForNumber(from) };
     if (!asksForPersonOrStop(text)) {
       await say(messages);

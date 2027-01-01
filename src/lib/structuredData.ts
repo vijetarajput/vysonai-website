@@ -11,7 +11,7 @@ const ORGANIZATION = {
   description:
     'VYSON AI builds AI agents, WhatsApp customer support, websites and CRM for small businesses in India.',
   email: 'contact@vysonai.com',
-  founder: { '@type': 'Person', name: 'Viijeta R' },
+  founder: { '@type': 'Person', name: 'Vijeta Singh Rajput' },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Ahmedabad',

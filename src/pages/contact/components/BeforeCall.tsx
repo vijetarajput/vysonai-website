@@ -30,7 +30,7 @@ export default function BeforeCall() {
               className="text-[1.8rem] md:text-[2.2rem] lg:text-[2.4rem] leading-[1.15] font-bold text-white tracking-tight"
               style={{ fontFamily: '"Cormorant Garamond", serif' }}
             >
-              Thirty minutes, no preparation needed.
+              Sixty minutes, no preparation needed.
             </h2>
           </div>
           <div className="lg:col-span-5 lg:text-right">

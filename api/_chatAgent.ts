@@ -40,6 +40,8 @@ export type Chat = {
   day?: string;
   slot?: string;
   misses: number;
+  /** They wrote to us before they sent an enquiry. */
+  wroteFirst?: true;
 };
 
 export type Input = { id?: string; text: string };
@@ -68,13 +70,15 @@ const TEXT = {
   english: {
     invite: (name: string) =>
       `Hi${name ? ` ${name}` : ''}, this is the AI assistant of ${business.name}. We have your enquiry. May I ask a few short questions, so that the right person calls you?`,
+    hello: (name: string) =>
+      `Hi${name ? ` ${name}` : ''}, thank you for writing to ${business.name}. This is the AI assistant. May I ask a few short questions, so that the right person calls you?`,
     yes: 'Yes, go ahead',
     no: 'Not now',
     need: 'What is the main problem you want to solve? One line is enough.',
     timeline: 'When would you like to start?',
     budget: 'What budget do you have in mind? A rough idea is fine.',
     authority: 'Who will take the decision?',
-    day: 'Thank you. Which day suits you for a free 30-minute call?',
+    day: 'Thank you. Which day suits you for a free 60-minute call?',
     time: (day: string) => `What time on ${day}? All times are in India time.`,
     choose: 'Choose',
     booked: (when: string, mobile: string) =>
@@ -90,13 +94,15 @@ const TEXT = {
   hinglish: {
     invite: (name: string) =>
       `Namaste${name ? ` ${name}` : ''}, main ${business.name} ka AI assistant hoon. Aapki enquiry mil gayi hai. Kya main kuch chhote sawaal poochh sakta hoon, taaki sahi insaan aapko call kare?`,
+    hello: (name: string) =>
+      `Namaste${name ? ` ${name}` : ''}, ${business.name} ko message karne ke liye shukriya. Main AI assistant hoon. Kya main kuch chhote sawaal poochh sakta hoon, taaki sahi insaan aapko call kare?`,
     yes: 'Haan, poochhiye',
     no: 'Abhi nahi',
     need: 'Aap sabse pehle kaunsi problem theek karna chahte hain? Ek line kaafi hai.',
     timeline: 'Aap kab tak shuru karna chahte hain?',
     budget: 'Aapke mind mein kitna budget hai? Andaaza bhi chalega.',
     authority: 'Iska faisla kaun lega?',
-    day: 'Shukriya. Free 30-minute call ke liye kaunsa din theek rahega?',
+    day: 'Shukriya. Free 60-minute call ke liye kaunsa din theek rahega?',
     time: (day: string) => `${day} ko kis time? Sab time India ke hain.`,
     choose: 'Chuniye',
     booked: (when: string, mobile: string) =>
@@ -112,13 +118,15 @@ const TEXT = {
   hindi: {
     invite: (name: string) =>
       `नमस्ते${name ? ` ${name}` : ''}, मैं ${business.name} का AI असिस्टेंट हूँ। आपकी पूछताछ मिल गई है। क्या मैं कुछ छोटे सवाल पूछ सकता हूँ, ताकि सही व्यक्ति आपको कॉल करे?`,
+    hello: (name: string) =>
+      `नमस्ते${name ? ` ${name}` : ''}, ${business.name} को मैसेज करने के लिए शुक्रिया। मैं AI असिस्टेंट हूँ। क्या मैं कुछ छोटे सवाल पूछ सकता हूँ, ताकि सही व्यक्ति आपको कॉल करे?`,
     yes: 'हाँ, पूछिए',
     no: 'अभी नहीं',
     need: 'आप सबसे पहले कौन सी परेशानी ठीक करना चाहते हैं? एक लाइन काफ़ी है।',
     timeline: 'आप कब तक शुरू करना चाहते हैं?',
     budget: 'आपके मन में कितना बजट है? अंदाज़ा भी चलेगा।',
     authority: 'इसका फ़ैसला कौन लेगा?',
-    day: 'शुक्रिया। फ्री 30 मिनट की कॉल के लिए कौन सा दिन ठीक रहेगा?',
+    day: 'शुक्रिया। फ्री 60 मिनट की कॉल के लिए कौन सा दिन ठीक रहेगा?',
     time: (day: string) => `${day} को किस समय? सभी समय भारत के हैं।`,
     choose: 'चुनिए',
     booked: (when: string, mobile: string) =>
@@ -159,7 +167,7 @@ const questionFor = (chat: Chat): string => {
   const t = TEXT[chat.language];
   switch (chat.step) {
     case 'invited':
-      return t.invite(greetingName(chat.lead.name));
+      return (chat.wroteFirst ? t.hello : t.invite)(greetingName(chat.lead.name));
     case 'time':
       return t.time(chat.day ?? '');
     case 'need':
@@ -181,7 +189,7 @@ const withChoices = (chat: Chat, text: string, now: number): Message => {
 };
 
 /** Gujarati has no checked fixed texts yet, so those leads get the chat in English. */
-export function startChat(lead: AgentLead, now: number): { chat: Chat; messages: Message[] } {
+export function startChat(lead: AgentLead, now: number, wroteFirst = false): { chat: Chat; messages: Message[] } {
   const language = detectLanguage(lead.message);
   const chat: Chat = {
     step: 'invited',
@@ -189,9 +197,19 @@ export function startChat(lead: AgentLead, now: number): { chat: Chat; messages:
     lead,
     answers: {},
     misses: 0,
+    ...(wroteFirst ? { wroteFirst } : {}),
   };
-  return { chat, messages: [{ ...withChoices(chat, questionFor(chat), now), template: true }] };
+  const message = withChoices(chat, questionFor(chat), now);
+  return { chat, messages: [wroteFirst ? message : { ...message, template: true }] };
 }
+
+/** The chat follows the lead: a Hinglish or Hindi message gets that language, a whole English sentence gets English. */
+const languageOf = (text: string, current: ChatLanguage): ChatLanguage => {
+  const language = detectLanguage(text);
+  if (language === 'hinglish' || language === 'hindi') return language;
+  return language === 'english' && /^[\x00-\x7F\u2018-\u201D]*$/.test(text) && ENGLISH.test(text) ? 'english' : current;
+};
+const ENGLISH = /\b(?:the|is|are|what|how|want|need|would|can you|do you|my|our|we)\b.*\s\S+.*\s\S+/i;
 
 const explained = (lead: AgentLead) => lead.message.trim().split(/\s+/).length >= 5;
 
@@ -284,7 +302,7 @@ export async function answerChat(options: {
 }): Promise<Turn> {
   const { input, now, askAi, clean } = options;
   const chat: Chat = { ...options.chat, answers: { ...options.chat.answers } };
-  const t = TEXT[chat.language];
+  let t = TEXT[chat.language];
   const finish = (step: 'person' | 'stopped', text: string): Turn => {
     chat.step = step;
     return { chat, messages: [{ text }], event: step, score: scoreLead(chat.lead, chat.answers) };
@@ -293,9 +311,12 @@ export async function answerChat(options: {
   if (STOP.test(input.text)) return chat.step === 'stopped' ? { chat, messages: [] } : finish('stopped', t.stopped);
   // A person has taken over, or the lead asked for no more messages.
   if (chat.step === 'person' || chat.step === 'stopped') return { chat, messages: [] };
-  if (!input.id && PERSON.test(input.text)) return finish('person', t.person);
+  if (!input.id && PERSON.test(input.text)) {
+    chat.language = languageOf(input.text, chat.language);
+    return finish('person', TEXT[chat.language].person);
+  }
 
-  const choices = choicesFor(chat, now);
+  let choices = choicesFor(chat, now);
   let choice = input.id ? choices.find(({ id }) => id === input.id) : typedChoice(input.text, choices);
   if (!choice && chat.step === 'invited') {
     choice = choices.find(({ id }) => id === (YES.test(input.text) ? 'yes' : NO.test(input.text) ? 'no' : ''));
@@ -305,6 +326,9 @@ export async function answerChat(options: {
 
   const messages: Message[] = [];
   if (!choice) {
+    chat.language = languageOf(input.text, chat.language);
+    t = TEXT[chat.language];
+    choices = choicesFor(chat, now);
     const reading = readAnswer(await askAi(chatInstructions(chat, choices), clean(input.text.slice(0, 600))));
     if (reading?.person) return finish('person', t.person);
     choice = choices.find(({ id }) => id === reading?.choice);

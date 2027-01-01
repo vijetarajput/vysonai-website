@@ -37,8 +37,8 @@ export default function SolutionsPage() {
       <SolutionDirectory />
       <CtaBand
         eyebrow="Not sure where to start"
-        title="The free 30-minute Solution Discovery Call answers that question."
-        text="Thirty minutes, no cost, no commitment. We look at how your business runs today and tell you which of the three areas is worth attention first."
+        title="The free 60-minute Solution Discovery Call answers that question."
+        text="Sixty minutes, no cost, no commitment. We look at how your business runs today and tell you which of the three areas is worth attention first."
         primaryLabel="Book a Free Discovery Call"
         secondaryLabel="Talk to us"
         secondaryTo="/contact"

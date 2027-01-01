@@ -54,7 +54,7 @@ export default function CtaBand({
               </Link>
             </div>
             <p className="text-[11.5px] leading-[1.7] text-slate-700 max-w-[270px]">
-              30 minutes. We find where AI can save your time and win you more customers.
+              60 minutes. We find where AI can save your time and win you more customers.
             </p>
           </div>
         </div>

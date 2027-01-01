@@ -149,7 +149,7 @@ export default function BookCallPage() {
               <p className="text-[20px] text-white">
                 {dayOf(booked.slot)}, {timeOf(booked.slot)}
               </p>
-              <p className="mt-3">We will call you on {details?.mobile}. The call takes about 30 minutes.</p>
+              <p className="mt-3">We will call you on {details?.mobile}. The call takes about 60 minutes.</p>
               <p className="mt-3">
                 {booked.confirmed
                   ? 'A confirmation with a calendar invite is on its way to your email. To change the time, reply to it.'
@@ -187,7 +187,7 @@ export default function BookCallPage() {
           ) : (
             <>
               <p className="mt-5 text-[16px] leading-[1.8] text-slate-300">
-                It is free, takes 30 minutes and does not commit you to anything. We will call you on{' '}
+                It is free, takes 60 minutes and does not commit you to anything. We will call you on{' '}
                 {details.mobile}.
               </p>
               <div className="mt-8 space-y-8 rounded-[24px] border border-white/10 bg-night-900 p-6 md:p-8">

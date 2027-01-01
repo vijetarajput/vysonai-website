@@ -47,7 +47,7 @@ export const termsSections: LegalSection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'The free Solution Discovery Call is a 30-minute conversation about how your business runs today and where technology could help. You get our honest recommendations based on what you tell us.',
+        text: 'The free Solution Discovery Call is a 60-minute conversation about how your business runs today and where technology could help. You get our honest recommendations based on what you tell us.',
       },
       {
         kind: 'list',

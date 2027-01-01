@@ -142,7 +142,7 @@ export const posts: BlogPost[] = [
           {
             kind: 'p',
             parts: [
-              'Book a free 30-minute Solution Discovery Call. We look at how your business handles calls and enquiries today and recommend where an AI agent can help first. A typical automation workflow takes 2 to 4 weeks to set up, and a human stays involved in each one.',
+              'Book a free 60-minute Solution Discovery Call. We look at how your business handles calls and enquiries today and recommend where an AI agent can help first. A typical automation workflow takes 2 to 4 weeks to set up, and a human stays involved in each one.',
             ],
           },
         ],
@@ -171,7 +171,7 @@ export const posts: BlogPost[] = [
       },
       {
         question: 'How do I get started?',
-        answer: 'Book a free 30-minute Solution Discovery Call with VYSON AI.',
+        answer: 'Book a free 60-minute Solution Discovery Call with VYSON AI.',
       },
     ],
   },

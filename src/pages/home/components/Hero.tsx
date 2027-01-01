@@ -156,7 +156,7 @@ export default function Hero() {
             </div>
 
             <p className="mt-4 text-[12px] leading-[1.7] text-slate-600 max-w-[430px]">
-              30 minutes. We find where AI can save your time and win you more customers.
+              60 minutes. We find where AI can save your time and win you more customers.
             </p>
 
             <p className="mt-5 md:mt-6 text-[10px] tracking-[0.3em] uppercase text-slate-500 font-mono">

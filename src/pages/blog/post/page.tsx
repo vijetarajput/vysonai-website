@@ -161,7 +161,7 @@ export default function BlogPostPage() {
                     Free discovery call
                   </p>
                   <p className="text-[12.5px] leading-[1.7] text-slate-300 mb-4">
-                    Thirty minutes, no cost. We look at how your calls and enquiries are handled today.
+                    Sixty minutes, no cost. We look at how your calls and enquiries are handled today.
                   </p>
                   <Link
                     to="/contact"

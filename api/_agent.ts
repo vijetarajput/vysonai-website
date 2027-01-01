@@ -19,14 +19,14 @@ export const business = {
   name: 'VYSON AI',
   email: 'contact@vysonai.com',
   site: 'https://www.vysonai.com',
-  callName: 'free 30-minute discovery call',
-  callMinutes: 30,
+  callName: 'free 60-minute discovery call',
+  callMinutes: 60,
   /** The only facts the AI may state. They come from the website. */
   facts: `- VYSON AI is based in Ahmedabad and works with small businesses across India.
 - Websites and web apps, with an AI assistant if wanted. Typical timeline: 3 to 6 weeks.
 - CRM and ERP systems for enquiries, follow-ups, sales, stock and reports. Typical timeline: 6 to 10 weeks.
 - Automation and AI agents: AI voice receptionist, WhatsApp automation, Meta ads lead automation, LinkedIn lead generation. Typical timeline: 2 to 4 weeks per workflow.
-- The discovery call is free, 30 minutes, with no commitment. After it the customer gets a written estimate, and sees a working demo before paying for anything.
+- The discovery call is free, 60 minutes, with no commitment. After it the customer gets a written estimate, and sees a working demo before paying for anything.
 - The price depends on the scope, so it is only given in the written estimate.`,
   /** Call times in India time. Days: 0 is Sunday. */
   days: [1, 2, 3, 4, 5, 6],
@@ -38,7 +38,7 @@ export const business = {
 /* ---------------------------------- Language ---------------------------------- */
 
 const HINGLISH =
-  /\b(?:hai|hain|hoon|hu|kya|kaise|kitna|kitne|kitni|chahiye|chaiye|mujhe|muje|humein|hume|hamare|hamara|mera|meri|mere|karna|karni|karo|kar|banana|banwana|banwani|nahi|nahin|aap|ke liye|ka|ki|ko|se|batao|bataiye|bahut|abhi)\b/gi;
+  /\b(?:hai|hain|hoon|hu|kya|kaise|kitna|kitne|kitni|chahiye|chaiye|chahie|chahiyen|mujhe|muje|humein|hume|hamare|hamara|mera|meri|mere|karna|karni|karo|kar|banana|banwana|banwani|nahi|nahin|aap|ke liye|ka|ki|ko|se|batao|bataiye|bahut|abhi)\b/gi;
 
 export function detectLanguage(text: string): Language {
   if (/[\u0A80-\u0AFF]/.test(text)) return 'gujarati';
@@ -136,7 +136,7 @@ const REPLY_TEXT = {
     hello: (name: string) => (name ? `Hi ${name},` : 'Hello,'),
     template:
       'We have your enquiry and will look at it properly before we speak. On the call we will go through how you work today and tell you honestly what is worth doing first. After that you get a written estimate.',
-    book: 'The quickest next step is a free 30-minute call. Pick a time that suits you:',
+    book: 'The quickest next step is a free 60-minute call. Pick a time that suits you:',
     button: 'Pick a time',
     orReply: 'Or just reply to this email.',
     ai: 'Our AI assistant wrote this first reply so that you did not have to wait. A person reads your enquiry and speaks to you on the call.',
@@ -150,7 +150,7 @@ const REPLY_TEXT = {
     hello: (name: string) => (name ? `Hi ${name},` : 'Namaste,'),
     template:
       'Aapki enquiry humein mil gayi hai aur baat karne se pehle hum use dhyan se dekhenge. Call par hum samjhenge ki aapka kaam abhi kaise chalta hai aur saaf batayenge ki pehle kya karna sahi rahega. Uske baad aapko likhit estimate milega.',
-    book: 'Sabse aasan agla kadam hai ek free 30-minute call. Apna time yahan chun lijiye:',
+    book: 'Sabse aasan agla kadam hai ek free 60-minute call. Apna time yahan chun lijiye:',
     button: 'Time chunein',
     orReply: 'Ya bas is email ka reply kar dijiye.',
     ai: 'Yeh pehla jawab hamare AI assistant ne likha hai taaki aapko intezaar na karna pade. Aapki enquiry hamari team padhti hai aur call par insaan hi baat karega.',
@@ -163,7 +163,7 @@ const REPLY_TEXT = {
     hello: (name: string) => (name ? `नमस्ते ${name},` : 'नमस्ते,'),
     template:
       'आपकी पूछताछ हमें मिल गई है और बात करने से पहले हम उसे ध्यान से देखेंगे। कॉल पर हम समझेंगे कि आपका काम अभी कैसे चलता है और साफ़ बताएंगे कि पहले क्या करना सही रहेगा। उसके बाद आपको लिखित एस्टिमेट मिलेगा।',
-    book: 'सबसे आसान अगला कदम है एक फ्री 30 मिनट की कॉल। अपना समय यहाँ चुन लीजिए:',
+    book: 'सबसे आसान अगला कदम है एक फ्री 60 मिनट की कॉल। अपना समय यहाँ चुन लीजिए:',
     button: 'समय चुनें',
     orReply: 'या बस इस ईमेल का जवाब दे दीजिए।',
     ai: 'यह पहला जवाब हमारे AI असिस्टेंट ने लिखा है ताकि आपको इंतज़ार न करना पड़े। आपकी पूछताछ हमारी टीम पढ़ती है और कॉल पर इंसान ही बात करेगा।',

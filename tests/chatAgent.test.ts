@@ -132,3 +132,22 @@ test('ignores a button from an older message', async () => {
   assert.equal(chat.step, 'budget');
   assert.equal(choices(messages[0]).length, 4);
 });
+
+test('follows the language the lead writes in', async () => {
+  const typed = await play('Hi', ['yes', 'Mujhe ai receptionist chahie'], { choice: '', reply: 'Theek hai.' });
+  assert.equal(typed.chat.language, 'hinglish');
+  assert.match(typed.asked[0], /in Hinglish/);
+  assert.match(typed.sent.at(-1)!.text, /kab tak shuru/);
+  assert.equal((await play(HINGLISH, [0, 'What is the price of it?'], { choice: '', reply: 'It depends.' })).chat.language, 'english');
+  // One or two words do not say which language someone prefers.
+  for (const short of ['price?', 'ok', 'next week', 'demo booking software']) {
+    assert.equal((await play(HINGLISH, [0, short])).chat.language, 'hinglish');
+  }
+});
+
+test('thanks someone who wrote first and does not speak of an enquiry', () => {
+  const { chat, messages } = startChat(lead('Hi'), NOW, true);
+  assert.match(messages[0].text, /thank you for writing/);
+  assert.equal(messages[0].template, undefined);
+  assert.equal(chat.step, 'invited');
+});
