@@ -12,6 +12,7 @@ import {
   invitedMail,
   personMail,
   stoppedMail,
+  addedMail,
   waitingMail,
   type AgentLead,
 } from './_agent.js';
@@ -25,6 +26,9 @@ import { sendMessage, sendTemplate, type Incoming } from './_whatsapp.js';
 
 const DAY = 24 * 60 * 60;
 const KEEP = 30 * DAY;
+/** This long after it handed a lead to a person, the agent answers again. */
+const PERSON_FOR = DAY * 1000;
+const HOUR = 60 * 60 * 1000;
 const KEEP_STOP = 365 * DAY;
 /** Each first message costs money, so a flood of false enquiries must not send thousands. */
 const FIRST_MESSAGES_A_DAY = 100;
@@ -33,6 +37,9 @@ type Saved = {
   id: string;
   chat: Chat;
   useAi: boolean;
+  /** When a person was asked to take over, and when the lead was last told so. */
+  handedAt?: number;
+  toldAt?: number;
   /** Set until the lead has answered the first message. */
   invite?: { messageId: string; bookingUrl: string; receivedAt: number };
 };
@@ -120,8 +127,11 @@ async function answer(incoming: Extract<Incoming, { kind: 'message' }>): Promise
   // Someone who asked for no more messages and writes again wants to talk.
   const stopped = record ? record.chat.step === 'stopped' : await load(stopKey(from));
   if (stopped && asksForPersonOrStop(text) === 'stop') return;
-  if (!record || record.chat.step === 'stopped') {
-    const lead: AgentLead = record?.chat.lead ?? {
+  // The call is over, so this is a new conversation.
+  const { slot } = record?.chat ?? {};
+  const over = record?.chat.step === 'booked' && !!slot && Date.parse(slot) + PERSON_FOR < now;
+  if (!record || record.chat.step === 'stopped' || over) {
+    const lead: AgentLead = (over && record ? { ...record.chat.lead, message: text.slice(0, 600) } : record?.chat.lead) ?? {
       name: incoming.name.slice(0, 120),
       company: '',
       email: '',
@@ -140,9 +150,16 @@ async function answer(incoming: Extract<Incoming, { kind: 'message' }>): Promise
   }
 
   const { lead } = record.chat;
-  if (record.chat.step === 'person') {
-    await tellTeam(lead, waitingMail(lead, readable ? text : 'a photo, a voice message or a file'));
-    return;
+  if (record.chat.step === 'person' && asksForPersonOrStop(text) !== 'stop') {
+    if (now - (record.handedAt ?? 0) < PERSON_FOR) {
+      await tellTeam(lead, waitingMail(lead, readable ? text : 'a photo, a voice message or a file'));
+      // Silence looks like a lost message, and the same answer every time looks like a machine.
+      if (now - (record.toldAt ?? 0) < HOUR) return;
+      await say([fixedText(record.chat, 'waiting', now)]);
+      await save(key, { ...record, toldAt: now } satisfies Saved, KEEP);
+      return;
+    }
+    record = { ...record, chat: { ...record.chat, step: record.chat.slot ? 'booked' : 'invited', misses: 0 } };
   }
   if (!readable) return say([fixedText(record.chat, 'onlyText', now)]);
 
@@ -161,7 +178,8 @@ async function answer(incoming: Extract<Incoming, { kind: 'message' }>): Promise
     if (turn.event !== 'stopped') return say([fixedText(record.chat, 'failed', now)]);
   }
   await say(turn.messages);
-  await save(key, { id: record.id, chat: turn.chat, useAi: record.useAi } satisfies Saved, KEEP);
+  const handedAt = turn.event === 'person' ? now : undefined;
+  await save(key, { id: record.id, chat: turn.chat, useAi: record.useAi, handedAt } satisfies Saved, KEEP);
 }
 
 const answerSchema = {
@@ -171,7 +189,7 @@ const answerSchema = {
 };
 
 async function tellTeamAbout(
-  event: 'booked' | 'person' | 'stopped',
+  event: 'booked' | 'person' | 'stopped' | 'added',
   id: string,
   { lead, answers, slot, language }: Chat,
   said: string,
@@ -180,6 +198,7 @@ async function tellTeamAbout(
   if (event === 'stopped') return tellTeam(lead, stoppedMail(lead));
   if (event === 'person') return tellTeam(lead, personMail(lead, answers, said));
   if (!slot) return false;
+  if (event === 'added') return tellTeam(lead, addedMail(lead, slot, said));
   // A calendar invite needs an address, and someone who wrote to us first gave only a number.
   const attachments = lead.email
     ? [

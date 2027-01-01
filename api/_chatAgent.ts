@@ -83,6 +83,10 @@ const TEXT = {
     choose: 'Choose',
     booked: (when: string, mobile: string) =>
       `Done. Your call is booked for ${when}. We will call you on ${mobile}. If you need to change anything, just write here.`,
+    bookedHello: (when: string) =>
+      `Your call is booked for ${when}. If you have a question, or want to add something for the call, just write it here.`,
+    added: 'Thank you. I have passed this to our team, so they have it for your call.',
+    waiting: 'Our team has this message too. They will contact you on this number.',
     again: 'Sorry, I did not get that. Please pick one of the options.',
     person: 'I am passing this to our team. They will contact you on this number.',
     onlyText: 'Sorry, I can only read text here. Please write it, or pick an option.',
@@ -107,6 +111,10 @@ const TEXT = {
     choose: 'Chuniye',
     booked: (when: string, mobile: string) =>
       `Ho gaya. Aapki call ${when} ke liye book hai. Hum aapko ${mobile} par call karenge. Kuch badalna ho to yahin likh dijiye.`,
+    bookedHello: (when: string) =>
+      `Aapki call ${when} ke liye book hai. Koi sawaal ho, ya call ke liye kuch aur batana ho, to yahin likh dijiye.`,
+    added: 'Shukriya. Maine yeh hamari team ko bhej diya hai, call par is par bhi baat hogi.',
+    waiting: 'Aapka yeh message bhi hamari team ko mil gaya hai. Woh aapse isi number par contact karenge.',
     again: 'Maaf kijiye, main samajh nahi paaya. Neeche se ek option chun lijiye.',
     person: 'Main yeh baat hamari team ko de raha hoon. Woh aapse isi number par contact karenge.',
     onlyText: 'Maaf kijiye, main yahan sirf text padh sakta hoon. Likh dijiye, ya ek option chun lijiye.',
@@ -131,6 +139,10 @@ const TEXT = {
     choose: 'चुनिए',
     booked: (when: string, mobile: string) =>
       `हो गया। आपकी कॉल ${when} के लिए बुक है। हम आपको ${mobile} पर कॉल करेंगे। कुछ बदलना हो तो यहीं लिख दीजिए।`,
+    bookedHello: (when: string) =>
+      `आपकी कॉल ${when} के लिए बुक है। कोई सवाल हो, या कॉल के लिए कुछ और बताना हो, तो यहीं लिख दीजिए।`,
+    added: 'शुक्रिया। मैंने यह हमारी टीम को भेज दिया है, कॉल पर इस पर भी बात होगी।',
+    waiting: 'आपका यह मैसेज भी हमारी टीम को मिल गया है। वे आपसे इसी नंबर पर संपर्क करेंगे।',
     again: 'माफ़ कीजिए, मैं समझ नहीं पाया। नीचे से एक विकल्प चुन लीजिए।',
     person: 'मैं यह बात हमारी टीम को दे रहा हूँ। वे आपसे इसी नंबर पर संपर्क करेंगे।',
     onlyText: 'माफ़ कीजिए, मैं यहाँ सिर्फ़ टेक्स्ट पढ़ सकता हूँ। लिख दीजिए, या एक विकल्प चुन लीजिए।',
@@ -225,13 +237,15 @@ const STOP =
 const PERSON =
   /\b(?:human|real person|talk to (?:a |some)?(?:person|one)|insaan se|kisi se baat)\b|इंसान से|किसी से बात/i;
 const YES = /^\s*(?:yes|yeah|yep|sure|ok|okay|haan?|ha|ji|haan ji|ji haan|poochh?iye|poochh?o|हाँ|हां|जी|पूछिए)[\s.!]*$/i;
+const HELLO =
+  /^\s*(?:hi+|hello+|hey+|namaste|good (?:morning|afternoon|evening)|thanks?|thank you|shukriya|dhanyavaad|ok|okay|theek hai|नमस्ते|धन्यवाद|शुक्रिया|ठीक है)[\s.!]*$/i;
 const NO = /^\s*(?:no|nope|not now|later|nahi|nahin|abhi nahi|baad mein|नहीं|अभी नहीं|बाद में)[\s.!]*$/i;
 
 export const asksForPersonOrStop = (text: string): 'person' | 'stop' | undefined =>
   STOP.test(text) ? 'stop' : PERSON.test(text) ? 'person' : undefined;
 
 /** A message outside the questions, with the choices of the current question under it. */
-export const fixedText = (chat: Chat, text: 'onlyText' | 'failed', now: number): Message =>
+export const fixedText = (chat: Chat, text: 'onlyText' | 'failed' | 'waiting', now: number): Message =>
   withChoices(chat, TEXT[chat.language][text], now);
 
 const plain = (text: string) => text.toLowerCase().replace(/[₹,.!?।\s]+/g, ' ').trim();
@@ -257,7 +271,13 @@ Options: ${JSON.stringify(Object.fromEntries(choices.map(({ id, title }) => [id,
 
 Return only a JSON object:
 - "choice": the id of the option that their message clearly means, or "". "Next week" means within a month. An amount belongs in its range. Never guess.
-- "reply": one or two short sentences in ${{ english: 'English', hinglish: 'Hinglish (Hindi in English letters)', hindi: 'Hindi in Devanagari script' }[chat.language]}, or "". ${chat.step === 'need' ? `Show that you understood their problem and say how ${business.name} could help with it.` : 'Use it only when they asked or told you something besides the answer.'}
+- "reply": one or two short sentences in ${{ english: 'English', hinglish: 'Hinglish (Hindi in English letters)', hindi: 'Hindi in Devanagari script' }[chat.language]}, or "". ${
+  chat.step === 'need'
+    ? `Show that you understood their problem and say how ${business.name} could help with it.`
+    : chat.step === 'booked'
+      ? 'Answer their question. If they tell you about another problem, show that you understood it and say that the team has it for the call.'
+      : 'Use it only when they asked or told you something besides the answer.'
+}
 - "person": true if they ask for a human, are upset, want to change or cancel a booked call, or ask something the facts do not answer and that cannot wait for the call. Otherwise false.
 
 Rules for "reply":
@@ -288,7 +308,7 @@ export type Turn = {
   chat: Chat;
   messages: Message[];
   /** Set when the team has to be told. */
-  event?: 'booked' | 'person' | 'stopped';
+  event?: 'booked' | 'person' | 'stopped' | 'added';
   score?: Score;
 };
 
@@ -329,14 +349,17 @@ export async function answerChat(options: {
     chat.language = languageOf(input.text, chat.language);
     t = TEXT[chat.language];
     choices = choicesFor(chat, now);
+    if (chat.step === 'booked' && chat.slot && HELLO.test(input.text)) {
+      return { chat, messages: [{ text: t.bookedHello(slotLabel(chat.slot)) }] };
+    }
     const reading = readAnswer(await askAi(chatInstructions(chat, choices), clean(input.text.slice(0, 600))));
     if (reading?.person) return finish('person', t.person);
     choice = choices.find(({ id }) => id === reading?.choice);
     if (reading?.reply) messages.push({ text: reading.reply });
 
     if (chat.step === 'booked') {
-      // Without an answer from the AI, a message after the booking must not go unread.
-      return messages.length ? { chat, messages } : finish('person', t.person);
+      // The team reads everything that is said after the booking, so nothing is missed in the call.
+      return { chat, messages: messages.length ? messages : [{ text: t.added }], event: 'added' };
     }
     if (chat.step === 'need') {
       chat.lead = { ...chat.lead, message: `${chat.lead.message} ${input.text}`.trim().slice(0, 600) };

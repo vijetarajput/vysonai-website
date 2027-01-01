@@ -242,7 +242,12 @@ test('hands over to a person, passes on later messages and stops when asked', as
   assert.match(emails[0].text, new RegExp(`wa\\.me/${NUMBER}`));
   await say('kab call karenge?');
   assert.match(emails[1].text, /kab call karenge/);
-  assert.equal(sent.length, 2);
+  assert.match(sent[2].text!.body, /team ko mil gaya/);
+  await say('hello?');
+  assert.match(emails[2].text, /hello/);
+  assert.equal(sent.length, 3);
+  await say('stop');
+  assert.equal(saved().chat.step, 'stopped');
 
   database.clear();
   await say('hello, website banwani hai');

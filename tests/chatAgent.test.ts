@@ -102,7 +102,7 @@ test('hands over to a person when asked, or when it does not understand', async 
   assert.equal(lost.turn.event, 'person');
   const after = await play(HINGLISH, [0, 'mujhe insaan se baat karni hai', 'hello?']);
   assert.equal(after.turn.messages.length, 0);
-  const booked = await play(HINGLISH, [0, 0, 2, 0, 1, 1, 'time badalna hai']);
+  const booked = await play(HINGLISH, [0, 0, 2, 0, 1, 1, 'time badalna hai'], { choice: '', reply: '', person: true });
   assert.equal(booked.turn.event, 'person');
 });
 
@@ -150,4 +150,15 @@ test('thanks someone who wrote first and does not speak of an enquiry', () => {
   assert.match(messages[0].text, /thank you for writing/);
   assert.equal(messages[0].template, undefined);
   assert.equal(chat.step, 'invited');
+});
+
+test('stays in the chat after the booking and passes on what is added', async () => {
+  const BOOKED = [0, 0, 2, 0, 1, 1];
+  const hello = await play(HINGLISH, [...BOOKED, 'Hi']);
+  assert.match(hello.sent.at(-1)!.text, /call .* ke liye book hai/);
+  assert.equal(hello.turn.event, undefined);
+  const more = await play(HINGLISH, [...BOOKED, 'ek aur problem hai']);
+  assert.equal(more.turn.event, 'added');
+  assert.equal(more.chat.step, 'booked');
+  assert.match(more.sent.at(-1)!.text, /team ko bhej diya/);
 });

@@ -446,6 +446,13 @@ export const waitingMail = (lead: AgentLead, said: string) =>
     `Write to them: ${waLink(lead)}`,
   ]);
 
+export const addedMail = (lead: AgentLead, slot: string, said: string) =>
+  teamMail(`${lead.name} wrote after booking the call for ${slotLabel(slot)}`, [
+    `${lead.name} wrote: ${said}`,
+    'The agent answered them. Keep this in mind for the call.',
+    `Write to them: ${waLink(lead)}`,
+  ]);
+
 export const stoppedMail = (lead: AgentLead) =>
   teamMail(`${lead.name} wants no more WhatsApp messages`, [
     `${lead.name} (${lead.mobile}) asked for no more messages. The agent will not write to them again. Please do not message them either.`,
