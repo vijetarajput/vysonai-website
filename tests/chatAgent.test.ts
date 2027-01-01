@@ -157,6 +157,9 @@ test('stays in the chat after the booking and passes on what is added', async ()
   const hello = await play(HINGLISH, [...BOOKED, 'Hi']);
   assert.match(hello.sent.at(-1)!.text, /call .* ke liye book hai/);
   assert.equal(hello.turn.event, undefined);
+  const thanks = await play(HINGLISH, [...BOOKED, 'Ok']);
+  assert.match(thanks.sent.at(-1)!.text, /ko baat karte hain/);
+  assert.equal(thanks.turn.event, undefined);
   const more = await play(HINGLISH, [...BOOKED, 'ek aur problem hai']);
   assert.equal(more.turn.event, 'added');
   assert.equal(more.chat.step, 'booked');

@@ -85,6 +85,7 @@ const TEXT = {
       `Done. Your call is booked for ${when}. We will call you on ${mobile}. If you need to change anything, just write here.`,
     bookedHello: (when: string) =>
       `Your call is booked for ${when}. If you have a question, or want to add something for the call, just write it here.`,
+    seeYou: (when: string) => `Thank you. We will talk on ${when}.`,
     added: 'Thank you. I have passed this to our team, so they have it for your call.',
     waiting: 'Our team has this message too. They will contact you on this number.',
     again: 'Sorry, I did not get that. Please pick one of the options.',
@@ -113,6 +114,7 @@ const TEXT = {
       `Ho gaya. Aapki call ${when} ke liye book hai. Hum aapko ${mobile} par call karenge. Kuch badalna ho to yahin likh dijiye.`,
     bookedHello: (when: string) =>
       `Aapki call ${when} ke liye book hai. Koi sawaal ho, ya call ke liye kuch aur batana ho, to yahin likh dijiye.`,
+    seeYou: (when: string) => `Shukriya. ${when} ko baat karte hain.`,
     added: 'Shukriya. Maine yeh hamari team ko bhej diya hai, call par is par bhi baat hogi.',
     waiting: 'Aapka yeh message bhi hamari team ko mil gaya hai. Woh aapse isi number par contact karenge.',
     again: 'Maaf kijiye, main samajh nahi paaya. Neeche se ek option chun lijiye.',
@@ -141,6 +143,7 @@ const TEXT = {
       `हो गया। आपकी कॉल ${when} के लिए बुक है। हम आपको ${mobile} पर कॉल करेंगे। कुछ बदलना हो तो यहीं लिख दीजिए।`,
     bookedHello: (when: string) =>
       `आपकी कॉल ${when} के लिए बुक है। कोई सवाल हो, या कॉल के लिए कुछ और बताना हो, तो यहीं लिख दीजिए।`,
+    seeYou: (when: string) => `शुक्रिया। ${when} को बात करते हैं।`,
     added: 'शुक्रिया। मैंने यह हमारी टीम को भेज दिया है, कॉल पर इस पर भी बात होगी।',
     waiting: 'आपका यह मैसेज भी हमारी टीम को मिल गया है। वे आपसे इसी नंबर पर संपर्क करेंगे।',
     again: 'माफ़ कीजिए, मैं समझ नहीं पाया। नीचे से एक विकल्प चुन लीजिए।',
@@ -238,7 +241,9 @@ const PERSON =
   /\b(?:human|real person|talk to (?:a |some)?(?:person|one)|insaan se|kisi se baat)\b|इंसान से|किसी से बात/i;
 const YES = /^\s*(?:yes|yeah|yep|sure|ok|okay|haan?|ha|ji|haan ji|ji haan|poochh?iye|poochh?o|हाँ|हां|जी|पूछिए)[\s.!]*$/i;
 const HELLO =
-  /^\s*(?:hi+|hello+|hey+|namaste|good (?:morning|afternoon|evening)|thanks?|thank you|shukriya|dhanyavaad|ok|okay|theek hai|नमस्ते|धन्यवाद|शुक्रिया|ठीक है)[\s.!]*$/i;
+  /^\s*(?:hi+|hello+|hey+|namaste|good (?:morning|afternoon|evening)|नमस्ते)[\s.!]*$/i;
+const THANKS =
+  /^\s*(?:(?:ok(?:ay)?|theek hai|thik hai|ठीक है)?[\s,]*(?:thanks?|thank you|shukriya|dhanyavaad|धन्यवाद|शुक्रिया)|ok(?:ay)?|theek hai|thik hai|koi baa?t nahi|ठीक है|कोई बात नहीं)[\s.!]*$/i;
 const NO = /^\s*(?:no|nope|not now|later|nahi|nahin|abhi nahi|baad mein|नहीं|अभी नहीं|बाद में)[\s.!]*$/i;
 
 export const asksForPersonOrStop = (text: string): 'person' | 'stop' | undefined =>
@@ -275,7 +280,7 @@ Return only a JSON object:
   chat.step === 'need'
     ? `Show that you understood their problem and say how ${business.name} could help with it.`
     : chat.step === 'booked'
-      ? 'Answer their question. If they tell you about another problem, show that you understood it and say that the team has it for the call.'
+      ? 'Answer their question. If they tell you about another problem, show that you understood it and say that the team has it for the call. If they want the team to know, prepare or tell them something, such as prices, say that you have passed it to the team for the call, and do not repeat the facts.'
       : 'Use it only when they asked or told you something besides the answer.'
 }
 - "person": true if they ask for a human, are upset, want to change or cancel a booked call, or ask something the facts do not answer and that cannot wait for the call. Otherwise false.
@@ -349,8 +354,9 @@ export async function answerChat(options: {
     chat.language = languageOf(input.text, chat.language);
     t = TEXT[chat.language];
     choices = choicesFor(chat, now);
-    if (chat.step === 'booked' && chat.slot && HELLO.test(input.text)) {
-      return { chat, messages: [{ text: t.bookedHello(slotLabel(chat.slot)) }] };
+    if (chat.step === 'booked' && chat.slot && (HELLO.test(input.text) || THANKS.test(input.text))) {
+      const text = HELLO.test(input.text) ? t.bookedHello : t.seeYou;
+      return { chat, messages: [{ text: text(slotLabel(chat.slot)) }] };
     }
     const reading = readAnswer(await askAi(chatInstructions(chat, choices), clean(input.text.slice(0, 600))));
     if (reading?.person) return finish('person', t.person);
