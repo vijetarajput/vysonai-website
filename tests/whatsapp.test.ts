@@ -217,6 +217,7 @@ test('answers someone who writes first, and books without an email address', asy
   assert.equal(emails.length, 1);
   assert.equal(emails[0].to, 'team@example.com');
   assert.equal(emails[0].attachments, undefined);
+  assert.doesNotMatch(emails[0].text, /not given booked|not sure yet/i);
 });
 
 test('handles a repeated message once and two quick messages in turn', async () => {

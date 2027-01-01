@@ -123,11 +123,11 @@ async function answer(incoming: Extract<Incoming, { kind: 'message' }>): Promise
   if (!record || record.chat.step === 'stopped') {
     const lead: AgentLead = record?.chat.lead ?? {
       name: incoming.name.slice(0, 120),
-      company: 'not given',
+      company: '',
       email: '',
       mobile: `+${from}`,
       business_type: '',
-      solution_interest: 'Not sure yet, wrote on WhatsApp',
+      solution_interest: 'Wrote on WhatsApp first',
       message: text.slice(0, 600),
     };
     const { chat, messages } = startChat(lead, now, true);

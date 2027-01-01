@@ -289,7 +289,7 @@ export function scoreLead(lead: AgentLead, answers: Answers): Score {
     'Need',
     knowsNeed && explained ? 2 : 1,
     2,
-    knowsNeed && explained ? 'clear need, explained in the message' : knowsNeed ? 'chose a solution, little detail' : 'not sure yet',
+    knowsNeed && explained ? 'clear need, explained in the message' : knowsNeed ? 'little detail so far' : 'not sure yet',
   );
   add('Timing', answered('timeline')[0], 2, answered('timeline')[1]);
   return { total, label: total > 7 ? 'Hot' : total >= 6 ? 'Warm' : 'Early', parts };
@@ -456,11 +456,11 @@ export function bookingMail(lead: AgentLead, slot: string, answers: Answers): Ma
   const start = Date.parse(slot);
   const calendar = new URL('https://calendar.google.com/calendar/render');
   calendar.searchParams.set('action', 'TEMPLATE');
-  calendar.searchParams.set('text', `Discovery call: ${lead.name}, ${lead.company}`);
+  calendar.searchParams.set('text', `Discovery call: ${[lead.name, lead.company].filter(Boolean).join(', ')}`);
   calendar.searchParams.set('dates', `${stamp(start)}/${stamp(start + business.callMinutes * 60_000)}`);
   calendar.searchParams.set('details', `Call ${lead.mobile}`);
   const mail = teamMail(`${score.label} lead ${score.total}/10, call ${slotLabel(slot)}: ${lead.name}`, [
-    `${lead.name} from ${lead.company} booked a call for ${slotLabel(slot)}. Call them on ${lead.mobile}.`,
+    `${lead.name}${lead.company ? ` from ${lead.company}` : ''} booked a call for ${slotLabel(slot)}. Call them on ${lead.mobile}.`,
     `Score: ${score.total}/10 (${score.label})`,
     ...score.parts,
     `Business: ${lead.business_type || 'not given'}`,
